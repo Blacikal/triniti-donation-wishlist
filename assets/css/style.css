@@ -373,10 +373,16 @@ button {
 
 /* ---------- 7 header and navigation ---------- */
 
-.site-header {
+/* The bar is injected into this body-level container, so the container is what
+   has to stick: a sticky element can never leave its parent's box, and the
+   container is exactly as tall as the bar it holds. */
+#site-header {
   position: sticky;
   top: 0;
   z-index: 60;
+}
+
+.site-header {
   background-color: var(--header-bg);
   border-bottom: 1px solid var(--line);
   backdrop-filter: saturate(1.2) blur(10px);
@@ -1009,7 +1015,8 @@ button {
 
 @media (max-width: 1024px) {
   :root {
-    --anchor-offset: 124px;
+    /* the bar wraps to two rows here and measures ~131px */
+    --anchor-offset: 140px;
   }
 
   .footer__cols {
@@ -1052,7 +1059,8 @@ button {
 
 @media (max-width: 767px) {
   :root {
-    --anchor-offset: 140px;
+    /* bar still two rows here (~131px), a little breathing room for anchors */
+    --anchor-offset: 144px;
   }
 
   .give__grid,
@@ -1086,7 +1094,8 @@ button {
 
 @media (max-width: 640px) {
   :root {
-    --anchor-offset: 150px;
+    /* bar grows to three rows here and measures ~160-165px */
+    --anchor-offset: 176px;
   }
 
   .site-header__inner {
