@@ -1,141 +1,180 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a1622" media="(prefers-color-scheme: dark)">
-<title>Home - Rumah Kanak-Kanak Triniti</title>
-<meta name="description" content="Rumah Kanak-Kanak Triniti, a children's home in Malaysia, and four ways to lend a hand: sponsor a child, volunteer, give a gift of love, or donate.">
+<title>Rumah Kanak-Kanak Triniti &middot; A children's home in Petaling Jaya</title>
+<meta name="description" content="Trinity Childrens Home, Petaling Jaya. A children's home since 1999, caring for 20 children. Donate by e-wallet QR or bank transfer, or message us on WhatsApp.">
+<meta name="theme-color" content="#0a1622">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-page="index">
+<body data-page="home">
 <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
 <div id="site-header"></div>
 
-<main id="main" tabindex="-1">
+<main id="main">
 
+  <!-- The picture is the home's own; the words are a draft from its profile
+       sheet. Both are replaced by filling in content.hero in config.js. -->
   <section class="hero">
-    <div class="shell">
+    <div class="shell hero__inner">
       <div class="hero__media">
-        <div class="ph ph--image" data-cfg-img="content.hero.image" data-cfg-alt="content.hero.imageAlt" data-ph-size="1920x1080"></div>
+        <div class="ph ph--image" data-cfg-img="content.hero.image"
+             data-cfg-alt="content.hero.imageAlt" data-ph-size="1200x900"></div>
       </div>
       <div class="hero__content">
-        <h1 class="hero__title ph ph--text" data-cfg="content.hero.title"></h1>
-        <p class="hero__subtitle ph ph--text" data-cfg="content.hero.subtitle"></p>
+        <h1 class="hero__title" data-cfg="content.hero.title"></h1>
+        <p class="hero__subtitle" data-cfg="content.hero.subtitle"></p>
         <div class="hero__actions">
-          <a class="btn btn--primary" id="hero-cta" href="donate.html" data-cfg="content.hero.ctaLabel"></a>
+          <a class="btn btn--primary" id="hero-cta" href="donate.html"
+             data-cfg="content.hero.ctaLabel" data-cfg-href="content.hero.ctaHref"></a>
+          <a class="btn btn--ghost" href="#whatsapp"
+             data-cfg="content.hero.cta2Label" data-cfg-href="content.hero.cta2Href"></a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="cards4">
-    <div class="shell">
-      <div class="section-head"><h2 class="section-title" data-i18n="section.lendHand"></h2></div>
-      <div class="cards4__grid">
-
-        <a class="card-link" data-cfg-href="content.cards.0.href">
-          <span class="card-link__icon" aria-hidden="true"></span>
-          <h2 class="card-link__title" data-i18n="card.sponsorChild"></h2>
-          <p class="card-link__body ph ph--text" data-cfg="content.cards.0.body"></p>
-        </a>
-
-        <a class="card-link" data-cfg-href="content.cards.1.href">
-          <span class="card-link__icon" aria-hidden="true"></span>
-          <h2 class="card-link__title" data-i18n="card.volunteer"></h2>
-          <p class="card-link__body ph ph--text" data-cfg="content.cards.1.body"></p>
-        </a>
-
-        <a class="card-link" data-cfg-href="content.cards.2.href">
-          <span class="card-link__icon" aria-hidden="true"></span>
-          <h2 class="card-link__title" data-i18n="card.giftOfLove"></h2>
-          <p class="card-link__body ph ph--text" data-cfg="content.cards.2.body"></p>
-        </a>
-
-        <a class="card-link" data-cfg-href="content.cards.3.href">
-          <span class="card-link__icon" aria-hidden="true"></span>
-          <h2 class="card-link__title" data-i18n="card.donateForUs"></h2>
-          <p class="card-link__body ph ph--text" data-cfg="content.cards.3.body"></p>
-        </a>
-
+  <!-- Giving comes before anything else on the page: a donor should not have
+       to scroll past a story to find the account number. Two ways to give,
+       nothing to fill in. -->
+  <section class="give" id="donate">
+    <div class="shell give__inner">
+      <div class="section-head">
+        <h2 class="section-head__title" data-cfg="content.donation.title"></h2>
+        <p class="section-head__lead" data-cfg="content.donation.intro"></p>
       </div>
+
+      <div class="give__grid">
+        <div class="give-card">
+          <h3 class="give-card__title" data-i18n="give.qrTitle"></h3>
+          <div class="give-card__qr">
+            <div class="ph ph--image qr-slot" data-cfg-img="content.donation.qrImage"
+                 data-ph-size="900x900"></div>
+          </div>
+          <p class="give-card__note" data-cfg="content.donation.qrCaption"></p>
+          <p class="give-card__name" data-cfg="content.donation.ewalletName"></p>
+        </div>
+
+        <div class="give-card">
+          <h3 class="give-card__title" data-i18n="give.bankTitle"></h3>
+          <dl class="bank-table">
+            <div class="bank-row">
+              <dt class="bank-label" data-i18n="give.bank"></dt>
+              <dd class="bank-value" data-cfg="content.donation.bankName"></dd>
+            </div>
+            <div class="bank-row">
+              <dt class="bank-label" data-i18n="give.accountName"></dt>
+              <dd class="bank-value" data-cfg="content.donation.accountName"></dd>
+            </div>
+            <div class="bank-row bank-row--account">
+              <dt class="bank-label" data-i18n="give.accountNo"></dt>
+              <dd class="bank-value bank-value--account" id="account-number"
+                  data-cfg="content.donation.accountNumber"></dd>
+            </div>
+            <div class="bank-row" data-cfg-row="content.donation.swift">
+              <dt class="bank-label" data-i18n="give.swift"></dt>
+              <dd class="bank-value" data-cfg="content.donation.swift"></dd>
+            </div>
+          </dl>
+          <p class="give-card__hint" data-i18n="give.bankHint"></p>
+          <button class="btn btn--ghost btn--block copy-btn" type="button"
+                  id="copy-account" data-copy-target="account-number"
+                  data-i18n="give.copy"></button>
+        </div>
+      </div>
+
+      <p class="give__more">
+        <a class="btn btn--ghost" href="donate.html" data-i18n="nav.donate"></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section cards4">
+    <div class="shell">
+      <div class="section-head">
+        <h2 class="section-head__title" data-i18n="section.lendHand"></h2>
+      </div>
+      <div class="cards4__grid">
+        <a class="card-link" href="#whatsapp" data-cfg-href="content.cards.0.href">
+          <div class="ph ph--image card-link__icon" data-cfg-img="content.cards.0.icon"
+               data-ph-size="64x64"></div>
+          <h3 class="card-link__title" data-cfg="content.cards.0.title"></h3>
+          <p class="card-link__body" data-cfg="content.cards.0.body"></p>
+        </a>
+        <a class="card-link" href="#whatsapp" data-cfg-href="content.cards.1.href">
+          <div class="ph ph--image card-link__icon" data-cfg-img="content.cards.1.icon"
+               data-ph-size="64x64"></div>
+          <h3 class="card-link__title" data-cfg="content.cards.1.title"></h3>
+          <p class="card-link__body" data-cfg="content.cards.1.body"></p>
+        </a>
+        <a class="card-link" href="donate.html" data-cfg-href="content.cards.2.href">
+          <div class="ph ph--image card-link__icon" data-cfg-img="content.cards.2.icon"
+               data-ph-size="64x64"></div>
+          <h3 class="card-link__title" data-cfg="content.cards.2.title"></h3>
+          <p class="card-link__body" data-cfg="content.cards.2.body"></p>
+        </a>
+      </div>
+
+      <!-- Sponsorship and gifts of things are arranged by message, not by a
+           form: the number lives in one place, org.whatsapp in config.js. -->
+      <p class="cards4__note" id="whatsapp">
+        <a class="btn btn--ghost" href="#whatsapp" data-cfg-whatsapp></a>
+      </p>
     </div>
   </section>
 
   <section class="section" id="about">
-    <div class="shell">
-      <div class="split">
-        <div class="split__media">
-          <div class="ph ph--image" data-cfg-img="content.about.image" data-cfg-alt="content.about.imageAlt" data-ph-size="1200x900"></div>
-        </div>
-        <div class="split__body">
-          <h2 class="section-title" data-i18n="about.title"></h2>
-          <p class="ph ph--text" data-cfg="content.about.body"></p>
-          <div class="facts">
-            <div class="fact">
-              <p class="fact__label" data-i18n="about.founded"></p>
-              <p class="fact__value" data-cfg="content.about.founded"></p>
-            </div>
-            <div class="fact">
-              <p class="fact__label" data-i18n="about.serves"></p>
-              <p class="fact__value" data-cfg="content.about.residents"></p>
-            </div>
+    <div class="shell split">
+      <div class="split__media">
+        <div class="ph ph--image" data-cfg-img="content.about.image"
+             data-cfg-alt="content.about.imageAlt" data-ph-size="1000x750"></div>
+      </div>
+      <div class="split__content">
+        <h2 class="section-head__title" data-i18n="about.title"></h2>
+        <p class="split__body" data-cfg="content.about.body"></p>
+        <dl class="facts">
+          <div class="fact">
+            <dt class="fact__label" data-i18n="about.founded"></dt>
+            <dd class="fact__value" data-cfg="content.about.founded"></dd>
           </div>
-        </div>
+          <div class="fact">
+            <dt class="fact__label" data-i18n="about.serves"></dt>
+            <dd class="fact__value" data-cfg="content.about.residents"></dd>
+          </div>
+          <div class="fact">
+            <dt class="fact__label" data-i18n="about.registered"></dt>
+            <dd class="fact__value" data-cfg="content.about.registration"></dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="shell">
-      <div class="split">
-        <div class="split__media">
-          <div class="ph ph--image" data-cfg-img="content.programs.0.image" data-cfg-alt="content.programs.0.imageAlt" data-ph-size="1200x900"></div>
-        </div>
-        <div class="split__body">
-          <h2 class="section-title ph ph--text" data-cfg="content.programs.0.title"></h2>
-          <p class="ph ph--text" data-cfg="content.programs.0.body"></p>
-          <p>
-            <a class="btn btn--ghost" data-cfg-href="content.programs.0.linkHref" data-cfg="content.programs.0.linkLabel"></a>
-          </p>
-        </div>
+    <div class="shell split">
+      <div class="split__media">
+        <div class="ph ph--image" data-cfg-img="content.programs.0.image"
+             data-cfg-alt="content.programs.0.imageAlt" data-ph-size="1000x750"></div>
+      </div>
+      <div class="split__content">
+        <h2 class="section-head__title" data-cfg="content.programs.0.title"></h2>
+        <p class="split__body" data-cfg="content.programs.0.body"></p>
       </div>
     </div>
   </section>
 
   <section class="section">
-    <div class="shell">
-      <div class="split split--reverse">
-        <div class="split__media">
-          <div class="ph ph--image" data-cfg-img="content.programs.1.image" data-cfg-alt="content.programs.1.imageAlt" data-ph-size="1200x900"></div>
-        </div>
-        <div class="split__body">
-          <h2 class="section-title ph ph--text" data-cfg="content.programs.1.title"></h2>
-          <p class="ph ph--text" data-cfg="content.programs.1.body"></p>
-          <p>
-            <a class="btn btn--ghost" data-cfg-href="content.programs.1.linkHref" data-cfg="content.programs.1.linkLabel"></a>
-          </p>
-        </div>
+    <div class="shell split split--reverse">
+      <div class="split__media">
+        <div class="ph ph--image" data-cfg-img="content.programs.1.image"
+             data-cfg-alt="content.programs.1.imageAlt" data-ph-size="1000x750"></div>
       </div>
-    </div>
-  </section>
-
-  <section class="donate-band" id="donate">
-    <div class="shell donate-band__inner">
-      <h2 class="donate-band__title ph ph--text" data-cfg="content.donation.title"></h2>
-      <p class="donate-band__intro ph ph--text" data-cfg="content.donation.intro"></p>
-
-      <div id="amounts" class="amounts"></div>
-
-      <div class="other-amount" hidden>
-        <input class="other-amount__field" id="other-amount" type="text" inputmode="numeric" autocomplete="off" data-i18n-aria="placeholder.customAmount" data-i18n-placeholder="placeholder.customAmount">
-      </div>
-
-      <div class="donate-band__cta">
-        <a class="btn btn--on-dark" id="donate-now" href="donate.html?amount=10" data-i18n="donate.now"></a>
+      <div class="split__content">
+        <h2 class="section-head__title" data-cfg="content.programs.1.title"></h2>
+        <p class="split__body" data-cfg="content.programs.1.body"></p>
       </div>
     </div>
   </section>
@@ -147,6 +186,6 @@
 <script src="assets/js/config.js"></script>
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/site.js"></script>
-<script src="assets/js/app.js"></script>
+<script src="assets/js/give.js"></script>
 </body>
 </html>

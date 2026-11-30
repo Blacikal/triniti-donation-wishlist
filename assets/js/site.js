@@ -1,21 +1,29 @@
-/* Triniti - shared renderer for all four pages.
+/* Triniti - shared renderer for all pages.
  *
  * Classic script, no modules, no dependencies, ES5 syntax.
  * Load order at the end of <body>: config.js -> i18n.js -> site.js -> page script.
  *
  * Public API (window.Site):
- *   cfg, get(path), t(key, vars), renderHeader(), renderFooter(),
+ *   cfg, get(path), t(key, vars), whatsapp(), renderHeader(), renderFooter(),
  *   applyContent(root), init()
  *
  * #site-header and #site-footer are empty containers in every page; this file
  * owns their contents. Nothing here writes a fact: every value comes from
  * config.js, and an empty value renders as a placeholder box.
+ *
+ * LINKS THAT OPEN WHATSAPP
+ * Any href in config.js written as "#whatsapp" is turned into the home's
+ * wa.me link here, built once from org.whatsapp. While that number is empty
+ * every such link is rendered disabled - no href, aria-disabled, is-disabled -
+ * so nobody lands on a broken WhatsApp address, and the missing number is
+ * visible instead of hidden. org.whatsappUrl overrides the built link.
  */
 (function (window, document) {
   "use strict";
 
   var cfg = window.TRINITI_CONFIG || {};
   var PLACEHOLDER_MODE = cfg.placeholders === "blank" ? "blank" : "hint";
+  var WHATSAPP_SENTINEL = "#whatsapp";
 
   /* ---------- small helpers ---------- */
 
@@ -78,6 +86,38 @@
     node.removeAttribute("aria-disabled");
     node.removeAttribute("tabindex");
     removeClass(node, "is-disabled");
+  }
+
+  /* ---------- whatsapp ---------- */
+
+  /* A Malaysian mobile number is written "012-345 6789" or "+60 12-345 6789".
+   * wa.me wants digits only: keep them, drop everything else, and turn one
+   * leading 0 into the 60 country code. Anything else is passed through as
+   * digits, so an already-international number works unchanged. */
+  function whatsappDigits(raw) {
+    var digits = String(isFilled(raw) ? raw : "").replace(/[^0-9]/g, "");
+    if (digits === "") { return ""; }
+    if (digits.indexOf("0") === 0) { digits = "6" + digits; }
+    if (digits.indexOf("60") !== 0) { digits = "60" + digits; }
+    return digits;
+  }
+
+  /* The resolved wa.me link, or "" when the number is missing. Computed on
+   * each call rather than cached: config.js may be edited while the page is
+   * open, and the cost is two regular expressions. */
+  function whatsapp() {
+    var explicit = get("org.whatsappUrl");
+    if (isFilled(explicit)) { return explicit; }
+    var digits = whatsappDigits(get("org.whatsapp"));
+    return digits === "" ? "" : "https://wa.me/" + digits;
+  }
+
+  /* Turn a configured href into the one the browser should follow.
+   * Returns "" when the link cannot work yet. */
+  function resolveHref(href) {
+    if (!isFilled(href)) { return ""; }
+    if (href === WHATSAPP_SENTINEL) { return whatsapp(); }
+    return href;
   }
 
   /* ---------- placeholders ---------- */
@@ -171,14 +211,56 @@
     var nodes = root.querySelectorAll("[data-cfg-href]");
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i];
-      var href = get(node.getAttribute("data-cfg-href"));
-      if (isFilled(href)) { enableLink(node, href); } else { disableLink(node); }
+      var raw = get(node.getAttribute("data-cfg-href"));
+      var href = resolveHref(raw);
+      if (href !== "") {
+        enableLink(node, href);
+      } else {
+        disableLink(node);
+      }
+    }
+  }
+
+  /* A node that shows the WhatsApp number and links to it. The whole element
+   * is the link, so the number the visitor reads is the number they reach. */
+  function applyWhatsAppNodes(root) {
+    var nodes = root.querySelectorAll("[data-cfg-whatsapp]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var href = whatsapp();
+      var number = get("org.whatsapp");
+      if (href === "") {
+        markMissing(node);
+        disableLink(node);
+        node.setAttribute("title", t("whatsapp.missing"));
+        continue;
+      }
+      clearMissing(node);
+      enableLink(node, href);
+      node.removeAttribute("title");
+      node.textContent = isFilled(number) ? number : t("whatsapp.cta");
     }
   }
 
   function applyImageNodes(root) {
     var nodes = root.querySelectorAll("[data-cfg-img]");
     for (var i = 0; i < nodes.length; i++) { renderImageSlot(nodes[i]); }
+  }
+
+  /* A whole table row that only makes sense when its value is filled in:
+   * the SWIFT code of a Malaysian account, for example. Empty value, no row -
+   * a placeholder would only add a line nobody can use. */
+  function applyRowNodes(root) {
+    var nodes = root.querySelectorAll("[data-cfg-row]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      if (!isFilled(get(node.getAttribute("data-cfg-row")))) {
+        if (node.parentNode) { node.parentNode.removeChild(node); }
+        continue;
+      }
+      var cell = node.querySelector("[data-cfg]");
+      if (cell) { clearMissing(cell); }
+    }
   }
 
   function placeholderRow() {
@@ -202,15 +284,17 @@
       for (var j = 0; j < links.length; j++) {
         var entry = links[j] || {};
         var row = el("li");
-        if (isFilled(entry.href)) {
+        var href = resolveHref(entry.href);
+        if (href !== "") {
           var anchor = el("a");
-          anchor.setAttribute("href", entry.href);
+          anchor.setAttribute("href", href);
           anchor.textContent = isFilled(entry.label) ? entry.label : t("placeholder.todo");
           if (!isFilled(entry.label)) { addClass(anchor, "is-missing"); }
           row.appendChild(anchor);
         } else {
           var slot = el("span", "is-missing");
           slot.textContent = isFilled(entry.label) ? entry.label : (PLACEHOLDER_MODE === "blank" ? "" : t("placeholder.todo"));
+          if (entry.href === WHATSAPP_SENTINEL) { slot.setAttribute("title", t("whatsapp.missing")); }
           row.appendChild(slot);
         }
         host.appendChild(row);
@@ -223,6 +307,8 @@
     if (!scope || !scope.querySelectorAll) { return; }
     applyTextNodes(scope);
     applyHrefNodes(scope);
+    applyWhatsAppNodes(scope);
+    applyRowNodes(scope);
     applyImageNodes(scope);
     applyListNodes(scope);
   }
@@ -231,7 +317,7 @@
 
   var NAV = [
     { href: "index.html#about", key: "nav.about", page: "" },
-    { href: "volunteer.html", key: "nav.getInvolved", page: "volunteer" },
+    { href: "donate.html", key: "nav.donate", page: "donate" },
     { href: "contact.html", key: "nav.contact", page: "contact" }
   ];
 
@@ -245,7 +331,7 @@
     for (var i = 0; i < NAV.length; i++) {
       var active = NAV[i].page !== "" && NAV[i].page === page;
       html = html + '<li><a class="site-nav__link" href="' + NAV[i].href + '"' +
-        (active ? ' aria-current="page"' : "") +
+        (active ? ' aria-current="page"' : '') +
         ' data-i18n="' + NAV[i].key + '"></a></li>';
     }
     return html;
@@ -273,7 +359,7 @@
         '</nav>' +
         langButtons("lang-switcher") +
         '<a class="btn btn--primary site-header__donate" href="donate.html"' +
-          (page === "donate" ? ' aria-current="page"' : "") +
+          (page === "donate" ? ' aria-current="page"' : '') +
           ' data-i18n="nav.donate"></a>' +
       '</div>' +
     '</header>';
@@ -380,6 +466,7 @@
     cfg: cfg,
     get: get,
     t: t,
+    whatsapp: whatsapp,
     renderHeader: renderHeader,
     renderFooter: renderFooter,
     applyContent: applyContent,

@@ -1,6 +1,6 @@
 # Triniti Digital Donation Site
 
-A small static website for **Rumah Kanak-Kanak Triniti**, a children's home in Malaysia: what the home is, and the four ways a stranger can help it without phoning the office first.
+A small static website for **Rumah Kanak-Kanak Triniti**, a children's home in Petaling Jaya, Malaysia: what the home is, and the three ways a stranger can help it without phoning the office first.
 
 It is built for two kinds of people. Donors get a fast, honest page that still works on an old phone with a weak connection. The people who look after the home get a site they never type into: every word on it comes from one configuration file, and nothing on the site is entered through the site itself.
 
@@ -10,29 +10,26 @@ It is built for two kinds of people. Donors get a fast, honest page that still w
 
 ## What the site does
 
-- **Six pages, one story** — the home, the four ways to help, and a page for each of three of them.
-- **A four-card block on the home page** — titled *Lend a Hand*: **Sponsor A Child**, **Volunteer**, **Gift Of Love**, **Donate for us**. Each card is a link to its own page.
-- **A gift grid** — the Gift Of Love page shows nine gifts in a grid. Each cell opens the donate page, or the donate page with that gift's amount already selected.
-- **A sponsor page** — one large picture slot for a child, a short note, and a message box for someone who wants to sponsor.
+- **Three pages, one story** — the home, the ways to give, and how to reach it.
+- **Giving comes first** — the e-wallet QR and the bank account sit directly under the hero on the home page, before any story. Two things to read, nothing to fill in.
+- **Three cards on the home page** — titled *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**. Sponsorship and gifts of things are arranged over WhatsApp; the third card opens the donate page.
+- **No form, no wizard, no amount picker** — the donate page is the QR and the account number, plus a copy button. There is no step to complete and nothing is submitted anywhere.
 - **Two languages** — English (default) and Bahasa Melayu, switched from the header and remembered in the browser. That choice is the only thing the site stores on a visitor's device: `localStorage`, key `triniti.lang`.
-- **An About section** — the home's own words, one image, and two optional facts (the year it was founded, how many children live there). All of it stays empty until the home fills it in; nothing is invented.
+- **An About section** — the home's own words, one image, and three facts (founded, in our care, registration number).
 - **Zero hosting cost** — plain files on GitHub Pages. No server, no database, no monthly bill.
 - **No build step** — no npm, no bundler, no framework, no CDN, no external fonts. What is in the repository is what the browser runs.
 
 ---
 
-## The six pages
+## The three pages
 
-The site is six pages and two languages — English and Bahasa Melayu — and every page shares the same header, footer and language buttons.
+The site is three pages and two languages — English and Bahasa Melayu — and every page shares the same header, footer and language buttons.
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. A hero, the four *Lend a Hand* cards, an About block, two program blocks, and a donation band with preset amounts. |
-| `donate.html` | Ways to give, in five steps: choose how to give (QR code, online payment page, bank transfer with a copy button), choose an amount, an optional details form, pay, thank you. A contact strip sits under the last step. |
-| `volunteer.html` | Volunteering. Three roles, three steps, and a call to action. |
-| `contact.html` | How to reach the home. Address, phone, WhatsApp, email, opening hours, a map slot, and two rows of extra details. |
-| `sponsor.html` | Sponsoring a child. A subtitle, one picture slot suggested at 1200x800, a note, and a message box. |
-| `gift-of-love.html` | Nine gifts in a grid. Each cell leads to the donate page. |
+| `index.html` | The home page. A hero, the giving block (QR + bank account), the three *Lend a Hand* cards, an About block, and two program sections. |
+| `donate.html` | The same giving block on its own page, larger: e-wallet QR and bank transfer with a copy button, then a way to reach the home. |
+| `contact.html` | How to reach the home. Address, phone, WhatsApp, email, opening hours, a map slot. |
 
 ---
 
@@ -45,22 +42,17 @@ index.html runs these, in this order, at the end of <body>:
   assets/js/config.js   -> the content: NGO facts, every editable string and image
   assets/js/i18n.js     -> the English and Bahasa Melayu dictionaries
   assets/js/site.js     -> renders the shared header and footer, applies declarative content
-  assets/js/app.js      -> the home donation band: the amount tiles, the "Other amount" input,
-                           the DONATE NOW link and the hero button
+  assets/js/give.js     -> the copy-account button (the only interaction on the site)
 
-donate.html       runs config.js, i18n.js, site.js, then donate.js.
-sponsor.html      runs config.js, i18n.js, site.js, then sponsor.js.
-gift-of-love.html runs config.js, i18n.js, site.js, then gift.js.
-volunteer.html and contact.html run config.js, i18n.js, site.js, and no page script.
+donate.html  runs config.js, i18n.js, site.js, then give.js.
+contact.html runs config.js, i18n.js, site.js, and no page script.
 
 assets/js/config.js  = the only code file a caretaker should need to edit
 ```
 
-`assets/js/app.js` does one thing now: it drives the donation band on the home page. There is no list to load, no data file, no background timer and no polling anywhere on the site — every page is complete the moment the HTML, the CSS and the scripts arrive.
+There is no list to load, no data file, no background timer and no polling anywhere on the site — every page is complete the moment the HTML, the CSS and the scripts arrive.
 
-`assets/js/sponsor.js` fills the sponsor page: the picture slot, the note, and the message box. The box is visible from the start, but while `config.api.baseUrl` is empty its send button stays disabled, and nothing typed into it is stored — no `localStorage`, no cookie, no change to the page address, no request.
-
-`assets/js/gift.js` builds the nine gift cells from `config.content.gifts`, in config order. A cell links to `donate.html`, or to `donate.html?amount=N` when that gift's amount is filled in. A gift with no amount shows no amount line at all.
+`assets/js/give.js` does one thing: it copies the account number to the clipboard and says "Copied" for two seconds. While the account number is empty the button stays disabled rather than copying nothing. The script sends no request and writes nothing to the page address.
 
 ---
 
@@ -75,12 +67,16 @@ Every editable value in `assets/js/config.js` ships as an empty string, and `ass
 | `null` in a text slot | that node is removed from the page entirely |
 
 - `placeholders: "hint"` writes the hint words. `placeholders: "blank"` keeps the dashed box but leaves it empty, so the layout keeps its height.
-- Images are always dashed and labelled until a path is filled in. The label reads "Image · Suggested size", followed by the size the page asks for in the element's `data-ph-size` attribute — 1200x800 on the sponsor page, 400x300 in the gift grid.
-- An empty list — `content.footer.col1Links`, `content.donation.itemList` — draws two dashed rows.
+- Images are always dashed and labelled until a path is filled in. The label reads "Image · Suggested size", followed by the size the page asks for in the element's `data-ph-size` attribute — 1200x900 on the hero, 900x900 in the QR slot, 64x64 on a card icon.
+- An empty list — `content.footer.col1Links` — draws two dashed rows.
 - The hint words are dictionary entries (`placeholder.todo`, `placeholder.image`, `placeholder.size`), so they appear in the visitor's language.
 - A link whose `href` value is empty is disabled: no `href`, `aria-disabled="true"`, and no keyboard tab stop.
 
-The markup hooks are `data-cfg` (text), `data-cfg-href` (link target), `data-cfg-img` plus `data-cfg-alt` and `data-ph-size` (image slot), and `data-cfg-list` (footer link columns).
+### Links that open WhatsApp
+
+Any `href` in `config.js` written as `"#whatsapp"` becomes the home's `wa.me` link, built once from `org.whatsapp`. The number is written the way a person writes it — `012-345 6789` or `+60 12-345 6789` — and `site.js` keeps the digits, turning one leading `0` into the `60` country code. While the number is empty every WhatsApp link renders disabled, so nobody lands on a broken address and the missing number stays visible.
+
+The markup hooks are `data-cfg` (text), `data-cfg-href` (link target), `data-cfg-img` plus `data-cfg-alt` and `data-ph-size` (image slot), `data-cfg-whatsapp` (a node that shows the number and links to it), `data-cfg-row` (a whole row that disappears when its value is empty), and `data-cfg-list` (footer link columns).
 
 ---
 
@@ -108,7 +104,7 @@ npx serve .
 
 `npx` prints the address to open — usually <http://localhost:3000>.
 
-Serving the folder is the closest thing to the real host, so use it when you want to check a link between pages. Because no page fetches anything, opening a page straight from disk also renders it; only `donate.html` reads `?amount=N` from the address, and that needs a served address to be worth testing.
+Serving the folder is the closest thing to the real host, so use it when you want to check a link between pages. Because no page fetches anything, opening a page straight from disk also renders it. The one thing a `file://` preview cannot do is copy to the clipboard on some browsers; the copy button falls back to the old selection trick and still works there.
 
 ---
 
@@ -134,9 +130,10 @@ Notes:
 | What you see | Why | Fix |
 | --- | --- | --- |
 | Dashed boxes with "To be filled in" everywhere | That content has not been supplied yet | Fill the value in `assets/js/config.js`. This is the normal state of a fresh copy |
-| The Gift Of Love page shows nine empty cells | `content.gifts` ships as nine entries with an empty name, picture and amount | Fill name, image, alt text and amount for each gift |
-| A gift cell opens the donate page but no amount is selected | That gift's `amount` is empty, so the cell links to `donate.html` alone | Put a plain number in that gift's `amount` |
-| The sponsor page's send button is greyed out | `api.baseUrl` is empty, so the message box has nowhere to send | Leave it: every page and every payment method works without a backend. To switch it on, follow `docs/BACKEND-SETUP.md` |
+| The QR slot shows a dashed square | `content.donation.qrImage` is empty | Put the path to the QR picture in it — a file in the repository, or a full `https://` address |
+| The copy button is grey and will not press | `content.donation.accountNumber` is empty, so there is nothing to copy | Fill in the account number |
+| A WhatsApp button or card does nothing and cannot be reached with Tab | `org.whatsapp` is empty | Put the number in `org.whatsapp`, in any human format |
+| A WhatsApp link opens `wa.me` with the wrong country code | The number was written without a country code and does not start with `0` | Write it as `012-345 6789` or `+60 12-345 6789`, or put a complete link in `org.whatsappUrl` |
 | A link does nothing and cannot be reached with Tab | Its `href` is empty, so the page disabled it on purpose | Fill the `href` in `assets/js/config.js` |
 | A word still shows in English after switching to Bahasa Melayu | That text has no dictionary entry, or only one dictionary was edited | Check `assets/js/i18n.js`: both dictionaries carry the same keys |
 | Malay text shows as boxes or `????` | The file was saved in a legacy encoding instead of UTF-8 | Re-save as **UTF-8**. Never save these files from a plain-text editor set to ANSI |
@@ -147,12 +144,9 @@ Notes:
 ## Repo layout
 
 ```
-├── index.html                   home: hero, four Lend a Hand cards, about, two programs, donation band
-├── donate.html                  ways to give: five steps, payment methods, details form
-├── volunteer.html               volunteering: three roles, three steps, call to action
-├── contact.html                 address, phone, email, hours, map slot, two detail rows
-├── sponsor.html                 sponsoring: one 1200x800 picture slot, a note, a message box
-├── gift-of-love.html            nine gifts in a grid, each leading to the donate page
+├── index.html                   home: hero, giving block, three Lend a Hand cards, about, two programs
+├── donate.html                  the giving block on its own page: QR and bank account
+├── contact.html                 address, phone, WhatsApp, email, hours, map slot
 ├── .nojekyll                    tells GitHub Pages to serve files as they are
 ├── favicon.svg                  the little icon in the browser tab
 ├── README.md                    this file
@@ -163,36 +157,27 @@ Notes:
 │       ├── config.js            the file you edit: NGO facts, images, editable text
 │       ├── i18n.js              English and Bahasa Melayu dictionaries
 │       ├── site.js              shared header and footer, declarative content
-│       ├── app.js               the home donation band only
-│       ├── donate.js            the five steps, amount tiers, payment panels, copy button, details form
-│       ├── sponsor.js           the sponsor page picture slot and message box
-│       └── gift.js              the nine gift cells
-├── backend/
-│   └── worker.js                Cloudflare Worker that receives the two forms
+│       └── give.js              the copy-account button
 └── docs/
-    ├── BUILD-CONTRACT.md        the interface every module is written against
-    ├── REDESIGN-PLAN.md         the rebuild specification
-    ├── BACKEND-SETUP.md         how to deploy and operate the Worker
-    └── CARETAKER-GUIDE.md       the handover script for the home
+    ├── CARETAKER-GUIDE.md       the handover script for the home
+    └── BUILD-CONTRACT.md        the interface every file is written against
 ```
 
 ---
 
 ## Changing the words and the contact details
 
-There are four places, and nothing else needs editing.
+Three places, and nothing else needs editing.
 
 | I want to change | Where it lives |
 | --- | --- |
 | NGO facts — name, address, phone, WhatsApp, email, opening hours, map link | `org` in `assets/js/config.js` |
-| Page wording, images, footer link columns, the four Lend a Hand cards and where they lead | `content` in `assets/js/config.js` |
-| The sponsor page and the gift grid — subtitle, picture, note, the nine gifts | `content.sponsorPage` and `content.gifts` in `assets/js/config.js` |
-| Interface labels — buttons, headings, form messages | `dict` in `assets/js/i18n.js`, under `en` and `ms` |
+| Page wording, images, the QR picture and the bank table, the three Lend a Hand cards and where they lead | `content` in `assets/js/config.js` |
+| Interface labels — buttons, headings, table labels | `dict` in `assets/js/i18n.js`, under `en` and `ms` |
 
 - The `org` and `content` values ship empty on purpose. An empty value is a dashed "to be filled in" box, not a guess, and nothing about the home is invented here.
 - The two dictionaries carry identical key sets, so one wording change means two edits. A key missing from a dictionary prints its own name on the page.
-- Each gift is one entry in `content.gifts`: `name`, `image`, `alt`, `amount`. There are nine of them, and the page shows them in that order.
-- The details form on the donate page, and the message box on the sponsor page, write nothing to the browser and nothing into the page address. With the "anonymous" box ticked the details form is fully disabled and sends no request at all, and while `api.baseUrl` is empty the message box sends nothing either.
+- Sponsorship and gifts of things have no page and no form. Their cards, and the footer links that go with them, point at `#whatsapp`, which resolves to the number in `org.whatsapp`.
 
 ---
 
