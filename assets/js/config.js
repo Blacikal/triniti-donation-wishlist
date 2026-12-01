@@ -8,14 +8,13 @@
  *               "blank" shows the same box, empty, keeping its height.
  *
  * What is filled in below and what is not:
- *   - The address, the founding year, the number of children and the
- *     registration number come from the home's own profile sheet, so they are
- *     written in. Everything about the home in content.* is draft wording taken
- *     from that sheet; edit it freely.
+ *   - The address, the visiting hours, the founding year, the number of
+ *     children and the registration number come from the home's own profile
+ *     sheet, so they are written in. Everything about the home in content.* is
+ *     draft wording taken from that sheet; edit it freely.
  *   - The two numbers, the contact person and the e-mail address are the ones
- *     the home gave for this website. Visiting hours and the bank account are
- *     still empty: an empty value renders as a placeholder box, never as
- *     invented data.
+ *     the home gave for this website. The bank account is still empty: an empty
+ *     value renders as a placeholder box, never as invented data.
  *
  * WHATSAPP
  * Both numbers the home gave are mobile numbers, so both are WhatsApp numbers
@@ -31,11 +30,17 @@
  * anything that needs explaining, because that page carries the address, both
  * numbers and the visiting hours side by side.
  *
- * RECEIPT UPLOAD
- * receipt.endpoint is the address of the small Cloudflare Worker in
- * backend/worker.js that forwards an uploaded receipt to org.email. Leave it
- * "" and the receipt page renders its form disabled with a note saying the
- * upload is not connected yet - it never pretends to send.
+ * THE MAP
+ * contactPage.mapEmbed is the address of a Google Maps embed: the map the
+ * visitor sees is the live Google one, not a picture of it. org.mapsUrl is the
+ * link behind the "Open map" button, so a visitor can carry the directions to
+ * their own phone. Both are ordinary web addresses; leave either "" and the
+ * map area falls back to a placeholder box.
+ *
+ * THE RECEIPT
+ * receipt.* is only the wording. This website cannot take a file: the page
+ * asks whether the donor has a receipt to send, and if so it shows the home's
+ * e-mail address. Nothing is uploaded and nothing is stored anywhere.
  */
 window.TRINITI_CONFIG = {
   defaultLocale: "en",
@@ -47,8 +52,8 @@ window.TRINITI_CONFIG = {
     whatsapp2: "+60 12-727 0352",
     whatsappUrl: "",
     email: "trinityhome_pj@yahoo.co.uk",
-    hours: "",
-    mapsUrl: ""
+    hours: "9.30 am - 11.30 am, and 2.00 pm - 5.00 pm",
+    mapsUrl: "https://maps.app.goo.gl/o9o1AnyUvTpeMB5y5?g_st=iw"
   },
 
   placeholders: "hint",
@@ -146,24 +151,26 @@ window.TRINITI_CONFIG = {
       subtitle:
         "Write, call or message us. For sponsorship and gifts of things, " +
         "WhatsApp is the fastest way to reach the home.",
-      mapImage: "",
-      mapAlt: ""
+      /* The live Google map, shown where a picture of a map would otherwise
+       * sit. Any Google Maps embed address works; this one pins the home. */
+      mapEmbed:
+        "https://www.google.com/maps?q=Rumah+Kanak-kanak+Triniti+Childrens+" +
+        "Home,+8,+Jalan+12/6,+46200+Petaling+Jaya,+Selangor&z=16&output=embed"
     },
 
     /* The page behind "Receipt". It exists so a donor who has already paid can
-     * send in the proof: the home needs it to thank the donor and to keep its
-     * own accounts straight. */
+     * get the proof of payment to the home. This website cannot take the file,
+     * so the page answers the question honestly: it shows the e-mail address
+     * and asks the donor to send it there. */
     receipt: {
-      title: "Send your receipt",
+      title: "Do you have a receipt to send?",
       subtitle:
-        "Already paid? Upload the receipt from your bank or e-wallet app and " +
-        "it goes straight to the home, so the donation can be recorded and " +
-        "acknowledged.",
-      endpoint: "",
+        "If you have already paid, the home needs the receipt so the donation " +
+        "can be recorded and acknowledged.",
       note:
-        "Image or PDF, up to 8 MB. The file is sent only to the home's " +
-        "e-mail address; nothing is stored on this website.",
-      maxMb: 8
+        "Attach the receipt from your bank or e-wallet app - a screenshot or a " +
+        "PDF is fine. Nothing is uploaded to this website; your e-mail goes " +
+        "straight to the home."
     },
 
     footer: {

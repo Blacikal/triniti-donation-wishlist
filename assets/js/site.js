@@ -16,8 +16,17 @@
  * wa.me link here, built once from org.whatsapp; "#whatsapp2" builds it from
  * org.whatsapp2 instead. While a number is empty every link to it is rendered
  * disabled - no href, aria-disabled, is-disabled - so nobody lands on a broken
- * WhatsApp address, and the missing number is visible instead of hidden.
+ * WhatsApp address, and the missing number is visible instead of hidden. A
+ * link marked data-cfg-whatsapp that sits inside [data-whatsapp-row] takes its
+ * whole row with it instead, because a contact row that reads "WhatsApp" and
+ * then holds nothing is worse than no row at all.
  * org.whatsappUrl overrides the link built from org.whatsapp.
+ *
+ * THE MAP
+ * [data-cfg-frame] holds the address of a Google Maps embed. The real map is
+ * shown, in an iframe, rather than a picture of a map; an empty address falls
+ * back to the placeholder box. Nothing else on the site loads a third-party
+ * frame.
  *
  * THE GIFT NOTE
  * A card in config.js with modal: true (Sponsor A Child, Gift Of Love) is
@@ -271,6 +280,86 @@
     for (var i = 0; i < nodes.length; i++) { renderImageSlot(nodes[i]); }
   }
 
+  /* "mailto:" and nothing else: the address is typed once, in org.email, and
+   * every mail link on the site is derived from it. Two hooks, because a mail
+   * link is used two ways - a row that reads as the address itself
+   * (data-cfg-email) and a button whose label is a word, not an address
+   * (data-cfg-email-link). */
+  function mailHref(raw) {
+    var value = isFilled(raw) ? String(raw).replace(/^\s+|\s+$/g, "") : "";
+    if (value === "") { return ""; }
+    return /^mailto:/i.test(value) ? value : "mailto:" + value;
+  }
+
+  function applyEmailNodes(root) {
+    var selectors = ["[data-cfg-email]", "[data-cfg-email-link]"];
+    for (var s = 0; s < selectors.length; s++) {
+      var nodes = root.querySelectorAll(selectors[s]);
+      for (var i = 0; i < nodes.length; i++) {
+        var node = nodes[i];
+        var address = get("org.email");
+        var href = mailHref(address);
+        if (href === "") {
+          var row = node.closest ? node.closest("[data-email-row]") : null;
+          if (row && row.parentNode) { row.parentNode.removeChild(row); continue; }
+          markMissing(node);
+          disableLink(node);
+          continue;
+        }
+        clearMissing(node);
+        enableLink(node, href);
+        if (selectors[s] === "[data-cfg-email]") { node.textContent = String(address); }
+      }
+    }
+  }
+
+  /* A live map where a picture of a map would otherwise sit: an iframe is the
+   * only way to show the real Google map rather than a screenshot of one. The
+   * address lives in config, so leaving it "" falls back to the same dashed
+   * placeholder an unfilled image slot would show. */
+  function applyFrameNodes(root) {
+    var nodes = root.querySelectorAll("[data-cfg-frame]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var src = get(node.getAttribute("data-cfg-frame"));
+      var size = node.getAttribute("data-ph-size") || "";
+      var existing = node.querySelector("iframe");
+
+      if (isFilled(src)) {
+        /* Switching language re-renders the content; the map itself must not
+         * be reloaded for that, only its title re-worded. */
+        if (existing && existing.getAttribute("src") === src) {
+          existing.setAttribute("title", t("map.title"));
+          continue;
+        }
+        node.innerHTML = "";
+        removeClass(node, "ph");
+        removeClass(node, "ph--image");
+        removeClass(node, "is-missing");
+        addClass(node, "map-slot--live");
+        var frame = el("iframe");
+        frame.setAttribute("src", src);
+        frame.setAttribute("title", t("map.title"));
+        frame.setAttribute("loading", "lazy");
+        frame.setAttribute("referrerpolicy", "no-referrer-when-downgrade");
+        frame.setAttribute("allowfullscreen", "allowfullscreen");
+        node.appendChild(frame);
+        continue;
+      }
+
+      node.innerHTML = "";
+      removeClass(node, "map-slot--live");
+      addClass(node, "ph");
+      addClass(node, "ph--image");
+      addClass(node, "is-missing");
+      var label = el("span", "ph__size");
+      var words = t("placeholder.image");
+      if (size) { words = words + " \u00b7 " + t("placeholder.size", { size: size }); }
+      label.textContent = words;
+      node.appendChild(label);
+    }
+  }
+
   /* A whole table row that only makes sense when its value is filled in:
    * the SWIFT code of a Malaysian account, for example. Empty value, no row -
    * a placeholder would only add a line nobody can use. */
@@ -332,8 +421,10 @@
     applyTextNodes(scope);
     applyHrefNodes(scope);
     applyWhatsAppNodes(scope);
+    applyEmailNodes(scope);
     applyRowNodes(scope);
     applyImageNodes(scope);
+    applyFrameNodes(scope);
     applyListNodes(scope);
   }
 

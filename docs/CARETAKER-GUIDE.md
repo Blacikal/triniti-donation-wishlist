@@ -12,7 +12,7 @@ There is no login, no dashboard and no data-entry screen. Every word, picture an
 
 So the caretaker's job is not typing numbers in. It is knowing what the site says, and knowing who to ask when a word, a picture or a number has to change.
 
-There is one more thing to know up front: **the site asks a donor for almost nothing.** No name to give before paying, no amount to pick, no form to send. It shows two ways to pay and a way to talk to you. The only thing a donor can send is a copy of a receipt *after* they have paid, and that goes straight to your e-mail.
+There is one more thing to know up front: **the site asks a donor for almost nothing.** No name to give before paying, no amount to pick, no form to send. It shows two ways to pay and a way to talk to you. A donor who has already paid and needs the gift recorded is given your e-mail address, and sends the receipt from their own mail app — the website never holds the file.
 
 ---
 
@@ -24,8 +24,8 @@ The site is four pages, in two languages: English and Bahasa Melayu.
 | --- | --- |
 | `index.html` | The home page. A big picture and a welcome line, then the giving block, then the three cards, then the home's own story. |
 | `donate.html` | The same giving block on its own page, larger: the e-wallet QR and the bank account, with a button that copies the account number. |
-| `receipt.html` | For a donor who has already paid and wants the gift recorded. They upload the receipt from their bank app and it arrives in your e-mail. |
-| `contact.html` | How to reach the home: address, the person to contact, both WhatsApp numbers, email, visiting hours, a map. |
+| `receipt.html` | For a donor who has already paid and wants the gift recorded. It asks whether there is a receipt to send and gives the e-mail address to send it to. |
+| `contact.html` | How to reach the home: address, the person to contact, both WhatsApp numbers, email, visiting hours, and the map. |
 
 **The giving block comes first.** On the home page it sits directly under the welcome line, above everything else, so a donor does not have to read anything to find it. It holds two things only: the QR code for the e-wallet, and the home's bank account. Nothing to fill in, no amount to choose, no step to complete.
 
@@ -75,13 +75,18 @@ The copy button under the account number copies the number, so a donor on a phon
 
 ### The receipt page
 
-A donor sometimes pays first and tells you afterwards, and then the gift has no name on it. `receipt.html` is for that: the donor uploads the receipt from their bank or e-wallet app, writes their name if they want to, and presses Send. It arrives in the home's e-mail address, and nothing is kept on the website.
+A donor sometimes pays first and tells you afterwards, and then the gift has no name on it. `receipt.html` is for that. It asks one question — *Do you have a receipt to send?* — and if the answer is yes it shows your e-mail address, which the donor can press to open their own mail app with the address already in it.
 
-There is one sentence to know before you show it:
+The short version to remember:
 
-> If the Send button is grey, the upload is not switched on yet. The page still shows the e-mail address, so a donor can send the receipt the ordinary way.
+> The website cannot take a file, and it does not pretend to. It hands over the e-mail address instead, and the donor attaches the picture from their own phone.
 
-Switching the upload on is a job for whoever looks after the code, and it is written down in `backend/README.md`. It needs one small free server from Cloudflare. Until then the send button stays grey and the e-mail address does the work — and that is a working site, not a broken one.
+Two things worth knowing:
+
+- **No receipt is ever stored on the site.** There is nowhere for it to go: the site is a set of files, not a server. The donor's own e-mail carries the receipt, exactly as it would if you had written the address on a piece of paper.
+- **The address comes from `org.email`.** Change it there once and it changes on both this page and the contact page.
+
+Asking a donor to answer *No* is not a failure. That answer points them at the donate page and the contact page, which is usually what someone who has not paid yet actually needs.
 
 ---
 
@@ -91,7 +96,8 @@ Switching the upload on is a job for whoever looks after the code, and it is wri
 - Scan the QR with a phone once, and stop before paying, to prove it opens the right app.
 - Press the copy button once, and paste into a message, to prove it copies.
 - Press a Lend a Hand card once, to see the note it opens.
-- Open `receipt.html` once and check whether the Send button is grey or not, so you know what to say on the day.
+- Open `receipt.html` once and press "Yes" to see the address, so you know what a donor will see.
+- Open the contact page once and let the map load, so you know it works from where you will be standing.
 - Print the one-page card at the end of this guide.
 - Write the address of the site on the printed card.
 
@@ -155,7 +161,7 @@ Open `assets/js/config.js` on the laptop and let them look at it, without touchi
 
 1. Point at a line with words between quotes. Say: "This is where a sentence lives. Change the words, save the file, reload the page."
 2. Point at a line with `""` and say: "This is a gap. Empty means we have not been given that fact yet, and the page shows a dashed box so we do not forget it."
-3. Point at the top of the file and say: "The visiting hours, the map link and the bank account are empty on purpose. The home has not given them to us yet. Nobody guessed them."
+3. Point at the top of the file and say: "The bank account, and the QR picture, are empty on purpose. The home has not given them to us yet. Nobody guessed them."
 
 Say:
 
@@ -163,9 +169,9 @@ Say:
 
 ### 13–15 min · The receipt page, and who to contact
 
-Open `receipt.html` and let them look at it. Say:
+Open `receipt.html` and let them look at it. Press **Yes** once. Say:
 
-> This is for the donor who pays first and tells us after. The site does not keep the receipt — it forwards it to our e-mail and forgets it. If the Send button is grey, the upload is not switched on yet and the e-mail address below does the same job.
+> This is for the donor who pays first and tells us after. The website cannot take a file, so it asks the question and then gives them our e-mail address. The donor attaches the picture from their own phone; nothing is kept anywhere on the site.
 
 Then write this on the printed card, in front of them:
 
@@ -179,7 +185,7 @@ Say:
 
 ---
 
-## Four things that look like mistakes, and are not
+## Five things that look like mistakes, and are not
 
 ### 1. A dashed box that says "To be filled in"
 
@@ -205,13 +211,21 @@ Say:
 
 **What to do:** fill in the account number, exactly as the bank prints it.
 
-### 4. The Send button on the receipt page is grey
+### 4. The receipt page shows no e-mail address
 
-**What it looks like:** the form is there, the fields can be typed in, and Send will not press.
+**What it looks like:** the question is there, **Yes** can be pressed, and the answer panel has a heading but no address under it.
 
-**Why:** `content.receipt.endpoint` is empty — the upload has not been switched on.
+**Why:** `org.email` is empty, so there is no address to show.
 
-**What to do:** nothing, on the day. The e-mail address is shown next to the form, so a donor can still send the receipt. Switching the upload on is written down in `backend/README.md`.
+**What to do:** fill in `org.email`. That one line feeds both this page and the contact page.
+
+### 5. The map on the contact page is a dashed box
+
+**What it looks like:** instead of the streets around the home, a dashed rectangle that says "Image · Suggested size 1200x800".
+
+**Why:** `content.contactPage.mapEmbed` is empty. That is the honest fallback: better a visible gap than a map that points at the wrong place.
+
+**What to do:** paste a Google Maps embed address into it. Whoever looks after the code can get one from Google Maps: find the home, **Share**, **Embed a map**, and copy the address out of the box.
 
 ---
 
@@ -223,16 +237,18 @@ Keep this beside the computer.
 | --- | --- | --- |
 | Change the address, the person to contact, the visiting hours | `org` in `assets/js/config.js` | whoever looks after the code |
 | Make every WhatsApp button work | `org.whatsapp` and `org.whatsapp2` in `assets/js/config.js` — one line each | whoever looks after the code |
+| Change the e-mail address a receipt goes to | `org.email` in `assets/js/config.js` — one line, used on two pages | whoever looks after the code |
 | Change the QR picture, the e-wallet name, the bank details | `content.donation` in `assets/js/config.js` | whoever looks after the code |
 | Change a sentence on one of the three cards, or where it leads, or whether it shows the note | `content.cards` in `assets/js/config.js` | whoever looks after the code |
 | Change the story, or a picture | `content.about` and `content.hero` in `assets/js/config.js` | whoever looks after the code |
-| Change the receipt page wording, or switch the upload on | `content.receipt` in `assets/js/config.js`, and `backend/README.md` | whoever looks after the code |
+| Change the map, or the Open map link | `content.contactPage.mapEmbed` and `org.mapsUrl` | whoever looks after the code |
+| Change the receipt page wording | `content.receipt` in `assets/js/config.js` | whoever looks after the code |
 | Change a button label, a table label, or the note the cards show | `dict` in `assets/js/i18n.js`, under `en` and `ms` | whoever looks after the code |
 | Show the site to someone | open the address in any browser — no app needed, works on a phone | anyone |
 | Switch language | the two buttons at the top of the page | anyone |
 | Check that the QR works | scan it with a phone, stop before paying | anyone |
 | Check that the bank number is right | press the copy button, paste, compare with the bank statement | anyone |
-| Check that a receipt arrives | send one yourself from a phone, then look in the home's e-mail | anyone |
+| Check that a receipt arrives | send one yourself from a phone to the address, then look in the home's e-mail | anyone |
 
 Two rules for every change:
 

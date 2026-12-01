@@ -48,9 +48,11 @@
             <a href="#whatsapp2" data-cfg-whatsapp="2"></a>
           </dd>
         </div>
-        <div class="contact-item">
+        <div class="contact-item" data-email-row>
           <dt class="contact-item__label" data-i18n="contactPage.email"></dt>
-          <dd class="contact-item__value" data-cfg="org.email"></dd>
+          <dd class="contact-item__value">
+            <a href="#" data-cfg-email></a>
+          </dd>
         </div>
         <div class="contact-item">
           <dt class="contact-item__label" data-i18n="contactPage.hours"></dt>
@@ -59,8 +61,11 @@
       </dl>
 
       <div class="contact-map">
-        <div class="ph ph--image map-slot" data-cfg-img="content.contactPage.mapImage"
-             data-cfg-alt="content.contactPage.mapAlt" data-ph-size="1200x800"></div>
+        <!-- The live Google map, not a picture of one. The address it loads is
+             content.contactPage.mapEmbed; empty it and the dashed placeholder
+             comes back instead. -->
+        <div class="ph ph--image map-slot" data-cfg-frame="content.contactPage.mapEmbed"
+             data-ph-size="1200x800"></div>
         <a class="btn btn--ghost btn--block" href="#" data-cfg-href="org.mapsUrl"
            data-i18n="contactPage.map"></a>
       </div>

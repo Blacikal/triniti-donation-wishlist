@@ -88,29 +88,24 @@
     "contactPage.map": "Open map",
     "contactPage.questions": "Questions?",
 
-    /* The receipt page. */
+    "map.title": "Map showing where the home is",
+
+    /* The receipt page asks a question rather than taking a file: this website
+     * has no way to receive one, so it says so and hands over the address. */
     "receiptPage.title": "Send your receipt",
-    "receipt.helpTitle": "How to send it",
-    "receipt.name": "Your name",
-    "receipt.email": "Your e-mail",
-    "receipt.amount": "Amount",
-    "receipt.date": "Date paid",
-    "receipt.method": "Paid by",
-    "receipt.methodQr": "E-wallet QR",
-    "receipt.methodBank": "Bank transfer",
-    "receipt.methodOther": "Something else",
-    "receipt.file": "Receipt file",
-    "receipt.fileHint": "Image or PDF, up to {size} MB.",
-    "receipt.send": "Send receipt",
-    "receipt.sending": "Sending…",
-    "receipt.optional": "optional",
-    "receipt.ok": "Thank you. Your receipt has reached the home.",
-    "receipt.err": "The receipt could not be sent. Please try again, or e-mail it to {email}.",
-    "receipt.badEmail": "That e-mail address looks incomplete. Check it, or leave the field empty.",
-    "receipt.needFile": "Choose the receipt file first.",
-    "receipt.tooBig": "That file is larger than {size} MB.",
-    "receipt.offline": "Upload is not connected yet. Please e-mail your receipt to {email}.",
-    "receipt.or": "Or send it by e-mail to",
+    "receipt.ask": "Do you have a receipt to send?",
+    "receipt.yes": "Yes, I have a receipt",
+    "receipt.no": "No, I have a question",
+    "receipt.howTitle": "Send it by e-mail to",
+    "receipt.yesBody":
+      "Attach the screenshot or the PDF from your bank or e-wallet app. " +
+      "Nothing is uploaded to this page: the message goes straight to the home.",
+    "receipt.noTitle": "Nothing to send, then",
+    "receipt.noBody":
+      "A receipt is only needed after you have paid. If you would like to help, " +
+      "the two ways to give are on the donate page; anything else can go to the " +
+      "contact page.",
+    "receipt.back": "Back to the question",
 
     "footer.lastUpdated": "Last updated",
 
@@ -174,28 +169,22 @@
     "contactPage.map": "Buka peta",
     "contactPage.questions": "Ada soalan?",
 
+    "map.title": "Peta yang menunjukkan lokasi rumah ini",
+
     "receiptPage.title": "Hantar resit anda",
-    "receipt.helpTitle": "Cara menghantarnya",
-    "receipt.name": "Nama anda",
-    "receipt.email": "E-mel anda",
-    "receipt.amount": "Jumlah",
-    "receipt.date": "Tarikh bayaran",
-    "receipt.method": "Dibayar melalui",
-    "receipt.methodQr": "QR e-dompet",
-    "receipt.methodBank": "Pindahan bank",
-    "receipt.methodOther": "Lain-lain",
-    "receipt.file": "Fail resit",
-    "receipt.fileHint": "Imej atau PDF, sehingga {size} MB.",
-    "receipt.send": "Hantar resit",
-    "receipt.sending": "Menghantar…",
-    "receipt.optional": "pilihan",
-    "receipt.ok": "Terima kasih. Resit anda telah sampai ke rumah.",
-    "receipt.err": "Resit tidak dapat dihantar. Sila cuba lagi, atau e-mel ke {email}.",
-    "receipt.badEmail": "Alamat e-mel itu nampak tidak lengkap. Sila semak, atau biarkan ruang itu kosong.",
-    "receipt.needFile": "Pilih fail resit dahulu.",
-    "receipt.tooBig": "Fail itu melebihi {size} MB.",
-    "receipt.offline": "Muat naik belum disambungkan. Sila e-mel resit anda ke {email}.",
-    "receipt.or": "Atau hantar melalui e-mel ke",
+    "receipt.ask": "Adakah anda mempunyai resit untuk dihantar?",
+    "receipt.yes": "Ya, saya ada resit",
+    "receipt.no": "Tidak, saya ada soalan",
+    "receipt.howTitle": "Hantarkannya melalui e-mel ke",
+    "receipt.yesBody":
+      "Sertakan tangkapan skrin atau PDF daripada aplikasi bank atau e-dompet " +
+      "anda. Tiada apa dimuat naik ke halaman ini: mesej itu terus sampai ke rumah.",
+    "receipt.noTitle": "Tiada apa untuk dihantar",
+    "receipt.noBody":
+      "Resit hanya diperlukan selepas anda membuat bayaran. Jika anda ingin " +
+      "membantu, dua cara memberi ada di halaman derma; perkara lain boleh " +
+      "dirujuk di halaman hubungi.",
+    "receipt.back": "Kembali ke soalan",
 
     "footer.lastUpdated": "Kemas kini terakhir",
 
