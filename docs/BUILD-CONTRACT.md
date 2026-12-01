@@ -55,11 +55,11 @@ Any `href` in `config.js` written as `"#whatsapp"` is resolved at render time in
 
 `org.whatsappUrl`, when filled, overrides the built link entirely. When no number resolves, every such link is disabled by the same `disableLink` path as an empty href — a WhatsApp button never silently does nothing, and the missing number is visible rather than guessed.
 
-Sponsorship and gifts of things have no page: their cards, their footer links and the "Talk to us on WhatsApp" button all point at `#whatsapp`.
+Sponsorship and gifts of things have no page of their own: their cards and their footer links lead to `contact.html`, which carries the address, the phone number, the WhatsApp number and the visiting hours together — one place to write to. The Donate card and footer link lead to `donate.html`. The "Talk to us on WhatsApp" button at the foot of `donate.html` still points at `#whatsapp`, because there a message really is the whole interaction.
 
 ### 2.5 Element ids each page must provide
 - Every page: `#site-header`, `#main`, `#site-footer`, `#year`, `#last-updated`.
-- index.html: `#hero-cta` (its `href` ships as `donate.html`, and `content.hero.ctaHref` replaces it), `#donate` (the anchor the header's About/Donate links and the "#donate" target use), `#account-number` (the `<dd>` carrying the account digits), `#copy-account` (the copy button), `#whatsapp` (the anchor the sentinel scrolls to).
+- index.html: `#hero-cta` (its `href` ships as `donate.html`, and `content.hero.ctaHref` replaces it), `#donate` (the anchor the header's About/Donate links and the "#donate" target use), `#account-number` (the `<dd>` carrying the account digits), `#copy-account` (the copy button).
 - donate.html: `#account-number`, `#copy-account`.
 - contact.html: no script-bound ids beyond the shared ones.
 
@@ -107,7 +107,7 @@ The file assigns one global object that every script reads. Keys:
             donation{ title, intro, pageTitle, pageSubtitle, currency,
                       qrImage, qrCaption, ewalletName,
                       bankName, accountName, accountNumber, swift, donateHref },
-            cards[3],         // icon, title, body, href: "#whatsapp", "#whatsapp", "donate.html"
+            cards[3],         // icon, title, body, href: "contact.html", "contact.html", "donate.html"
             about{ body, founded, residents, registration, image, imageAlt },
             programs[2],      // image, imageAlt, title, body
             contactPage{ subtitle, mapImage, mapAlt },

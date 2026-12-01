@@ -24,7 +24,10 @@
  * disabled. org.whatsappUrl exists only for the case where a link other than
  * wa.me/<number> is wanted; leave it "" otherwise.
  *
- * Cards whose href is "#whatsapp" open WhatsApp. Nothing else is needed.
+ * A card or footer link whose href is "#whatsapp" opens WhatsApp directly;
+ * use it only where a message is the whole interaction. "contact.html" is the
+ * better target for anything that needs explaining, because that page carries
+ * the address, the number and the visiting hours side by side.
  */
 window.TRINITI_CONFIG = {
   defaultLocale: "en",
@@ -88,7 +91,7 @@ window.TRINITI_CONFIG = {
         body:
           "Cover one child's meals, school things and medical care month by " +
           "month. Message us and we will explain what it covers.",
-        href: "#whatsapp"
+        href: "contact.html"
       },
       {
         icon: "",
@@ -96,7 +99,7 @@ window.TRINITI_CONFIG = {
         body:
           "Rice, uniforms, school shoes, toiletries: tell us what you would " +
           "like to give and we will arrange a time to receive it.",
-        href: "#whatsapp"
+        href: "contact.html"
       },
       {
         icon: "",
@@ -169,8 +172,8 @@ window.TRINITI_CONFIG = {
       col2Title: "Give",
       col2Links: [
         { label: "Donate", href: "donate.html" },
-        { label: "Sponsor a child", href: "#whatsapp" },
-        { label: "Gift of love", href: "#whatsapp" }
+        { label: "Sponsor a child", href: "contact.html" },
+        { label: "Gift of love", href: "contact.html" }
       ],
       col3Title: "Visit",
       col3Links: [

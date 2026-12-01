@@ -12,7 +12,7 @@ It is built for two kinds of people. Donors get a fast, honest page that still w
 
 - **Three pages, one story** — the home, the ways to give, and how to reach it.
 - **Giving comes first** — the e-wallet QR and the bank account sit directly under the hero on the home page, before any story. Two things to read, nothing to fill in.
-- **Three cards on the home page** — titled *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**. Sponsorship and gifts of things are arranged over WhatsApp; the third card opens the donate page.
+- **Three cards on the home page** — titled *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**. The first two lead to the contact page, where the address, the phone number, the WhatsApp number and the visiting hours sit together; the third card opens the donate page.
 - **No form, no wizard, no amount picker** — the donate page is the QR and the account number, plus a copy button. There is no step to complete and nothing is submitted anywhere.
 - **Two languages** — English (default) and Bahasa Melayu, switched from the header and remembered in the browser. That choice is the only thing the site stores on a visitor's device: `localStorage`, key `triniti.lang`.
 - **An About section** — the home's own words, one image, and three facts (founded, in our care, registration number).
@@ -177,7 +177,7 @@ Three places, and nothing else needs editing.
 
 - The `org` and `content` values ship empty on purpose. An empty value is a dashed "to be filled in" box, not a guess, and nothing about the home is invented here.
 - The two dictionaries carry identical key sets, so one wording change means two edits. A key missing from a dictionary prints its own name on the page.
-- Sponsorship and gifts of things have no page and no form. Their cards, and the footer links that go with them, point at `#whatsapp`, which resolves to the number in `org.whatsapp`.
+- Sponsorship and gifts of things have no page and no form. Their cards, and the footer links that go with them, lead to `contact.html`, where the address, the phone number, the WhatsApp number and the visiting hours sit together, so there is one place to write to. The Donate card leads to `donate.html`.
 
 ---
 

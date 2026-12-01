@@ -757,12 +757,6 @@ button {
   font-size: var(--fs-sm);
 }
 
-.cards4__note {
-  display: flex;
-  justify-content: center;
-  margin-top: var(--s-4);
-}
-
 /* ---------- 11 split sections and facts ---------- */
 
 .split {

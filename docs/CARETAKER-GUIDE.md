@@ -30,7 +30,7 @@ The site is three pages, in two languages: English and Bahasa Melayu.
 
 **The three cards** sit under the heading *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**.
 
-- The first two open WhatsApp, so the donor is talking to a real person at the home.
+- The first two open the contact page, so the donor can see the address, the phone number, the WhatsApp number and the visiting hours in one place, and write to whoever is there.
 - The third opens the donate page.
 
 Nothing is bought and nothing is paid on the site. A donor pays in their own banking or e-wallet app, outside the page.
@@ -92,7 +92,7 @@ Keep to the minutes. Let the caretaker touch the screen from 3:00 onwards; watch
 | --- | --- | --- |
 | 0–3 | 3 min | What the site is, and the one idea behind it |
 | 3–8 | 5 min | The giving block, on the phone, hands on the screen |
-| 8–11 | 3 min | The three cards, and which two open WhatsApp |
+| 8–11 | 3 min | The three cards, and where the first two lead |
 | 11–13 | 2 min | Where a word is changed, and what an empty value looks like |
 | 13–15 | 2 min | Who to contact when something is wrong |
 | **Total** | **15 min** | |
@@ -127,7 +127,7 @@ Then make the point out loud:
 ### 8–11 min · The three cards
 
 1. Ask them to read the three card titles out loud: Sponsor A Child, Gift Of Love, Donate.
-2. Ask: "Someone wants to give rice and school shoes. Which card?" Answer: **Gift Of Love**, which opens WhatsApp, because a gift of things needs a person to arrange a time.
+2. Ask: "Someone wants to give rice and school shoes. Which card?" Answer: **Gift Of Love**, which opens the contact page, because a gift of things needs a person to arrange a time.
 3. Ask: "Someone wants to give money today, quietly, without talking to anyone?" Answer: **Donate**, which opens the give page.
 4. Open each card on the phone and come back with the back button.
 
