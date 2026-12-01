@@ -6,31 +6,32 @@ For the people who look after the children's home. No computer knowledge needed.
 
 ## The one idea behind this site
 
-**The site is a set of finished pages, and nothing on it is typed from the site itself.**
+**The site is a set of finished pages, and no word on it is typed from the site itself.**
 
 There is no login, no dashboard and no data-entry screen. Every word, picture and phone number comes from one file on the computer that holds the project: `assets/js/config.js`. Someone changes a value in that file, saves it, and the site shows the change the next time a page is loaded.
 
-So the caretaker's job is not typing numbers in. It is knowing what the site says, and knowing who to ask when a word, a picture or a phone number has to change.
+So the caretaker's job is not typing numbers in. It is knowing what the site says, and knowing who to ask when a word, a picture or a number has to change.
 
-There is one more thing to know up front: **the site never asks a donor for anything.** No name, no email, no amount to pick, no form to send. It shows two ways to pay and a way to talk to you. That is the whole design, and it is on purpose.
+There is one more thing to know up front: **the site asks a donor for almost nothing.** No name to give before paying, no amount to pick, no form to send. It shows two ways to pay and a way to talk to you. The only thing a donor can send is a copy of a receipt *after* they have paid, and that goes straight to your e-mail.
 
 ---
 
 ## What is on the site
 
-The site is three pages, in two languages: English and Bahasa Melayu.
+The site is four pages, in two languages: English and Bahasa Melayu.
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. A big picture and a welcome line, then the giving block, then the three cards, then the home's own story, then two pages from daily life. |
+| `index.html` | The home page. A big picture and a welcome line, then the giving block, then the three cards, then the home's own story. |
 | `donate.html` | The same giving block on its own page, larger: the e-wallet QR and the bank account, with a button that copies the account number. |
-| `contact.html` | How to reach the home: address, phone, WhatsApp, email, opening hours, a map. |
+| `receipt.html` | For a donor who has already paid and wants the gift recorded. They upload the receipt from their bank app and it arrives in your e-mail. |
+| `contact.html` | How to reach the home: address, the person to contact, both WhatsApp numbers, email, visiting hours, a map. |
 
 **The giving block comes first.** On the home page it sits directly under the welcome line, above everything else, so a donor does not have to read anything to find it. It holds two things only: the QR code for the e-wallet, and the home's bank account. Nothing to fill in, no amount to choose, no step to complete.
 
 **The three cards** sit under the heading *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**.
 
-- The first two open the contact page, so the donor can see the address, the phone number, the WhatsApp number and the visiting hours in one place, and write to whoever is there.
+- The first two cannot be done on a website, so pressing one opens a short note that says so — in whichever language the page is in — with one button that opens the contact page. There the donor sees the address, the person to contact, both WhatsApp numbers and the visiting hours in one place, and writes to whoever is there.
 - The third opens the donate page.
 
 Nothing is bought and nothing is paid on the site. A donor pays in their own banking or e-wallet app, outside the page.
@@ -45,17 +46,17 @@ Three places. Nothing else needs touching.
 
 | What you want to change | Where it lives |
 | --- | --- |
-| The home's own facts — name, address, phone, WhatsApp number, email, opening hours, map link | `org` in `assets/js/config.js` |
-| The welcome line, the story, the pictures, the giving block (QR picture, bank name, account name, account number), the three cards | `content` in `assets/js/config.js` |
-| Buttons, headings, table labels, the words on the placeholder boxes | `dict` in `assets/js/i18n.js`, under `en` for English and `ms` for Bahasa Melayu |
+| The home's own facts — name, address, the person to contact, both WhatsApp numbers, email, visiting hours, map link | `org` in `assets/js/config.js` |
+| The welcome line, the story, the pictures, the giving block (QR picture, bank name, account name, account number), the three cards, the receipt page note | `content` in `assets/js/config.js` |
+| Buttons, headings, table labels, the words on the placeholder boxes, the gift note | `dict` in `assets/js/i18n.js`, under `en` for English and `ms` for Bahasa Melayu |
 
 An empty value in `config.js` is not a mistake. The page shows a dashed box with the words "To be filled in" where a fact or a picture is still missing, so the gap stays visible instead of being guessed. An empty value never means zero, and never means "not needed".
 
-### The one number that turns WhatsApp on
+### The two numbers that turn WhatsApp on
 
-Put the home's WhatsApp number in `org.whatsapp`, written the way a person writes it: `012-345 6789` or `+60 12-345 6789`.
+Put the home's mobile numbers in `org.whatsapp` and `org.whatsapp2`, written the way a person writes them: `016-881 8505` or `+60 12-727 0352`. Both numbers the home gave are mobile numbers, so both are WhatsApp numbers and both are shown on the contact page.
 
-That single value makes every WhatsApp button on the site work at once — the two cards, the footer links, the "Talk to us on WhatsApp" button under the welcome line. While it is empty, all of those buttons are grey and cannot be pressed. That is on purpose: a button that goes nowhere is worse than a button that says "not ready yet".
+Those values make every WhatsApp button on the site work at once — the contact page rows, the footer links, the button under the giving block. While a number is empty, the row for it is not shown at all, so nobody sees a dead button. That is on purpose: a button that goes nowhere is worse than no button.
 
 The site turns the number into a link by itself. A number starting with `0` is read as a Malaysian number and the `0` becomes `60`. You do not have to write the link.
 
@@ -72,6 +73,16 @@ Four values to fill in, in `content.donation`:
 
 The copy button under the account number copies the number, so a donor on a phone does not have to retype fourteen digits. While `accountNumber` is empty the copy button stays grey — there is nothing to copy.
 
+### The receipt page
+
+A donor sometimes pays first and tells you afterwards, and then the gift has no name on it. `receipt.html` is for that: the donor uploads the receipt from their bank or e-wallet app, writes their name if they want to, and presses Send. It arrives in the home's e-mail address, and nothing is kept on the website.
+
+There is one sentence to know before you show it:
+
+> If the Send button is grey, the upload is not switched on yet. The page still shows the e-mail address, so a donor can send the receipt the ordinary way.
+
+Switching the upload on is a job for whoever looks after the code, and it is written down in `backend/README.md`. It needs one small free server from Cloudflare. Until then the send button stays grey and the e-mail address does the work — and that is a working site, not a broken one.
+
 ---
 
 ## Before the day — 10 minutes, not part of the script
@@ -79,6 +90,8 @@ The copy button under the account number copies the number, so a donor on a phon
 - Open the site once on the laptop you will use, and once on your phone.
 - Scan the QR with a phone once, and stop before paying, to prove it opens the right app.
 - Press the copy button once, and paste into a message, to prove it copies.
+- Press a Lend a Hand card once, to see the note it opens.
+- Open `receipt.html` once and check whether the Send button is grey or not, so you know what to say on the day.
 - Print the one-page card at the end of this guide.
 - Write the address of the site on the printed card.
 
@@ -92,9 +105,9 @@ Keep to the minutes. Let the caretaker touch the screen from 3:00 onwards; watch
 | --- | --- | --- |
 | 0–3 | 3 min | What the site is, and the one idea behind it |
 | 3–8 | 5 min | The giving block, on the phone, hands on the screen |
-| 8–11 | 3 min | The three cards, and where the first two lead |
+| 8–11 | 3 min | The three cards, the note they open, and where they lead |
 | 11–13 | 2 min | Where a word is changed, and what an empty value looks like |
-| 13–15 | 2 min | Who to contact when something is wrong |
+| 13–15 | 2 min | The receipt page, and who to contact when something is wrong |
 | **Total** | **15 min** | |
 
 ### 0–3 min · What the site is, and the one idea
@@ -105,7 +118,7 @@ Say this, in your own words:
 
 > This is the home's page. The first thing a visitor sees is how to give: the QR code and the bank number. Nothing else is asked of them — no name, no form, no amount to choose.
 >
-> Under that are three doors. Two of them open WhatsApp, so the person is talking to us. The third opens the give page.
+> Under that are three doors. Two of them say, politely, that a gift of things or a sponsorship is arranged by talking to us, and they show the way to reach us. The third opens the give page.
 >
 > Everything is in English and Bahasa Melayu — the two buttons at the top. The same page, two languages.
 
@@ -127,13 +140,14 @@ Then make the point out loud:
 ### 8–11 min · The three cards
 
 1. Ask them to read the three card titles out loud: Sponsor A Child, Gift Of Love, Donate.
-2. Ask: "Someone wants to give rice and school shoes. Which card?" Answer: **Gift Of Love**, which opens the contact page, because a gift of things needs a person to arrange a time.
-3. Ask: "Someone wants to give money today, quietly, without talking to anyone?" Answer: **Donate**, which opens the give page.
-4. Open each card on the phone and come back with the back button.
+2. Ask them to press **Sponsor A Child**. A short note appears. Let them read it, then press the button in it, and let them land on the contact page. Come back with the back button.
+3. Ask: "Someone wants to give rice and school shoes. Which card?" Answer: **Gift Of Love** — same note, same page, because a gift of things needs a person to arrange a time.
+4. Ask: "Someone wants to give money today, quietly, without talking to anyone?" Answer: **Donate**, which opens the give page.
+5. Switch to Bahasa Melayu, press a card again, and show that the note followed the language.
 
 Say:
 
-> Two doors lead to a person, one leads to the bank. That is the whole choice a donor makes.
+> Two doors lead to a person, one leads to the bank. That is the whole choice a donor makes. The note is there because a website cannot take delivery of a school bag.
 
 ### 11–13 min · Where a word is changed
 
@@ -141,15 +155,19 @@ Open `assets/js/config.js` on the laptop and let them look at it, without touchi
 
 1. Point at a line with words between quotes. Say: "This is where a sentence lives. Change the words, save the file, reload the page."
 2. Point at a line with `""` and say: "This is a gap. Empty means we have not been given that fact yet, and the page shows a dashed box so we do not forget it."
-3. Point at the top of the file and say: "Phone, WhatsApp, email and the bank account are empty on purpose. The home has not given them to us yet. Nobody guessed them."
+3. Point at the top of the file and say: "The visiting hours, the map link and the bank account are empty on purpose. The home has not given them to us yet. Nobody guessed them."
 
 Say:
 
 > When a fact changes, one line changes. Nothing is typed into the website itself.
 
-### 13–15 min · Who to contact when something is wrong
+### 13–15 min · The receipt page, and who to contact
 
-Write this on the printed card, in front of them:
+Open `receipt.html` and let them look at it. Say:
+
+> This is for the donor who pays first and tells us after. The site does not keep the receipt — it forwards it to our e-mail and forgets it. If the Send button is grey, the upload is not switched on yet and the e-mail address below does the same job.
+
+Then write this on the printed card, in front of them:
 
 > Who to call when something is wrong: **[TODO: name and phone number]**
 
@@ -161,7 +179,7 @@ Say:
 
 ---
 
-## Three things that look like mistakes, and are not
+## Four things that look like mistakes, and are not
 
 ### 1. A dashed box that says "To be filled in"
 
@@ -171,13 +189,13 @@ Say:
 
 **What to do:** nothing, until the home has the real value. Then whoever looks after the code fills it in `assets/js/config.js`, and the box turns into the text or the picture.
 
-### 2. A card or a button that is grey and will not press
+### 2. A WhatsApp row or a button that is grey and will not press
 
-**What it looks like:** a card that cannot be clicked, or a button that Tab skips over.
+**What it looks like:** a card that cannot be clicked, a button that Tab skips over, or a contact row that is simply not there.
 
-**Why:** the value behind it is empty. A WhatsApp button goes grey while `org.whatsapp` is empty; a footer link goes grey while its address is empty. The page disabled it on purpose rather than sending a donor to a dead end.
+**Why:** the value behind it is empty. A WhatsApp row disappears while its number is empty; a footer link goes grey while its address is empty. The page dealt with it on purpose rather than sending a donor to a dead end.
 
-**What to do:** fill in the value. For WhatsApp, that is one line: `org.whatsapp`.
+**What to do:** fill in the value. For WhatsApp, that is one line: `org.whatsapp` or `org.whatsapp2`.
 
 ### 3. The copy button will not press
 
@@ -187,6 +205,14 @@ Say:
 
 **What to do:** fill in the account number, exactly as the bank prints it.
 
+### 4. The Send button on the receipt page is grey
+
+**What it looks like:** the form is there, the fields can be typed in, and Send will not press.
+
+**Why:** `content.receipt.endpoint` is empty — the upload has not been switched on.
+
+**What to do:** nothing, on the day. The e-mail address is shown next to the form, so a donor can still send the receipt. Switching the upload on is written down in `backend/README.md`.
+
 ---
 
 ## One-page card
@@ -195,16 +221,18 @@ Keep this beside the computer.
 
 | I want to… | Do this | Who does it |
 | --- | --- | --- |
-| Change the phone number, the address, the opening hours | `org` in `assets/js/config.js` | whoever looks after the code |
-| Make every WhatsApp button work | `org.whatsapp` in `assets/js/config.js` — one line | whoever looks after the code |
+| Change the address, the person to contact, the visiting hours | `org` in `assets/js/config.js` | whoever looks after the code |
+| Make every WhatsApp button work | `org.whatsapp` and `org.whatsapp2` in `assets/js/config.js` — one line each | whoever looks after the code |
 | Change the QR picture, the e-wallet name, the bank details | `content.donation` in `assets/js/config.js` | whoever looks after the code |
-| Change a sentence on one of the three cards, or where it leads | `content.cards` in `assets/js/config.js` | whoever looks after the code |
-| Change the story, or a picture | `content.about`, `content.programs`, `content.hero` in `assets/js/config.js` | whoever looks after the code |
-| Change a button label or a table label | `dict` in `assets/js/i18n.js`, under `en` and `ms` | whoever looks after the code |
+| Change a sentence on one of the three cards, or where it leads, or whether it shows the note | `content.cards` in `assets/js/config.js` | whoever looks after the code |
+| Change the story, or a picture | `content.about` and `content.hero` in `assets/js/config.js` | whoever looks after the code |
+| Change the receipt page wording, or switch the upload on | `content.receipt` in `assets/js/config.js`, and `backend/README.md` | whoever looks after the code |
+| Change a button label, a table label, or the note the cards show | `dict` in `assets/js/i18n.js`, under `en` and `ms` | whoever looks after the code |
 | Show the site to someone | open the address in any browser — no app needed, works on a phone | anyone |
 | Switch language | the two buttons at the top of the page | anyone |
 | Check that the QR works | scan it with a phone, stop before paying | anyone |
 | Check that the bank number is right | press the copy button, paste, compare with the bank statement | anyone |
+| Check that a receipt arrives | send one yourself from a phone, then look in the home's e-mail | anyone |
 
 Two rules for every change:
 

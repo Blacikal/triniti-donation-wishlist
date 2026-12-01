@@ -12,32 +12,41 @@
  *     registration number come from the home's own profile sheet, so they are
  *     written in. Everything about the home in content.* is draft wording taken
  *     from that sheet; edit it freely.
- *   - Phone, WhatsApp, e-mail, visiting hours and the bank account are left
- *     empty on purpose: the home has not given them to this repository yet.
- *     An empty value renders as a placeholder box, never as invented data.
+ *   - The two numbers, the contact person and the e-mail address are the ones
+ *     the home gave for this website. Visiting hours and the bank account are
+ *     still empty: an empty value renders as a placeholder box, never as
+ *     invented data.
  *
  * WHATSAPP
- * Put the number in org.whatsapp the way a person would write it, e.g.
- * "012-345 6789" or "+60 12-345 6789". Every WhatsApp link on the site is
- * derived from it: digits only, and a leading 0 is read as a Malaysian number
- * and becomes 60. Until it is filled in, every WhatsApp button stays visibly
- * disabled. org.whatsappUrl exists only for the case where a link other than
- * wa.me/<number> is wanted; leave it "" otherwise.
+ * Both numbers the home gave are mobile numbers, so both are WhatsApp numbers
+ * and each is shown as a WhatsApp link. Write them the way a person would,
+ * e.g. "012-345 6789" or "+60 12-345 6789". Every WhatsApp link on the site is
+ * derived from them: digits only, and a leading 0 is read as a Malaysian
+ * number and becomes 60. org.whatsapp is the first number and the one the
+ * generic "WhatsApp us" buttons use; org.whatsapp2 is the second. Either one
+ * left "" simply disappears from the page - no disabled button, no gap.
  *
- * A card or footer link whose href is "#whatsapp" opens WhatsApp directly;
- * use it only where a message is the whole interaction. "contact.html" is the
- * better target for anything that needs explaining, because that page carries
- * the address, the number and the visiting hours side by side.
+ * A card or footer link whose href is "#whatsapp" opens the first number;
+ * "#whatsapp2" opens the second. "contact.html" is the better target for
+ * anything that needs explaining, because that page carries the address, both
+ * numbers and the visiting hours side by side.
+ *
+ * RECEIPT UPLOAD
+ * receipt.endpoint is the address of the small Cloudflare Worker in
+ * backend/worker.js that forwards an uploaded receipt to org.email. Leave it
+ * "" and the receipt page renders its form disabled with a note saying the
+ * upload is not connected yet - it never pretends to send.
  */
 window.TRINITI_CONFIG = {
   defaultLocale: "en",
   org: {
     name: "Rumah Kanak-Kanak Triniti",
     address: "No. 8, Jalan 12/6, 46200 Petaling Jaya, Selangor, Malaysia",
-    phone: "",
-    whatsapp: "",
+    contactPerson: "Ms. Helen",
+    whatsapp: "016-881 8505",
+    whatsapp2: "+60 12-727 0352",
     whatsappUrl: "",
-    email: "",
+    email: "trinityhome_pj@yahoo.co.uk",
     hours: "",
     mapsUrl: ""
   },
@@ -84,6 +93,10 @@ window.TRINITI_CONFIG = {
       donateHref: "donate.html"
     },
 
+    /* Sponsor A Child and Gift Of Love are not things this website can take.
+     * A click on either card opens a short note saying so and pointing at the
+     * contact page, instead of navigating anywhere. The href below is only
+     * the fallback for a visitor without JavaScript. */
     cards: [
       {
         icon: "",
@@ -91,7 +104,8 @@ window.TRINITI_CONFIG = {
         body:
           "Cover one child's meals, school things and medical care month by " +
           "month. Message us and we will explain what it covers.",
-        href: "contact.html"
+        href: "contact.html",
+        modal: true
       },
       {
         icon: "",
@@ -99,13 +113,15 @@ window.TRINITI_CONFIG = {
         body:
           "Rice, uniforms, school shoes, toiletries: tell us what you would " +
           "like to give and we will arrange a time to receive it.",
-        href: "contact.html"
+        href: "contact.html",
+        modal: true
       },
       {
         icon: "",
         title: "Donate",
         body: "Scan the QR or transfer to the home's bank account. No form to fill in.",
-        href: "donate.html"
+        href: "donate.html",
+        modal: false
       }
     ],
 
@@ -126,34 +142,6 @@ window.TRINITI_CONFIG = {
       imageAlt: ""
     },
 
-    programs: [
-      {
-        image: "",
-        imageAlt: "",
-        title: "Everyday life at the home",
-        body:
-          "A stay-in administrator who is a mother to the children, two " +
-          "caregivers, and part-time volunteers who help run the office. The " +
-          "children study at government schools; two are in vocational training, " +
-          "one in culinary school and one in electrical studies.",
-        linkLabel: "",
-        linkHref: ""
-      },
-      {
-        image: "",
-        imageAlt: "",
-        title: "Beyond the gate",
-        body:
-          "Outdoor programmes with universities, colleges and companies: " +
-          "environment awareness, civic consciousness and spiritual teaching " +
-          "during the weekends. Our vision is to live like a family, so that " +
-          "children from hard circumstances grow up with shelter, a stable " +
-          "environment and a proper education.",
-        linkLabel: "",
-        linkHref: ""
-      }
-    ],
-
     contactPage: {
       subtitle:
         "Write, call or message us. For sponsorship and gifts of things, " +
@@ -162,11 +150,28 @@ window.TRINITI_CONFIG = {
       mapAlt: ""
     },
 
+    /* The page behind "Receipt". It exists so a donor who has already paid can
+     * send in the proof: the home needs it to thank the donor and to keep its
+     * own accounts straight. */
+    receipt: {
+      title: "Send your receipt",
+      subtitle:
+        "Already paid? Upload the receipt from your bank or e-wallet app and " +
+        "it goes straight to the home, so the donation can be recorded and " +
+        "acknowledged.",
+      endpoint: "",
+      note:
+        "Image or PDF, up to 8 MB. The file is sent only to the home's " +
+        "e-mail address; nothing is stored on this website.",
+      maxMb: 8
+    },
+
     footer: {
       col1Title: "The home",
       col1Links: [
         { label: "About us", href: "index.html#about" },
         { label: "How to give", href: "donate.html" },
+        { label: "Send a receipt", href: "receipt.html" },
         { label: "Contact", href: "contact.html" }
       ],
       col2Title: "Give",

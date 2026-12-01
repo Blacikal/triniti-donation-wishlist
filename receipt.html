@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send your receipt &middot; Rumah Kanak-Kanak Triniti</title>
+<meta name="description" content="Already donated to Rumah Kanak-Kanak Triniti? Upload the receipt from your bank or e-wallet app and it goes straight to the home.">
+<meta name="theme-color" content="#fffdf8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="receipt">
+<a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
+
+<div id="site-header"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="shell">
+      <h1 class="page-hero__title" data-i18n="receiptPage.title"></h1>
+      <p class="page-hero__lead" data-cfg="content.receipt.subtitle"></p>
+    </div>
+  </section>
+
+  <!-- The home needs proof of a payment to record it and to thank the donor.
+       The form is the short way to send that proof: the file is forwarded to
+       the home's e-mail address by the small worker in backend/, and nothing
+       is stored on this website. With no endpoint configured the form renders
+       disabled and says so, instead of pretending to send. -->
+  <section class="section">
+    <div class="shell receipt-grid">
+
+      <div class="receipt-card">
+        <form class="receipt-form" id="receipt-form" novalidate>
+          <div class="field">
+            <label class="field__label" for="r-name" data-i18n="receipt.name"></label>
+            <input class="field__input" id="r-name" name="name" type="text"
+                   maxlength="120" autocomplete="name">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="r-email">
+              <span data-i18n="receipt.email"></span>
+              <span class="field__optional" data-i18n="receipt.optional"></span>
+            </label>
+            <input class="field__input" id="r-email" name="email" type="email"
+                   maxlength="160" autocomplete="email">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="r-amount" data-i18n="receipt.amount"></label>
+            <input class="field__input" id="r-amount" name="amount" type="text"
+                   maxlength="40" inputmode="decimal">
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="r-date" data-i18n="receipt.date"></label>
+            <input class="field__input" id="r-date" name="date" type="date">
+          </div>
+
+          <fieldset class="field">
+            <legend class="field__label" data-i18n="receipt.method"></legend>
+            <div class="radio-row">
+              <label>
+                <input type="radio" name="method" value="qr" checked>
+                <span data-i18n="receipt.methodQr"></span>
+              </label>
+              <label>
+                <input type="radio" name="method" value="bank">
+                <span data-i18n="receipt.methodBank"></span>
+              </label>
+              <label>
+                <input type="radio" name="method" value="other">
+                <span data-i18n="receipt.methodOther"></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field field--file">
+            <label class="field__label" for="r-file" data-i18n="receipt.file"></label>
+            <input class="field__input" id="r-file" name="receipt" type="file"
+                   accept="image/*,application/pdf">
+            <p class="field__hint" id="r-file-hint"></p>
+          </div>
+
+          <button class="btn btn--primary btn--block" type="submit" id="receipt-send"
+                  data-i18n="receipt.send"></button>
+
+          <p class="receipt-status" id="receipt-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+
+      <aside class="receipt-aside">
+        <h2 class="receipt-aside__title" data-i18n="receipt.helpTitle"></h2>
+        <p class="receipt-aside__body" data-cfg="content.receipt.note"></p>
+        <p class="receipt-aside__body">
+          <span data-i18n="receipt.or"></span>
+          <a class="receipt-aside__mail" href="#" id="receipt-mail"></a>
+        </p>
+      </aside>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell contact-strip">
+      <p class="contact-strip__text" data-i18n="contactPage.questions"></p>
+      <a class="btn btn--primary" href="contact.html" data-i18n="nav.contact"></a>
+    </div>
+  </section>
+
+</main>
+
+<div id="site-footer"></div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/receipt.js"></script>
+</body>
+</html>

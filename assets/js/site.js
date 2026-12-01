@@ -13,10 +13,18 @@
  *
  * LINKS THAT OPEN WHATSAPP
  * Any href in config.js written as "#whatsapp" is turned into the home's
- * wa.me link here, built once from org.whatsapp. While that number is empty
- * every such link is rendered disabled - no href, aria-disabled, is-disabled -
- * so nobody lands on a broken WhatsApp address, and the missing number is
- * visible instead of hidden. org.whatsappUrl overrides the built link.
+ * wa.me link here, built once from org.whatsapp; "#whatsapp2" builds it from
+ * org.whatsapp2 instead. While a number is empty every link to it is rendered
+ * disabled - no href, aria-disabled, is-disabled - so nobody lands on a broken
+ * WhatsApp address, and the missing number is visible instead of hidden.
+ * org.whatsappUrl overrides the link built from org.whatsapp.
+ *
+ * THE GIFT NOTE
+ * A card in config.js with modal: true (Sponsor A Child, Gift Of Love) is
+ * something this website cannot take: those are arranged by message. Clicking
+ * one opens a short note in the current language instead of navigating, with
+ * one button that goes on to the contact page. Without JavaScript the card
+ * still works, because its href points at that page.
  */
 (function (window, document) {
   "use strict";
@@ -24,6 +32,7 @@
   var cfg = window.TRINITI_CONFIG || {};
   var PLACEHOLDER_MODE = cfg.placeholders === "blank" ? "blank" : "hint";
   var WHATSAPP_SENTINEL = "#whatsapp";
+  var WHATSAPP_SENTINEL_2 = "#whatsapp2";
 
   /* ---------- small helpers ---------- */
 
@@ -104,8 +113,16 @@
 
   /* The resolved wa.me link, or "" when the number is missing. Computed on
    * each call rather than cached: config.js may be edited while the page is
-   * open, and the cost is two regular expressions. */
-  function whatsapp() {
+   * open, and the cost is two regular expressions.
+   *
+   * The home gave two mobile numbers, so both are WhatsApp numbers. `slot` is
+   * 1 for org.whatsapp and 2 for org.whatsapp2; org.whatsappUrl overrides the
+   * first one only, because a custom link is about the main number. */
+  function whatsapp(slot) {
+    if (slot === 2) {
+      var digits2 = whatsappDigits(get("org.whatsapp2"));
+      return digits2 === "" ? "" : "https://wa.me/" + digits2;
+    }
     var explicit = get("org.whatsappUrl");
     if (isFilled(explicit)) { return explicit; }
     var digits = whatsappDigits(get("org.whatsapp"));
@@ -117,6 +134,7 @@
   function resolveHref(href) {
     if (!isFilled(href)) { return ""; }
     if (href === WHATSAPP_SENTINEL) { return whatsapp(); }
+    if (href === WHATSAPP_SENTINEL_2) { return whatsapp(2); }
     return href;
   }
 
@@ -221,15 +239,21 @@
     }
   }
 
-  /* A node that shows the WhatsApp number and links to it. The whole element
-   * is the link, so the number the visitor reads is the number they reach. */
+  /* A node that shows a WhatsApp number and links to it. The whole element
+   * is the link, so the number the visitor reads is the number they reach.
+   * data-cfg-whatsapp="2" makes it show and link org.whatsapp2. A node whose
+   * number is missing is not left behind as a grey stub: the number was never
+   * given, so the whole row goes. */
   function applyWhatsAppNodes(root) {
     var nodes = root.querySelectorAll("[data-cfg-whatsapp]");
     for (var i = 0; i < nodes.length; i++) {
       var node = nodes[i];
-      var href = whatsapp();
-      var number = get("org.whatsapp");
+      var slot = String(node.getAttribute("data-cfg-whatsapp")) === "2" ? 2 : 1;
+      var href = whatsapp(slot);
+      var number = get(slot === 2 ? "org.whatsapp2" : "org.whatsapp");
       if (href === "") {
+        var row = node.closest ? node.closest("[data-whatsapp-row]") : null;
+        if (row && row.parentNode) { row.parentNode.removeChild(row); continue; }
         markMissing(node);
         disableLink(node);
         node.setAttribute("title", t("whatsapp.missing"));
@@ -318,6 +342,7 @@
   var NAV = [
     { href: "index.html#about", key: "nav.about", page: "" },
     { href: "donate.html", key: "nav.donate", page: "donate" },
+    { href: "receipt.html", key: "nav.receipt", page: "receipt" },
     { href: "contact.html", key: "nav.contact", page: "contact" }
   ];
 
@@ -430,6 +455,96 @@
     }
   }
 
+  /* ---------- the gift note ---------- */
+
+  /* Sponsor A Child and Gift Of Love cannot be done on this website; they are
+   * arranged by message with the home. A click on either card opens this note
+   * instead of following the link, in whichever language the page is in. The
+   * card's href is left alone, so with JavaScript off the visitor still lands
+   * on the contact page - the note is an improvement, not the only way in. */
+  var modalHost = null;
+  var modalReturnFocus = null;
+
+  function modalMarkup() {
+    return '<div class="modal" id="gift-note" hidden>' +
+      '<div class="modal__backdrop" data-modal-close></div>' +
+      '<div class="modal__box" role="dialog" aria-modal="true"' +
+        ' aria-labelledby="gift-note-title">' +
+        '<h2 class="modal__title" id="gift-note-title" data-i18n="modal.giftTitle"></h2>' +
+        '<p class="modal__body" data-i18n="modal.giftBody"></p>' +
+        '<div class="modal__actions">' +
+          '<a class="btn btn--primary" href="contact.html" data-i18n="modal.goto"></a>' +
+          '<button class="btn btn--ghost" type="button" data-modal-close' +
+            ' data-i18n="modal.close"></button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function modalOpen() {
+    return !!(modalHost && !modalHost.hasAttribute("hidden"));
+  }
+
+  function openModal(trigger) {
+    if (!modalHost) { return; }
+    modalReturnFocus = trigger || null;
+    modalHost.removeAttribute("hidden");
+    addClass(document.body, "has-modal");
+    var first = modalHost.querySelector(".modal__actions .btn");
+    if (first && first.focus) { first.focus(); }
+  }
+
+  function closeModal() {
+    if (!modalHost) { return; }
+    modalHost.setAttribute("hidden", "hidden");
+    removeClass(document.body, "has-modal");
+    if (modalReturnFocus && modalReturnFocus.focus) { modalReturnFocus.focus(); }
+    modalReturnFocus = null;
+  }
+
+  function cardModal(index) {
+    var cards = get("content.cards");
+    if (!cards || !cards[index]) { return false; }
+    return cards[index].modal === true;
+  }
+
+  function onDocumentClick(event) {
+    var node = event.target;
+    while (node && node !== document) {
+      if (node.getAttribute) {
+        if (node.getAttribute("data-modal-close") !== null) {
+          event.preventDefault();
+          closeModal();
+          return;
+        }
+        var card = node.getAttribute("data-modal-card");
+        if (card !== null) {
+          if (!cardModal(Number(card))) { return; }
+          event.preventDefault();
+          openModal(node);
+          return;
+        }
+      }
+      node = node.parentNode;
+    }
+  }
+
+  function onDocumentKey(event) {
+    if (event.key === "Escape" && modalOpen()) {
+      event.preventDefault();
+      closeModal();
+    }
+  }
+
+  function renderModal() {
+    modalHost = document.createElement("div");
+    modalHost.innerHTML = modalMarkup();
+    modalHost = modalHost.firstChild;
+    document.body.appendChild(modalHost);
+    applyContent(modalHost);
+    applyI18n(modalHost);
+  }
+
   /* ---------- init ---------- */
 
   function setYear() {
@@ -448,6 +563,7 @@
     renderFooter();
     applyContent(document);
     applyI18n(document);
+    if (modalHost) { applyI18n(modalHost); }
     setYear();
     syncLangPressed();
   }
@@ -455,10 +571,13 @@
   function init() {
     renderHeader();
     renderFooter();
+    renderModal();
     applyContent(document);
     applyI18n(document);
     setYear();
     window.addEventListener("i18n:changed", onLocaleChanged);
+    document.addEventListener("click", onDocumentClick);
+    document.addEventListener("keydown", onDocumentKey);
     syncLangPressed();
   }
 

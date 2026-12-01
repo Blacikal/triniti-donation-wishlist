@@ -39,6 +39,7 @@
     "nav.about": "About",
     "nav.contact": "Contact",
     "nav.donate": "Donate",
+    "nav.receipt": "Receipt",
     "nav.label": "Main",
 
     "about.title": "About us",
@@ -67,14 +68,49 @@
     "whatsapp.cta": "WhatsApp us",
     "whatsapp.missing": "WhatsApp number not added yet",
 
+    /* The note that opens when a visitor clicks Sponsor A Child or Gift Of
+     * Love. Those two cannot be done on this website, so the note says so and
+     * hands the visitor over to the contact page. */
+    "modal.giftTitle": "Sponsorship and gifts are arranged by message",
+    "modal.giftBody":
+      "If you would like to give the children a gift, or sponsor a child " +
+      "through their schooling, please contact us directly.",
+    "modal.goto": "Go to the contact page",
+    "modal.close": "Close",
+
     "contactPage.title": "Contact us",
+    "contactPage.person": "Contact person",
     "contactPage.address": "Address",
-    "contactPage.phone": "Phone",
     "contactPage.whatsapp": "WhatsApp",
+    "contactPage.whatsapp2": "WhatsApp, second number",
     "contactPage.email": "Email",
     "contactPage.hours": "Visiting hours",
     "contactPage.map": "Open map",
     "contactPage.questions": "Questions?",
+
+    /* The receipt page. */
+    "receiptPage.title": "Send your receipt",
+    "receipt.helpTitle": "How to send it",
+    "receipt.name": "Your name",
+    "receipt.email": "Your e-mail",
+    "receipt.amount": "Amount",
+    "receipt.date": "Date paid",
+    "receipt.method": "Paid by",
+    "receipt.methodQr": "E-wallet QR",
+    "receipt.methodBank": "Bank transfer",
+    "receipt.methodOther": "Something else",
+    "receipt.file": "Receipt file",
+    "receipt.fileHint": "Image or PDF, up to {size} MB.",
+    "receipt.send": "Send receipt",
+    "receipt.sending": "Sending…",
+    "receipt.optional": "optional",
+    "receipt.ok": "Thank you. Your receipt has reached the home.",
+    "receipt.err": "The receipt could not be sent. Please try again, or e-mail it to {email}.",
+    "receipt.badEmail": "That e-mail address looks incomplete. Check it, or leave the field empty.",
+    "receipt.needFile": "Choose the receipt file first.",
+    "receipt.tooBig": "That file is larger than {size} MB.",
+    "receipt.offline": "Upload is not connected yet. Please e-mail your receipt to {email}.",
+    "receipt.or": "Or send it by e-mail to",
 
     "footer.lastUpdated": "Last updated",
 
@@ -92,6 +128,7 @@
     "nav.about": "Tentang",
     "nav.contact": "Hubungi",
     "nav.donate": "Derma",
+    "nav.receipt": "Resit",
     "nav.label": "Utama",
 
     "about.title": "Tentang kami",
@@ -120,14 +157,45 @@
     "whatsapp.cta": "WhatsApp kami",
     "whatsapp.missing": "Nombor WhatsApp belum ditambah",
 
+    "modal.giftTitle": "Penajaan dan sumbangan barangan diurus melalui mesej",
+    "modal.giftBody":
+      "Jika anda ingin memberikan hadiah kepada anak-anak, atau menaja " +
+      "seorang anak sehingga tamat persekolahan, sila hubungi kami terus.",
+    "modal.goto": "Pergi ke halaman hubungi",
+    "modal.close": "Tutup",
+
     "contactPage.title": "Hubungi kami",
+    "contactPage.person": "Orang untuk dihubungi",
     "contactPage.address": "Alamat",
-    "contactPage.phone": "Telefon",
     "contactPage.whatsapp": "WhatsApp",
+    "contactPage.whatsapp2": "WhatsApp, nombor kedua",
     "contactPage.email": "E-mel",
     "contactPage.hours": "Waktu melawat",
     "contactPage.map": "Buka peta",
     "contactPage.questions": "Ada soalan?",
+
+    "receiptPage.title": "Hantar resit anda",
+    "receipt.helpTitle": "Cara menghantarnya",
+    "receipt.name": "Nama anda",
+    "receipt.email": "E-mel anda",
+    "receipt.amount": "Jumlah",
+    "receipt.date": "Tarikh bayaran",
+    "receipt.method": "Dibayar melalui",
+    "receipt.methodQr": "QR e-dompet",
+    "receipt.methodBank": "Pindahan bank",
+    "receipt.methodOther": "Lain-lain",
+    "receipt.file": "Fail resit",
+    "receipt.fileHint": "Imej atau PDF, sehingga {size} MB.",
+    "receipt.send": "Hantar resit",
+    "receipt.sending": "Menghantar…",
+    "receipt.optional": "pilihan",
+    "receipt.ok": "Terima kasih. Resit anda telah sampai ke rumah.",
+    "receipt.err": "Resit tidak dapat dihantar. Sila cuba lagi, atau e-mel ke {email}.",
+    "receipt.badEmail": "Alamat e-mel itu nampak tidak lengkap. Sila semak, atau biarkan ruang itu kosong.",
+    "receipt.needFile": "Pilih fail resit dahulu.",
+    "receipt.tooBig": "Fail itu melebihi {size} MB.",
+    "receipt.offline": "Muat naik belum disambungkan. Sila e-mel resit anda ke {email}.",
+    "receipt.or": "Atau hantar melalui e-mel ke",
 
     "footer.lastUpdated": "Kemas kini terakhir",
 
