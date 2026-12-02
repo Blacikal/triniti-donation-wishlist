@@ -17,7 +17,7 @@ It is built for two kinds of people. Donors get a fast, honest page that still w
 - **No form, no wizard, no amount picker** — the donate page is the QR and the account number, plus a copy button. There is no step to complete and nothing is submitted anywhere.
 - **A receipt page that asks instead of pretending** — a donor who has already paid needs to get the proof to the home, and this site cannot receive a file. So the page asks the question and, if the answer is yes, shows the home's e-mail address. Nothing is uploaded and nothing is stored. See [The receipt question](#the-receipt-question).
 - **Two languages** — English (default) and Bahasa Melayu, switched from the header and remembered in the browser. That choice is the only thing the site stores on a visitor's device: `localStorage`, key `triniti.lang`.
-- **An About section** — the home's own words, one picture (three photographs from the home's year, stacked on the left), and three facts (founded, in our care, registration number).
+- **An About section** — the home's own words, one picture (children and staff in traditional dress at a Bodimas Charitable Foundation event), and three facts (founded, in our care, registration number).
 - **Zero hosting cost** — plain files on GitHub Pages. No database, no monthly bill, no server to keep alive.
 - **No build step** — no npm, no bundler, no framework, no CDN, no external fonts. What is in the repository is what the browser runs.
 
@@ -83,7 +83,7 @@ Every editable value in `assets/js/config.js` ships as an empty string, and `ass
 | `null` in a text slot | that node is removed from the page entirely |
 
 - `placeholders: "hint"` writes the hint words. `placeholders: "blank"` keeps the dashed box but leaves it empty, so the layout keeps its height.
-- Images are always dashed and labelled until a path is filled in. The label reads "Image · Suggested size", followed by the size the page asks for in the element's `data-ph-size` attribute — 700x1021 in the About split, 900x900 in the QR slot, 64x64 on a card icon.
+- Images are always dashed and labelled until a path is filled in. The label reads "Image · Suggested size", followed by the size the page asks for in the element's `data-ph-size` attribute — 1000x750 in the About split, 900x900 in the QR slot, 64x64 on a card icon.
 - An empty list — `content.footer.col1Links` — draws two dashed rows.
 - The hint words are dictionary entries (`placeholder.todo`, `placeholder.image`, `placeholder.size`), so they appear in the visitor's language.
 - A link whose `href` value is empty is disabled: no `href`, `aria-disabled="true"`, and no keyboard tab stop.
@@ -98,7 +98,7 @@ The markup hooks are `data-cfg` (text), `data-cfg-href` (link target), `data-cfg
 
 The top of the home page is `#hero-slides`, one empty element carrying `data-cfg-slides="content.hero.images"`. `site.js` builds everything inside it: one `figure` per entry of that array, each holding one `img`, and one dot per entry. The first picture loads eagerly and the rest lazily.
 
-The strip advances every six seconds and stops for good the moment a dot is pressed — a visitor who has chosen a picture is not made to lose it. It also holds while the pointer or the keyboard focus is inside it, does not start at all under `prefers-reduced-motion: reduce` or in a background tab, and needs at least two pictures to run. Switching language re-words the dots (`hero.slide`, `hero.label`) without reloading a photograph, because the strip is only rebuilt when the list of paths actually changes. Nothing is written to the browser: a reload starts at the first picture.
+The strip turns over once a second, with a short cross-fade between pictures, and stops for good the moment a dot is pressed — a visitor who has chosen a picture is not made to lose it. It also holds while the pointer or the keyboard focus is inside it, does not start at all under `prefers-reduced-motion: reduce` or in a background tab, and needs at least two pictures to run. Switching language re-words the dots (`hero.slide`, `hero.label`) without reloading a photograph, because the strip is only rebuilt when the list of paths actually changes. Nothing is written to the browser: a reload starts at the first picture.
 
 The four photographs and the About picture are files under `assets/img/`, and the three card icons are small SVGs drawn for this site in the same green the buttons use. To change a picture, replace the file or point the `src` at another path — there is no build step and no resizing step.
 

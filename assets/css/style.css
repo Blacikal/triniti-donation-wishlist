@@ -536,7 +536,10 @@ button {
  * wide (they were taken on a phone held sideways), so the slot is wider than
  * the old 4/3 box and they are cropped from the middle, where the people are.
  * The dots sit on the picture itself, bottom centre, and are the only thing to
- * press: there are no arrows to hunt for on a phone. */
+ * press: there are no arrows to hunt for on a phone.
+ * The fade is deliberately shorter than the second between pictures: at a
+ * one-second beat a fade the length of the beat would never settle, and the
+ * strip would read as a blur rather than as four photographs. */
 .hero-carousel {
   position: relative;
   display: block;
@@ -571,7 +574,7 @@ button {
   inset: 0;
   margin: 0;
   opacity: 0;
-  transition: opacity 900ms ease;
+  transition: opacity 380ms ease;
 }
 
 .hero-carousel__slide.is-active {
@@ -858,13 +861,6 @@ button {
 .split__media .ph--image {
   aspect-ratio: 4 / 3;
   border-radius: var(--r-xl);
-}
-
-/* The About picture is a tall one: three photographs stacked, one above the
- * other. It keeps its own proportions rather than being cropped into the
- * landscape box the section was drawn with. */
-.split--tall .split__media .ph--image {
-  aspect-ratio: 2 / 3;
 }
 
 .split__content .section-head__title {

@@ -165,8 +165,8 @@ window.TRINITI_CONFIG = {
       registration: "PPM-001-10-27071999",
       image: "assets/img/about.jpg",
       imageAlt:
-        "Three photographs from the home's year: children with their red packets, " +
-        "a Joy Day celebration, and the Talent Show Night certificates"
+        "Children and staff of the home in traditional dress, gathered in front " +
+        "of a Bodimas Charitable Foundation banner on a small stage"
     },
 
     contactPage: {

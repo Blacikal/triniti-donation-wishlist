@@ -22,7 +22,7 @@ The site is four pages, in two languages: English and Bahasa Melayu.
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. Four photographs that turn over slowly, a welcome line, the giving block, the three cards, then the home's own story. |
+| `index.html` | The home page. Four photographs that turn over one after another, a welcome line, the giving block, the three cards, then the home's own story. |
 | `donate.html` | The same giving block on its own page, larger: the e-wallet QR and the bank account, with a button that copies the account number. |
 | `receipt.html` | For a donor who has already paid and wants the gift recorded. It asks whether there is a receipt to send and gives the e-mail address to send it to. |
 | `contact.html` | How to reach the home: address, the person to contact, both WhatsApp numbers, email, visiting hours, and the map. |

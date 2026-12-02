@@ -368,7 +368,7 @@
    * the focus rests on the slot, and pressing a dot stops it for good. A page
    * that keeps moving under someone who has just chosen a picture is a page
    * arguing with them. */
-  var SLIDE_MS = 6000;
+  var SLIDE_MS = 1000;
 
   var slideHost = null;
   var slideList = [];
