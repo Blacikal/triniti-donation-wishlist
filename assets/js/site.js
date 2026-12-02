@@ -360,6 +360,195 @@
     }
   }
 
+  /* ---------- the pictures at the top of the home page ---------- */
+
+  /* One slot, one picture at a time, each fading into the next. The quiet
+   * rules matter more than the fade: the rotation never starts for a visitor
+   * whose system asks for reduced motion, it holds still while a pointer or
+   * the focus rests on the slot, and pressing a dot stops it for good. A page
+   * that keeps moving under someone who has just chosen a picture is a page
+   * arguing with them. */
+  var SLIDE_MS = 6000;
+
+  var slideHost = null;
+  var slideList = [];
+  var slideAt = 0;
+  var slideTimer = null;
+  var slideChosen = false;   /* a dot was pressed: the visitor is in charge */
+  var slideHeld = false;     /* the pointer or the focus is on the slot */
+  var slideSignature = "";
+
+  function reducedMotion() {
+    return !!(window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  function slidesOf(node) {
+    var raw = get(node.getAttribute("data-cfg-slides"));
+    var list = [];
+    if (!raw || typeof raw.length !== "number") { return list; }
+    for (var i = 0; i < raw.length; i++) {
+      var entry = raw[i];
+      if (!entry || !isFilled(entry.src)) { continue; }
+      list.push({
+        src: String(entry.src),
+        alt: isFilled(entry.alt) ? String(entry.alt) : ""
+      });
+    }
+    return list;
+  }
+
+  function stopSlides() {
+    if (slideTimer) {
+      window.clearInterval(slideTimer);
+      slideTimer = null;
+    }
+  }
+
+  function startSlides() {
+    stopSlides();
+    if (slideChosen || slideHeld || reducedMotion()) { return; }
+    if (slideList.length < 2) { return; }
+    slideTimer = window.setInterval(function () {
+      if (document.hidden) { return; }
+      slideAt = (slideAt + 1) % slideList.length;
+      syncSlides();
+    }, SLIDE_MS);
+  }
+
+  /* Repaints whatever is already in the DOM: the fade is a class the browser
+   * can animate, so switching pictures is one class change, not a rebuild. */
+  function syncSlides() {
+    if (!slideHost) { return; }
+    var frames = slideHost.querySelectorAll(".hero-carousel__slide");
+    for (var f = 0; f < frames.length; f++) {
+      if (f === slideAt) {
+        addClass(frames[f], "is-active");
+        frames[f].removeAttribute("aria-hidden");
+      } else {
+        removeClass(frames[f], "is-active");
+        frames[f].setAttribute("aria-hidden", "true");
+      }
+    }
+    var dots = slideHost.querySelectorAll("[data-slide]");
+    for (var d = 0; d < dots.length; d++) {
+      var current = Number(dots[d].getAttribute("data-slide")) === slideAt;
+      dots[d].setAttribute("aria-label", t("hero.slide", { n: d + 1, total: slideList.length }));
+      if (current) {
+        addClass(dots[d], "is-active");
+        dots[d].setAttribute("aria-current", "true");
+      } else {
+        removeClass(dots[d], "is-active");
+        dots[d].removeAttribute("aria-current");
+      }
+    }
+  }
+
+  function renderSlidePlaceholder(node) {
+    node.innerHTML = "";
+    node.className = "hero-carousel";
+    addClass(node, "ph");
+    addClass(node, "ph--image");
+    addClass(node, "is-missing");
+    var size = node.getAttribute("data-ph-size") || "";
+    var label = el("span", "ph__size");
+    var words = t("placeholder.image");
+    if (size) { words = words + " \u00b7 " + t("placeholder.size", { size: size }); }
+    label.textContent = words;
+    node.appendChild(label);
+  }
+
+  function buildSlides(node) {
+    node.innerHTML = "";
+    node.className = "hero-carousel";
+    removeClass(node, "is-missing");
+
+    var track = el("div", "hero-carousel__track");
+    for (var i = 0; i < slideList.length; i++) {
+      var frame = el("figure", "hero-carousel__slide");
+      var img = el("img");
+      img.setAttribute("src", slideList[i].src);
+      img.setAttribute("alt", slideList[i].alt);
+      if (i === 0) {
+        img.setAttribute("fetchpriority", "high");
+      } else {
+        img.setAttribute("loading", "lazy");
+      }
+      frame.appendChild(img);
+      track.appendChild(frame);
+    }
+    node.appendChild(track);
+
+    if (slideList.length > 1) {
+      var dots = el("div", "hero-carousel__dots");
+      dots.setAttribute("role", "group");
+      dots.setAttribute("data-i18n-aria", "hero.label");
+      for (var d = 0; d < slideList.length; d++) {
+        var dot = el("button", "hero-carousel__dot");
+        dot.setAttribute("type", "button");
+        dot.setAttribute("data-slide", String(d));
+        dots.appendChild(dot);
+      }
+      node.appendChild(dots);
+    }
+
+    syncSlides();
+  }
+
+  function wireSlides(node) {
+    node.addEventListener("mouseenter", function () { slideHeld = true; stopSlides(); });
+    node.addEventListener("mouseleave", function () { slideHeld = false; startSlides(); });
+    node.addEventListener("focusin", function () { slideHeld = true; stopSlides(); });
+    node.addEventListener("focusout", function () { slideHeld = false; startSlides(); });
+    node.addEventListener("click", function (event) {
+      var target = event.target;
+      var dot = target && target.closest ? target.closest("[data-slide]") : null;
+      if (!dot) { return; }
+      slideChosen = true;
+      slideAt = Number(dot.getAttribute("data-slide")) || 0;
+      stopSlides();
+      syncSlides();
+    });
+  }
+
+  function applySlideNodes(root) {
+    var nodes = root.querySelectorAll("[data-cfg-slides]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var list = slidesOf(node);
+      var signature = "";
+      for (var s = 0; s < list.length; s++) { signature = signature + list[s].src + "|"; }
+
+      slideHost = node;
+      slideList = list;
+
+      if (list.length === 0) {
+        slideSignature = signature;
+        stopSlides();
+        renderSlidePlaceholder(node);
+        continue;
+      }
+
+      var changed = signature !== slideSignature;
+      if (changed) { slideAt = 0; }
+      if (slideAt >= list.length) { slideAt = 0; }
+
+      /* A language change re-runs this; the pictures must stay where they are
+       * and only their spoken labels are re-worded. */
+      if (changed || !node.querySelector(".hero-carousel__track")) {
+        slideSignature = signature;
+        buildSlides(node);
+        if (!node.getAttribute("data-slides-wired")) {
+          node.setAttribute("data-slides-wired", "1");
+          wireSlides(node);
+        }
+        startSlides();
+      } else {
+        syncSlides();
+      }
+    }
+  }
+
   /* A whole table row that only makes sense when its value is filled in:
    * the SWIFT code of a Malaysian account, for example. Empty value, no row -
    * a placeholder would only add a line nobody can use. */
@@ -425,6 +614,7 @@
     applyRowNodes(scope);
     applyImageNodes(scope);
     applyFrameNodes(scope);
+    applySlideNodes(scope);
     applyListNodes(scope);
   }
 
@@ -464,7 +654,6 @@
     return '<header class="site-header">' +
       '<div class="site-header__inner shell">' +
         '<a class="brand" href="index.html">' +
-          '<div class="ph ph--image brand__mark" data-cfg-img="content.logo" data-ph-size="48x48"></div>' +
           '<span class="brand__text">' +
             '<span class="brand__name" data-i18n="site.name"></span>' +
             '<span class="brand__tagline" data-i18n="site.tagline"></span>' +

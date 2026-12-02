@@ -410,13 +410,6 @@ button {
   color: var(--green-700);
 }
 
-.brand__mark {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--r-sm);
-}
-
 .brand__text {
   display: flex;
   flex-direction: column;
@@ -537,6 +530,92 @@ button {
   aspect-ratio: 4 / 3;
   border-radius: var(--r-xl);
   box-shadow: var(--shadow-md);
+}
+
+/* The top of the home page: one slot, one picture at a time. The pictures are
+ * wide (they were taken on a phone held sideways), so the slot is wider than
+ * the old 4/3 box and they are cropped from the middle, where the people are.
+ * The dots sit on the picture itself, bottom centre, and are the only thing to
+ * press: there are no arrows to hunt for on a phone. */
+.hero-carousel {
+  position: relative;
+  display: block;
+}
+
+.hero__media .hero-carousel {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: var(--r-xl);
+  background-color: var(--mint-100);
+  box-shadow: var(--shadow-md);
+}
+
+.hero-carousel.is-missing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 1.5px dashed var(--line-strong);
+  border-radius: var(--r-xl);
+  background-color: var(--mint-50);
+  box-shadow: none;
+}
+
+.hero-carousel__track {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-carousel__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  transition: opacity 900ms ease;
+}
+
+.hero-carousel__slide.is-active {
+  opacity: 1;
+}
+
+.hero-carousel__slide img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero-carousel__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--s-3);
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.hero-carousel__dot {
+  width: 15px;
+  height: 15px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.58);
+  box-shadow: 0 0 0 1px rgba(10, 61, 44, 0.35);
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hero-carousel__dot:hover,
+.hero-carousel__dot:focus-visible {
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-carousel__dot.is-active {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(10, 61, 44, 0.55);
 }
 
 .hero__content {
@@ -743,6 +822,8 @@ button {
   box-shadow: var(--shadow-xs);
 }
 
+/* The three card icons are drawn as small pictures of their own, so the slot
+ * keeps the mint square behind them and lets the drawing sit inside it. */
 .card-link__icon {
   border-radius: var(--r-sm);
   background-color: var(--mint-100);
@@ -777,6 +858,13 @@ button {
 .split__media .ph--image {
   aspect-ratio: 4 / 3;
   border-radius: var(--r-xl);
+}
+
+/* The About picture is a tall one: three photographs stacked, one above the
+ * other. It keeps its own proportions rather than being cropped into the
+ * landscape box the section was drawn with. */
+.split--tall .split__media .ph--image {
+  aspect-ratio: 2 / 3;
 }
 
 .split__content .section-head__title {
@@ -1338,5 +1426,12 @@ body.has-modal {
   .btn:hover,
   .card-link:hover {
     transform: none;
+  }
+
+  /* The home page pictures stay put: the script never starts the rotation for
+   * a visitor who asked for this, and the fade is switched off here so a dot
+   * press still changes the picture, just without the crossing. */
+  .hero-carousel__slide {
+    transition: none;
   }
 }

@@ -11,12 +11,13 @@ It is built for two kinds of people. Donors get a fast, honest page that still w
 ## What the site does
 
 - **Four pages, one story** — the home, the ways to give, the receipt question, and how to reach it.
+- **The home page opens on the home's own photographs** — four pictures from the outings the children have taken, cross-fading behind four small dots. The dots are the only control: press one and the strip stops where you put it. It also stops for `prefers-reduced-motion`, holds still while the pointer or focus is inside it, and never starts on a page with one picture or in a hidden tab. Nothing about it is stored, so a reload starts again at the first photograph.
 - **Giving comes first** — the e-wallet QR and the bank account sit directly under the hero on the home page, before any story. Two things to read, nothing to fill in.
 - **Three cards on the home page** — titled *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**. The first two cannot be done on a website, so a click opens a short note saying so — in English or Malay, following the header switch — with one button to the contact page. The third card opens the donate page.
 - **No form, no wizard, no amount picker** — the donate page is the QR and the account number, plus a copy button. There is no step to complete and nothing is submitted anywhere.
 - **A receipt page that asks instead of pretending** — a donor who has already paid needs to get the proof to the home, and this site cannot receive a file. So the page asks the question and, if the answer is yes, shows the home's e-mail address. Nothing is uploaded and nothing is stored. See [The receipt question](#the-receipt-question).
 - **Two languages** — English (default) and Bahasa Melayu, switched from the header and remembered in the browser. That choice is the only thing the site stores on a visitor's device: `localStorage`, key `triniti.lang`.
-- **An About section** — the home's own words, one image, and three facts (founded, in our care, registration number).
+- **An About section** — the home's own words, one picture (three photographs from the home's year, stacked on the left), and three facts (founded, in our care, registration number).
 - **Zero hosting cost** — plain files on GitHub Pages. No database, no monthly bill, no server to keep alive.
 - **No build step** — no npm, no bundler, no framework, no CDN, no external fonts. What is in the repository is what the browser runs.
 
@@ -28,7 +29,7 @@ The site is four pages and two languages — English and Bahasa Melayu — and e
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. A hero, the giving block (QR + bank account), the three *Lend a Hand* cards, and an About block. |
+| `index.html` | The home page. A picture strip, the giving block (QR + bank account), the three *Lend a Hand* cards, and an About block. |
 | `donate.html` | The same giving block on its own page, larger: e-wallet QR and bank transfer with a copy button, then a way to reach the home. |
 | `receipt.html` | One question — is there a receipt to send? — and, if yes, the e-mail address to send it to. |
 | `contact.html` | How to reach the home. Address, the person to contact, both WhatsApp numbers, email, visiting hours, and the live Google map. |
@@ -82,7 +83,7 @@ Every editable value in `assets/js/config.js` ships as an empty string, and `ass
 | `null` in a text slot | that node is removed from the page entirely |
 
 - `placeholders: "hint"` writes the hint words. `placeholders: "blank"` keeps the dashed box but leaves it empty, so the layout keeps its height.
-- Images are always dashed and labelled until a path is filled in. The label reads "Image · Suggested size", followed by the size the page asks for in the element's `data-ph-size` attribute — 1200x900 on the hero, 900x900 in the QR slot, 64x64 on a card icon.
+- Images are always dashed and labelled until a path is filled in. The label reads "Image · Suggested size", followed by the size the page asks for in the element's `data-ph-size` attribute — 700x1021 in the About split, 900x900 in the QR slot, 64x64 on a card icon.
 - An empty list — `content.footer.col1Links` — draws two dashed rows.
 - The hint words are dictionary entries (`placeholder.todo`, `placeholder.image`, `placeholder.size`), so they appear in the visitor's language.
 - A link whose `href` value is empty is disabled: no `href`, `aria-disabled="true"`, and no keyboard tab stop.
@@ -91,7 +92,15 @@ Every editable value in `assets/js/config.js` ships as an empty string, and `ass
 
 Any `href` in `config.js` written as `"#whatsapp"` becomes the home's `wa.me` link, built once from `org.whatsapp`; `"#whatsapp2"` builds it from `org.whatsapp2`. The home gave two mobile numbers, so both are WhatsApp numbers and both are shown as links on the contact page. A number is written the way a person writes it — `012-345 6789` or `+60 12-345 6789` — and `site.js` keeps the digits, turning one leading `0` into the `60` country code. While a number is empty, every link to it disappears from the page rather than sitting there greyed out.
 
-The markup hooks are `data-cfg` (text), `data-cfg-href` (link target), `data-cfg-img` plus `data-cfg-alt` and `data-ph-size` (image slot), `data-cfg-frame` (a live Google Maps embed, with `data-ph-size` used for the fallback box), `data-cfg-email` (a node that shows the address and mails it) and `data-cfg-email-link` (a link that only mails it), `data-cfg-whatsapp` (a node that shows the number and links to it; `="2"` for the second number), `data-cfg-row` (a whole row that disappears when its value is empty), `data-cfg-list` (footer link columns), `data-email-row` and `data-whatsapp-row` (a row that disappears when its address or number is empty), and `data-modal-card` (a card that opens the gift note instead of navigating).
+The markup hooks are `data-cfg` (text), `data-cfg-href` (link target), `data-cfg-img` plus `data-cfg-alt` and `data-ph-size` (image slot), `data-cfg-slides` (the home page's picture strip, from an array of paths), `data-cfg-frame` (a live Google Maps embed, with `data-ph-size` used for the fallback box), `data-cfg-email` (a node that shows the address and mails it) and `data-cfg-email-link` (a link that only mails it), `data-cfg-whatsapp` (a node that shows the number and links to it; `="2"` for the second number), `data-cfg-row` (a whole row that disappears when its value is empty), `data-cfg-list` (footer link columns), `data-email-row` and `data-whatsapp-row` (a row that disappears when its address or number is empty), and `data-modal-card` (a card that opens the gift note instead of navigating).
+
+### The picture strip
+
+The top of the home page is `#hero-slides`, one empty element carrying `data-cfg-slides="content.hero.images"`. `site.js` builds everything inside it: one `figure` per entry of that array, each holding one `img`, and one dot per entry. The first picture loads eagerly and the rest lazily.
+
+The strip advances every six seconds and stops for good the moment a dot is pressed — a visitor who has chosen a picture is not made to lose it. It also holds while the pointer or the keyboard focus is inside it, does not start at all under `prefers-reduced-motion: reduce` or in a background tab, and needs at least two pictures to run. Switching language re-words the dots (`hero.slide`, `hero.label`) without reloading a photograph, because the strip is only rebuilt when the list of paths actually changes. Nothing is written to the browser: a reload starts at the first picture.
+
+The four photographs and the About picture are files under `assets/img/`, and the three card icons are small SVGs drawn for this site in the same green the buttons use. To change a picture, replace the file or point the `src` at another path — there is no build step and no resizing step.
 
 ### The map
 
@@ -158,6 +167,7 @@ Notes:
 | The receipt page shows no e-mail address | `org.email` is empty, so the row was removed | Fill in `org.email`; the address is typed once there and used by every mail link on the site |
 | The map area is a dashed box | `content.contactPage.mapEmbed` is empty | Paste a Google Maps embed address into it; the dashed box is the honest fallback |
 | A link does nothing and cannot be reached with Tab | Its `href` is empty, so the page disabled it on purpose | Fill the `href` in `assets/js/config.js` |
+| A picture in the strip is missing or broken | Its `src` in `content.hero.images` is wrong, or the file was not committed | Check the path under `assets/img/`; a broken picture leaves the slide blank, and the dots still count it |
 | A word still shows in English after switching to Bahasa Melayu | That text has no dictionary entry, or only one dictionary was edited | Check `assets/js/i18n.js`: both dictionaries carry the same keys |
 | Malay text shows as boxes or `????` | The file was saved in a legacy encoding instead of UTF-8 | Re-save as **UTF-8**. Never save these files from a plain-text editor set to ANSI |
 | A 404 page on GitHub Pages | `index.html` is not at the repository root, or Pages points at the wrong branch | Move the site files to the root of `main`; Settings → Pages → Deploy from a branch → main / (root) |
@@ -167,7 +177,7 @@ Notes:
 ## Repo layout
 
 ```
-├── index.html                   home: hero, giving block, three Lend a Hand cards, about
+├── index.html                   home: picture strip, giving block, three Lend a Hand cards, about
 ├── donate.html                  the giving block on its own page: QR and bank account
 ├── receipt.html                 one question, and the e-mail address to send a receipt to
 ├── contact.html                 address, contact person, both WhatsApp numbers, email, hours, live map
@@ -177,10 +187,14 @@ Notes:
 ├── assets/
 │   ├── css/
 │   │   └── style.css            all styling; no external fonts
+│   ├── img/
+│   │   ├── hero-1..4.jpg        the four pictures in the strip at the top of the home page
+│   │   ├── about.jpg            the three-photograph stack in the About block
+│   │   └── icon-*.svg           the three card icons, drawn for this site
 │   └── js/
 │       ├── config.js            the file you edit: NGO facts, images, editable text
 │       ├── i18n.js              English and Bahasa Melayu dictionaries
-│       ├── site.js              shared header and footer, declarative content, the gift note, the map
+│       ├── site.js              shared header and footer, declarative content, the picture strip, the gift note, the map
 │       ├── give.js              the copy-account button
 │       └── receipt.js           the receipt question: two answers, no upload
 └── docs/
@@ -198,6 +212,7 @@ Three places, and nothing else needs editing.
 | --- | --- |
 | NGO facts — name, address, contact person, both WhatsApp numbers, email, visiting hours, map link and map embed | `org` and `content.contactPage` in `assets/js/config.js` |
 | Page wording, images, the QR picture and the bank table, the three Lend a Hand cards and where they lead, the gift note, the receipt page note | `content` in `assets/js/config.js` |
+| The four pictures in the strip, or the picture in the About block | `content.hero.images` and `content.about.image` in `assets/js/config.js`, and the files in `assets/img/` |
 | Interface labels — buttons, headings, table labels | `dict` in `assets/js/i18n.js`, under `en` and `ms` |
 
 - The `org` and `content` values ship empty on purpose, except the facts the home itself supplied. An empty value is a dashed "to be filled in" box, not a guess, and nothing about the home is invented here.

@@ -22,7 +22,7 @@ The site is four pages, in two languages: English and Bahasa Melayu.
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. A big picture and a welcome line, then the giving block, then the three cards, then the home's own story. |
+| `index.html` | The home page. Four photographs that turn over slowly, a welcome line, the giving block, the three cards, then the home's own story. |
 | `donate.html` | The same giving block on its own page, larger: the e-wallet QR and the bank account, with a button that copies the account number. |
 | `receipt.html` | For a donor who has already paid and wants the gift recorded. It asks whether there is a receipt to send and gives the e-mail address to send it to. |
 | `contact.html` | How to reach the home: address, the person to contact, both WhatsApp numbers, email, visiting hours, and the map. |
@@ -93,6 +93,7 @@ Asking a donor to answer *No* is not a failure. That answer points them at the d
 ## Before the day — 10 minutes, not part of the script
 
 - Open the site once on the laptop you will use, and once on your phone.
+- Watch the top of the home page turn over once, and press a dot to see that the picture then stays put. A visitor may ask why it stopped.
 - Scan the QR with a phone once, and stop before paying, to prove it opens the right app.
 - Press the copy button once, and paste into a message, to prove it copies.
 - Press a Lend a Hand card once, to see the note it opens.
@@ -185,7 +186,7 @@ Say:
 
 ---
 
-## Five things that look like mistakes, and are not
+## Seven things that look like mistakes, and are not
 
 ### 1. A dashed box that says "To be filled in"
 
@@ -227,6 +228,22 @@ Say:
 
 **What to do:** paste a Google Maps embed address into it. Whoever looks after the code can get one from Google Maps: find the home, **Share**, **Embed a map**, and copy the address out of the box.
 
+### 6. The picture at the top of the home page does not move
+
+**What it looks like:** one photograph sits there, or the strip stays on whichever picture was last picked.
+
+**Why:** two possible reasons, and neither is a fault. If the visitor has set their computer to reduce motion, the strip holds still on purpose. If anyone has pressed one of the small dots, the strip stops there for good, because a picture chosen by hand should not be taken away. It also holds while the mouse or the keyboard is resting on it.
+
+**What to do:** nothing. To see it turn over, move the mouse away and reload the page.
+
+### 7. The picture at the top shows a blank slide
+
+**What it looks like:** the strip turns over and one of the pictures is empty or broken.
+
+**Why:** the file named in `content.hero.images` is missing from `assets/img/`, or its name was typed differently — capitals matter.
+
+**What to do:** check that the file is in `assets/img/` and that the line in `config.js` spells it exactly, for example `assets/img/hero-3.jpg`. Fewer than two working pictures stops the strip entirely, which is also why an empty slide is worth fixing before the day.
+
 ---
 
 ## One-page card
@@ -240,7 +257,8 @@ Keep this beside the computer.
 | Change the e-mail address a receipt goes to | `org.email` in `assets/js/config.js` — one line, used on two pages | whoever looks after the code |
 | Change the QR picture, the e-wallet name, the bank details | `content.donation` in `assets/js/config.js` | whoever looks after the code |
 | Change a sentence on one of the three cards, or where it leads, or whether it shows the note | `content.cards` in `assets/js/config.js` | whoever looks after the code |
-| Change the story, or a picture | `content.about` and `content.hero` in `assets/js/config.js` | whoever looks after the code |
+| Change the story, or a picture | `content.about` and `content.hero` in `assets/js/config.js`, and the files in `assets/img/` | whoever looks after the code |
+| Change the four pictures at the top of the home page | `content.hero.images` in `assets/js/config.js` — one line per picture, each with a short description for people who cannot see it | whoever looks after the code |
 | Change the map, or the Open map link | `content.contactPage.mapEmbed` and `org.mapsUrl` | whoever looks after the code |
 | Change the receipt page wording | `content.receipt` in `assets/js/config.js` | whoever looks after the code |
 | Change a button label, a table label, or the note the cards show | `dict` in `assets/js/i18n.js`, under `en` and `ms` | whoever looks after the code |

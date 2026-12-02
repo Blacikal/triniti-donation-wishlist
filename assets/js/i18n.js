@@ -51,6 +51,9 @@
     "placeholder.image": "Image",
     "placeholder.size": "Suggested size {size}",
 
+    "hero.label": "Pictures of the home",
+    "hero.slide": "Show picture {n} of {total}",
+
     "section.lendHand": "Lend a Hand",
 
     "donatePage.title": "Ways to donate",
@@ -134,6 +137,9 @@
     "placeholder.todo": "Akan diisi kemudian",
     "placeholder.image": "Imej",
     "placeholder.size": "Saiz disyorkan {size}",
+
+    "hero.label": "Gambar-gambar rumah ini",
+    "hero.slide": "Tunjukkan gambar {n} daripada {total}",
 
     "section.lendHand": "Hulurkan Bantuan",
 

@@ -59,11 +59,31 @@ window.TRINITI_CONFIG = {
   placeholders: "hint",
 
   content: {
-    logo: "",
-
     hero: {
-      image: "",
-      imageAlt: "",
+      /* The picture slot at the top of the home page. Fill in one or more and
+       * they cross-fade in turn, in the order written here; a single picture
+       * simply stands still. Two or more are words-free: the dots below the
+       * slot are the only control, and the pictures pause while a finger or a
+       * pointer rests on them, and stop entirely for a visitor who has asked
+       * their system to reduce motion. */
+      images: [
+        {
+          src: "assets/img/hero-1.jpg",
+          alt: "Children and staff from the home on an outing to the army museum"
+        },
+        {
+          src: "assets/img/hero-2.jpg",
+          alt: "The children in front of a green steam locomotive at the railway museum"
+        },
+        {
+          src: "assets/img/hero-3.jpg",
+          alt: "Children and staff together on the steps of the army museum"
+        },
+        {
+          src: "assets/img/hero-4.jpg",
+          alt: "The group photographed on the stone steps in front of the museum sign"
+        }
+      ],
       title: "A home, a family, and a future for every child",
       subtitle:
         "Triniti has been raising children in Petaling Jaya since 1999: " +
@@ -104,7 +124,7 @@ window.TRINITI_CONFIG = {
      * the fallback for a visitor without JavaScript. */
     cards: [
       {
-        icon: "",
+        icon: "assets/img/icon-sponsor.svg",
         title: "Sponsor A Child",
         body:
           "Cover one child's meals, school things and medical care month by " +
@@ -113,7 +133,7 @@ window.TRINITI_CONFIG = {
         modal: true
       },
       {
-        icon: "",
+        icon: "assets/img/icon-gift.svg",
         title: "Gift Of Love",
         body:
           "Rice, uniforms, school shoes, toiletries: tell us what you would " +
@@ -122,7 +142,7 @@ window.TRINITI_CONFIG = {
         modal: true
       },
       {
-        icon: "",
+        icon: "assets/img/icon-give.svg",
         title: "Donate",
         body: "Scan the QR or transfer to the home's bank account. No form to fill in.",
         href: "donate.html",
@@ -143,8 +163,10 @@ window.TRINITI_CONFIG = {
       founded: "1999",
       residents: "20 children",
       registration: "PPM-001-10-27071999",
-      image: "",
-      imageAlt: ""
+      image: "assets/img/about.jpg",
+      imageAlt:
+        "Three photographs from the home's year: children with their red packets, " +
+        "a Joy Day celebration, and the Talent Show Night certificates"
     },
 
     contactPage: {
