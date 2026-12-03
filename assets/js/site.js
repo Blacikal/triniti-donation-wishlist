@@ -604,6 +604,54 @@
     }
   }
 
+  /* A points list is a list of sentences, not a list of links: the trust block
+   * on the home and donate pages, and the four things every child is given.
+   * An entry written { lead, body } prints the lead in bold and the rest after
+   * it; an entry written as a plain string prints as one line. Both are built
+   * with text nodes, so nothing in the config can inject markup. */
+  function applyPointNodes(root) {
+    var nodes = root.querySelectorAll("[data-cfg-points]");
+    for (var i = 0; i < nodes.length; i++) {
+      var host = nodes[i];
+      var points = get(host.getAttribute("data-cfg-points"));
+      host.innerHTML = "";
+      if (!points || !points.length) {
+        host.appendChild(placeholderRow());
+        host.appendChild(placeholderRow());
+        continue;
+      }
+      for (var j = 0; j < points.length; j++) {
+        var entry = points[j];
+        var row = el("li", "point");
+        if (typeof entry === "string") {
+          if (!isFilled(entry)) {
+            addClass(row, "ph ph--text is-missing");
+            row.textContent = PLACEHOLDER_MODE === "blank" ? "" : t("placeholder.todo");
+          } else {
+            row.textContent = entry;
+          }
+        } else {
+          var point = entry || {};
+          if (isFilled(point.lead)) {
+            var lead = el("strong", "point__lead");
+            lead.textContent = point.lead;
+            row.appendChild(lead);
+          }
+          if (isFilled(point.body)) {
+            var body = el("span", "point__body");
+            body.textContent = (isFilled(point.lead) ? " " : "") + point.body;
+            row.appendChild(body);
+          }
+          if (!row.firstChild) {
+            addClass(row, "ph ph--text is-missing");
+            row.textContent = PLACEHOLDER_MODE === "blank" ? "" : t("placeholder.todo");
+          }
+        }
+        host.appendChild(row);
+      }
+    }
+  }
+
   function applyContent(root) {
     var scope = root || document;
     if (!scope || !scope.querySelectorAll) { return; }
@@ -616,12 +664,13 @@
     applyFrameNodes(scope);
     applySlideNodes(scope);
     applyListNodes(scope);
+    applyPointNodes(scope);
   }
 
   /* ---------- header ---------- */
 
   var NAV = [
-    { href: "index.html#about", key: "nav.about", page: "" },
+    { href: "story.html", key: "nav.story", page: "story" },
     { href: "donate.html", key: "nav.donate", page: "donate" },
     { href: "receipt.html", key: "nav.receipt", page: "receipt" },
     { href: "contact.html", key: "nav.contact", page: "contact" }
@@ -654,6 +703,7 @@
     return '<header class="site-header">' +
       '<div class="site-header__inner shell">' +
         '<a class="brand" href="index.html">' +
+          '<img class="brand__mark" src="assets/img/logo.png" alt="" width="40" height="40">' +
           '<span class="brand__text">' +
             '<span class="brand__name" data-i18n="site.name"></span>' +
             '<span class="brand__tagline" data-i18n="site.tagline"></span>' +

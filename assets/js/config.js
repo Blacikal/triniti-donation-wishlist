@@ -8,10 +8,12 @@
  *               "blank" shows the same box, empty, keeping its height.
  *
  * What is filled in below and what is not:
+ *   - The prose in content.hero, content.about, content.story and
+ *     content.trust is the home's own wording, written by the home. Do not
+ *     rewrite it to sound better; only fix a typo if the home asks.
  *   - The address, the visiting hours, the founding year, the number of
- *     children and the registration number come from the home's own profile
- *     sheet, so they are written in. Everything about the home in content.* is
- *     draft wording taken from that sheet; edit it freely.
+ *     children and the registration numbers come from the home's own profile
+ *     sheet, so they are written in.
  *   - The two numbers, the contact person and the e-mail address are the ones
  *     the home gave for this website. The bank account is still empty: an empty
  *     value renders as a placeholder box, never as invented data.
@@ -41,6 +43,12 @@
  * receipt.* is only the wording. This website cannot take a file: the page
  * asks whether the donor has a receipt to send, and if so it shows the home's
  * e-mail address. Nothing is uploaded and nothing is stored anywhere.
+ *
+ * LISTS
+ * content.trust.points, content.about.care and content.story.* are read as
+ * lists. A point written { lead, body } puts the lead in bold and the rest of
+ * the sentence after it; a point written as a plain string is one line. Both
+ * are printed as text, never as HTML, so a stray < or & is harmless.
  */
 window.TRINITI_CONFIG = {
   defaultLocale: "en",
@@ -59,13 +67,11 @@ window.TRINITI_CONFIG = {
   placeholders: "hint",
 
   content: {
+    /* The top of the home page. The pictures cross-fade in turn, in the order
+     * written here; the dots below them are the only control. The words are the
+     * home's opening two paragraphs - the second one continues in content.about
+     * further down the page, so the story reads once, not twice. */
     hero: {
-      /* The picture slot at the top of the home page. Fill in one or more and
-       * they cross-fade in turn, in the order written here; a single picture
-       * simply stands still. Two or more are words-free: the dots below the
-       * slot are the only control, and the pictures pause while a finger or a
-       * pointer rests on them, and stop entirely for a visitor who has asked
-       * their system to reduce motion. */
       images: [
         {
           src: "assets/img/hero-1.jpg",
@@ -84,13 +90,14 @@ window.TRINITI_CONFIG = {
           alt: "The group photographed on the stone steps in front of the museum sign"
         }
       ],
-      title: "A home, a family, and a future for every child",
+      title: "A home, and a family, since 1999",
       subtitle:
-        "Triniti has been raising children in Petaling Jaya since 1999: " +
-        "shelter, schooling, medical care and the steady love of a family.",
-      ctaLabel: "Give today",
+        "Rumah Kanak-Kanak Triniti began with a simple wish. Nancy and Clemons " +
+        "Joseph had no children of their own, and they wanted to be parents to " +
+        "children who needed a loving family.",
+      ctaLabel: "Donate",
       ctaHref: "donate.html",
-      cta2Label: "Talk to us on WhatsApp",
+      cta2Label: "Message us on WhatsApp",
       cta2Href: "#whatsapp"
     },
 
@@ -116,6 +123,24 @@ window.TRINITI_CONFIG = {
       accountNumber: "",
       swift: "",
       donateHref: "donate.html"
+    },
+
+    /* Sits directly under the two ways to give, on the home page and on the
+     * donate page, so that the last thing a donor reads before paying is who
+     * is holding the money. The closing line is printed above the donate
+     * button at the foot of the block. */
+    trust: {
+      title: "Your gift is in good hands",
+      points: [
+        "Registered with the Registrar of Societies (PPM-001-10-27071999)",
+        "Registered with Jabatan Kebajikan Masyarakat Negeri Selangor",
+        "Registered with Lembaga Hasil Dalam Negeri (LHDN) for tax exemption",
+        "Governed by a committee of professionals who look after the welfare of the home",
+        "Accounts audited every year by our audit committee"
+      ],
+      closing:
+        "Thank you for caring for our children. Whether you give, volunteer, or " +
+        "simply share our story, you are part of our family."
     },
 
     /* Sponsor A Child and Gift Of Love are not things this website can take.
@@ -150,23 +175,82 @@ window.TRINITI_CONFIG = {
       }
     ],
 
+    /* The second half of the home page's story, and the four things every child
+     * here is given. "Read our story" leads to story.html, which tells the
+     * founding and a week at the home in full. */
     about: {
+      title: "About us",
       body:
-        "Trinity Childrens Home (Rumah Kanak-Kanak Triniti) was set up in 1999 " +
-        "by Nancy and Clemons Joseph, a husband and wife who had no children of " +
-        "their own. They founded the home to be parents to children who did not " +
-        "have a loving family environment. It began in Taman Kanagapuram with " +
-        "two orphaned children, aged eight and nine. Today the home is a " +
-        "Christian home caring for 20 children, with spiritual care, education, " +
-        "protection and medical attention, and tuition classes three times a " +
-        "week given by volunteers.",
+        "Today, 20 children call our home in Petaling Jaya their own. They have " +
+        "a safe place to sleep, a house mother who is there every day, " +
+        "caregivers who look after them, and people who cheer them on as they " +
+        "grow.",
+      careTitle: "Every child here is cared for with:",
+      care: [
+        {
+          lead: "A stable, loving home",
+          body: "with a live-in administrator who is like a mother to them"
+        },
+        {
+          lead: "Education",
+          body:
+            "in government schools and vocational training, with volunteer " +
+            "tuition three times a week"
+        },
+        {
+          lead: "Spiritual care",
+          body: "as part of our Christian family life"
+        },
+        {
+          lead: "Medical attention",
+          body: "whenever it's needed"
+        }
+      ],
+      closing:
+        "Many children who grew up here are now working professionals in " +
+        "business and telecommunications. That is what your support helps make " +
+        "possible.",
       founded: "1999",
       residents: "20 children",
       registration: "PPM-001-10-27071999",
       image: "assets/img/about.jpg",
       imageAlt:
         "Children and staff of the home in traditional dress, gathered in front " +
-        "of a Bodimas Charitable Foundation banner on a small stage"
+        "of a Bodimas Charitable Foundation banner on a small stage",
+      storyLabel: "Read our story",
+      storyHref: "story.html"
+    },
+
+    /* The Our Story page. Two halves, in the home's own words: how the home
+     * began, and what an ordinary week looks like now. */
+    story: {
+      lead:
+        "A children's home in Petaling Jaya, run as a family since 1999.",
+      beganTitle: "How it all began",
+      began: [
+        "In 1999, with two children aged eight and nine, we opened our doors in " +
+        "Taman Kanagapuram. They needed a new beginning and a place to belong, " +
+        "and that is what we set out to give them.",
+        "Over the years our home has moved and our family has grown, but our " +
+        "vision has stayed the same: to live like a family, where children from " +
+        "difficult beginnings are welcomed into a caring, stable home and given " +
+        "a proper education."
+      ],
+      beganImage: "assets/img/story-began.jpg",
+      beganAlt: "Children and staff of the home in traditional dress, gathered together under a decorated archway",
+      lifeTitle: "Life at the home",
+      life: [
+        "Our days are ordinary in the best way: school, homework, meals " +
+        "together, and chores. Volunteers come to help with tuition three times " +
+        "a week. Two of our young people are training in vocational fields, one " +
+        "in culinary arts and one in electrical studies.",
+        "On weekends we welcome universities, colleges, and companies for " +
+        "outdoor programs on caring for the environment, being good citizens, " +
+        "and growing in faith. These visits give the children friendships and " +
+        "experiences beyond the home."
+      ],
+      lifeImage: "assets/img/story-life.jpg",
+      lifeAlt: "A group of the children on a visit to a museum"
     },
 
     contactPage: {
@@ -198,7 +282,7 @@ window.TRINITI_CONFIG = {
     footer: {
       col1Title: "The home",
       col1Links: [
-        { label: "About us", href: "index.html#about" },
+        { label: "Our story", href: "story.html" },
         { label: "How to give", href: "donate.html" },
         { label: "Send a receipt", href: "receipt.html" },
         { label: "Contact", href: "contact.html" }

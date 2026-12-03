@@ -36,16 +36,19 @@
     "site.name": "Rumah Kanak-Kanak Triniti",
     "site.tagline": "A children's home in Petaling Jaya",
 
-    "nav.about": "About",
+    "nav.story": "Our story",
     "nav.contact": "Contact",
     "nav.donate": "Donate",
     "nav.receipt": "Receipt",
     "nav.label": "Main",
 
     "about.title": "About us",
+    "about.story": "Read our story",
     "about.founded": "Founded",
     "about.serves": "In our care",
     "about.registered": "Registered",
+
+    "storyPage.title": "Our story",
 
     "placeholder.todo": "To be filled in",
     "placeholder.image": "Image",
@@ -123,16 +126,19 @@
     "site.name": "Rumah Kanak-Kanak Triniti",
     "site.tagline": "Sebuah rumah kebajikan kanak-kanak di Petaling Jaya",
 
-    "nav.about": "Tentang",
+    "nav.story": "Kisah kami",
     "nav.contact": "Hubungi",
     "nav.donate": "Derma",
     "nav.receipt": "Resit",
     "nav.label": "Utama",
 
     "about.title": "Tentang kami",
+    "about.story": "Baca kisah kami",
     "about.founded": "Ditubuhkan",
     "about.serves": "Di bawah jagaan",
     "about.registered": "Berdaftar",
+
+    "storyPage.title": "Kisah kami",
 
     "placeholder.todo": "Akan diisi kemudian",
     "placeholder.image": "Imej",

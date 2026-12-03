@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rumah Kanak-Kanak Triniti &middot; A children's home in Petaling Jaya</title>
 <meta name="description" content="Trinity Childrens Home, Petaling Jaya. A children's home since 1999, caring for 20 children. Donate by e-wallet QR or bank transfer, or message us on WhatsApp.">
-<meta name="theme-color" content="#fffdf8">
+<meta name="theme-color" content="#fffaf4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -86,9 +86,17 @@
         </div>
       </div>
 
-      <p class="give__more">
-        <a class="btn btn--ghost" href="donate.html" data-i18n="nav.donate"></a>
-      </p>
+      <!-- The last thing read before the donate button: who is holding the
+           money. The same block sits on donate.html, written once in
+           content.trust so the two can never drift apart. -->
+      <div class="trust">
+        <h2 class="trust__title" data-cfg="content.trust.title"></h2>
+        <ul class="trust__points" data-cfg-points="content.trust.points"></ul>
+        <p class="trust__closing" data-cfg="content.trust.closing"></p>
+        <p class="give__more">
+          <a class="btn btn--primary" href="donate.html" data-i18n="nav.donate"></a>
+        </p>
+      </div>
     </div>
   </section>
 
@@ -136,6 +144,13 @@
       <div class="split__content">
         <h2 class="section-head__title" data-i18n="about.title"></h2>
         <p class="split__body" data-cfg="content.about.body"></p>
+        <p class="split__lead" data-cfg="content.about.careTitle"></p>
+        <ul class="care-list" data-cfg-points="content.about.care"></ul>
+        <p class="split__body" data-cfg="content.about.closing"></p>
+        <p class="split__more">
+          <a class="btn btn--ghost" href="story.html"
+             data-cfg-href="content.about.storyHref" data-i18n="about.story"></a>
+        </p>
         <dl class="facts">
           <div class="fact">
             <dt class="fact__label" data-i18n="about.founded"></dt>

@@ -1,11 +1,11 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donate &middot; Rumah Kanak-Kanak Triniti</title>
 <meta name="description" content="Two ways to give to Rumah Kanak-Kanak Triniti: scan the e-wallet QR, or transfer to the home's bank account. No form to fill in.">
-<meta name="theme-color" content="#fffdf8">
+<meta name="theme-color" content="#fffaf4">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -63,6 +63,18 @@
         <button class="btn btn--ghost btn--block copy-btn" type="button"
                 id="copy-account" data-copy-target="account-number"
                 data-i18n="give.copy"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- The same trust block as the home page, from the same config key, so a
+       donor who lands here first reads it too. -->
+  <section class="section">
+    <div class="shell">
+      <div class="trust">
+        <h2 class="trust__title" data-cfg="content.trust.title"></h2>
+        <ul class="trust__points" data-cfg-points="content.trust.points"></ul>
+        <p class="trust__closing" data-cfg="content.trust.closing"></p>
       </div>
     </div>
   </section>

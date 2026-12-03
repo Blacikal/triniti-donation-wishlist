@@ -1,22 +1,22 @@
 # BUILD CONTRACT — Triniti Donation Site
 
 Frozen interface. Every file is written against this file; do not change it without changing the pages that depend on it.
-Repo root: the folder that holds `index.html` and the other three pages.
+Repo root: the folder that holds `index.html` and the other four pages.
 
 ## 0. Non-negotiables
 - Static site. No build step, no bundler, no frameworks, no CDN, no external fonts, no npm dependencies. Nothing in the published folder is compiled.
-- **Four pages**, all at the repository root: `index.html` (hero, the giving block, the three-card "Lend a Hand" block, about), `donate.html` (the giving block on its own page: e-wallet QR and bank account, larger, with a copy button), `receipt.html` (one question about a receipt, and the e-mail address to send it to), `contact.html` (address, contact person, both WhatsApp numbers, email, visiting hours, live Google map).
+- **Five pages**, all at the repository root: `index.html` (hero, the giving block, the trust block, the three-card "Lend a Hand" block, about), `story.html` (how the home began, and a week there now, each half beside one picture), `donate.html` (the giving block on its own page, larger, with the trust block and a copy button), `receipt.html` (one question about a receipt, and the e-mail address to send it to), `contact.html` (address, contact person, both WhatsApp numbers, email, visiting hours, live Google map).
 - Two UI languages only: English (default) and Bahasa Melayu. Both dictionaries live in `assets/js/i18n.js`; there is no third locale, no locale file on disk, and no language-specific page.
 - **No data layer.** No JSON data file, no remote list, no polling timer, no API base URL. Every string, image path and link target comes from `assets/js/config.js`. The published pages never fetch anything.
 - **No server, no upload, no `backend/`.** This repository contains static files only. Nothing on the site accepts a file, posts a form, or talks to an API; there is no code path that could. A donor who needs to send a receipt is given the home's e-mail address and uses their own mail app — the site is a signpost, not a postbox.
 - **No form anywhere on the site.** No amount picker, no details form for a donation, no message box, no wizard, no step to complete, no file input. The interactions are: the picture strip's dots, the copy-to-clipboard button, the language switch, the gift note, and the two buttons on the receipt page.
 - Must work on any static host (GitHub Pages, `main` branch, repository root), under `python -m http.server`, and from `file://` with full parity — because nothing here needs an origin.
 - Accessible: semantic landmarks, visible focus, AA contrast, `aria-*` on the language switcher, on the gift note (`role="dialog"`, `aria-modal`, labelled title, Escape to close, focus returned to the card that opened it) and on the receipt answer buttons (`aria-pressed`).
-- No invented facts about the home. Every `org` and `content` value the home has not supplied ships as `""`; `site.js` turns an empty value into a placeholder box. The written-in values are the ones the home itself supplied: name, address, contact person, both mobile numbers, e-mail address, visiting hours, the Google Maps link and embed, founding year, number of children, registration number, the photographs used in the hero strip and the About block, and the draft wording of the story.
+- No invented facts about the home. Every `org` and `content` value the home has not supplied ships as `""`; `site.js` turns an empty value into a placeholder box. The written-in values are the ones the home itself supplied: name, address, contact person, both mobile numbers, e-mail address, visiting hours, the Google Maps link and embed, founding year, number of children, registration number, the photographs used in the hero strip, the About block and the story page, the printed logo the header mark was cut from, the trust block and the story wording.
 
 ## 1. File ownership
-- index.html, donate.html, receipt.html, contact.html, assets/css/style.css  -> pages and shell
-- assets/js/site.js               -> shared header and footer, declarative content, placeholder rendering, WhatsApp link resolution, mail links, the map frame, the home page's picture strip, the gift note
+- index.html, story.html, donate.html, receipt.html, contact.html, assets/css/style.css  -> pages and shell
+- assets/js/site.js               -> shared header and footer, declarative content, placeholder rendering, WhatsApp link resolution, mail links, the map frame, the home page's picture strip, the gift note, the list renderer
 - assets/js/i18n.js               -> en + ms dictionaries, runtime switching, `document.documentElement.lang`
 - assets/js/give.js               -> the copy-account button, and its disabled state
 - assets/js/receipt.js            -> the receipt question: which answer is showing, and nothing else
@@ -24,6 +24,7 @@ Repo root: the folder that holds `index.html` and the other three pages.
 
 Classic scripts, no modules, loaded in this order at the end of `<body>`:
 - index.html: config.js -> i18n.js -> site.js -> give.js
+- story.html: config.js -> i18n.js -> site.js
 - donate.html: config.js -> i18n.js -> site.js -> give.js
 - receipt.html: config.js -> i18n.js -> site.js -> receipt.js
 - contact.html: config.js -> i18n.js -> site.js
@@ -50,6 +51,7 @@ Markup hooks read by `site.js`; the value comes from `config.js`:
 - `data-cfg-email="path"` — a node that *becomes* a mail link and shows the address itself: gets `href="mailto:<address>"`, loses `is-missing`, its text becomes the address as written. Empty -> see `data-email-row`. `data-cfg-email-link="path"` does the same without replacing the node's text, for a link whose label is dictionary text.
 - `data-cfg-whatsapp` — a node that *becomes* the WhatsApp link: when the number is filled, the node gets the resolved `href`, loses `is-missing`, and its text becomes the number as written; while it is empty, the node is dealt with as described under 2.4. `data-cfg-whatsapp="2"` reads `org.whatsapp2` instead of `org.whatsapp`.
 - `data-cfg-row="path"` — a whole table row that is removed from the DOM when the value is empty. Used for `content.donation.swift`: a placeholder line for a SWIFT code would only add a row nobody can use.
+- `data-cfg-points="path.to.array"` — a bulleted list, used by the trust block and the About points. Each entry is either a string or `{ lead, body }`: a string becomes one `li.point`; an object becomes `strong.point__lead` followed by `span.point__body`, so the first clause can be bold while the sentence stays plain text. Everything is written with `textContent` — a `{ lead, body }` pair is never turned into HTML. An empty array, or an entry with nothing in it, draws the usual dashed placeholder row.
 - `data-cfg-list="path.to.array"` — footer link columns. An empty array draws two placeholder rows.
 - `data-cfg-slides="path.to.array"` — the home page's picture strip, built from `content.hero.images`; see 2.3 above and 2.10 below.
 - `data-whatsapp-row` — a container around a `data-cfg-whatsapp` node; when that number is empty the whole container is removed rather than left as a grey stub. Used for the two contact rows.
@@ -82,7 +84,8 @@ Sponsorship and gifts of things have no page of their own and no form. Their car
 
 ### 2.6 Element ids each page must provide
 - Every page: `#site-header`, `#main`, `#site-footer`, `#year`, `#last-updated`.
-- index.html: `#hero-cta` (its `href` ships as `donate.html`, and `content.hero.ctaHref` replaces it), `#hero-slides` (the strip `site.js` fills with pictures), `#donate` (the anchor the header's About link and the "#donate" target use), `#account-number` (the `<dd>` carrying the account digits), `#copy-account` (the copy button), and the three `[data-modal-card]` cards.
+- index.html: `#hero-cta` (its `href` ships as `donate.html`, and `content.hero.ctaHref` replaces it), `#hero-slides` (the strip `site.js` fills with pictures), `#donate` (the anchor the "#donate" target uses), `#account-number` (the `<dd>` carrying the account digits), `#copy-account` (the copy button), `#about`, and the three `[data-modal-card]` cards.
+- story.html: no script-bound ids beyond the shared ones.
 - donate.html: `#account-number`, `#copy-account`.
 - receipt.html: `#receipt-choice`, `#receipt-answer-yes`, `#receipt-answer-no`.
 - contact.html: no script-bound ids beyond the shared ones.
@@ -105,7 +108,7 @@ Sponsorship and gifts of things have no page of their own and no form. Their car
 - The choice is not persisted: no `localStorage`, no cookie, no query parameter. A reload starts at the question, which is the honest state for a page that keeps no record.
 
 ### 2.9 CSS classes the scripts emit (the shell must style every one)
-`.ph`, `.ph--text`, `.ph--image`, `.ph--icon`, `.ph__size`, `.ph--filled`, `.is-missing`, `.is-disabled`, `.give-card`, `.give-card__title`, `.give-card__qr`, `.give-card__note`, `.give-card__name`, `.give-card__hint`, `.qr-slot`, `.bank-table`, `.bank-row`, `.bank-row--account`, `.bank-label`, `.bank-value`, `.bank-value--account`, `.copy-btn`, `.give__grid`, `.give__more`, `.contact-strip`, `.map-slot`, `.map-slot--live`, `.hero-carousel`, `.hero-carousel__track`, `.hero-carousel__slide`, `.hero-carousel__dots`, `.hero-carousel__dot`, `.modal`, `.modal__backdrop`, `.modal__box`, `.modal__title`, `.modal__body`, `.modal__actions`, `.has-modal`, `.receipt-shell`, `.receipt-card`, `.receipt-card__question`, `.receipt-card__note`, `.choice-row`, `.choice`, `.receipt-answer`, `.receipt-answer__title`, `.receipt-answer__mail`, `.receipt-answer__address`, `.receipt-answer__body`, `.receipt-answer__links`, `.receipt-answer__back`.
+`.ph`, `.ph--text`, `.ph--image`, `.ph--icon`, `.ph__size`, `.ph--filled`, `.is-missing`, `.is-disabled`, `.give-card`, `.give-card__title`, `.give-card__qr`, `.give-card__note`, `.give-card__name`, `.give-card__hint`, `.qr-slot`, `.bank-table`, `.bank-row`, `.bank-row--account`, `.bank-label`, `.bank-value`, `.bank-value--account`, `.copy-btn`, `.give__grid`, `.give__more`, `.contact-strip`, `.map-slot`, `.map-slot--live`, `.hero-carousel`, `.hero-carousel__track`, `.hero-carousel__slide`, `.hero-carousel__dots`, `.hero-carousel__dot`, `.modal`, `.modal__backdrop`, `.modal__box`, `.modal__title`, `.modal__body`, `.modal__actions`, `.has-modal`, `.receipt-shell`, `.receipt-card`, `.receipt-card__question`, `.receipt-card__note`, `.choice-row`, `.choice`, `.receipt-answer`, `.receipt-answer__title`, `.receipt-answer__mail`, `.receipt-answer__address`, `.receipt-answer__body`, `.receipt-answer__links`, `.receipt-answer__back`, `.trust`, `.trust__title`, `.trust__points`, `.trust__closing`, `.point`, `.point__lead`, `.point__body`, `.care-list`, `.split__lead`, `.split__more`, `.brand__mark`, `.story-part`.
 
 ### 2.10 The picture strip at the top of the home page
 - One `[data-cfg-slides]` node in the hero, and nothing else: the track, the slides and the dots are all built by `site.js` from `content.hero.images`.
@@ -130,13 +133,13 @@ Persistence: `localStorage["triniti.lang"]` is the only thing the site stores on
 
 `setLocale` sets `document.documentElement.lang` to `"en"` or `"ms"`, re-applies, then dispatches `window` CustomEvent `"i18n:changed"` with `detail {locale}`. `site.js` responds by re-rendering the header, the footer and the gift note, so the note is never left in the previous language.
 
-Key convention: dotted, lowercase-camel segments grouped by owner — `site.*`, `nav.*`, `section.*`, `about.*`, `give.*`, `whatsapp.*`, `modal.*`, `map.*`, `donatePage.*`, `receiptPage.*`, `receipt.*`, `contactPage.*`, `placeholder.*`, `footer.*`, `lang.*`, `a11y.*`. Either dictionary is the list of record: do not copy a key list into this file, because a copied list drifts from the dictionaries and nobody notices until a label prints its own key.
+Key convention: dotted, lowercase-camel segments grouped by owner — `site.*`, `nav.*`, `section.*`, `about.*`, `storyPage.*`, `give.*`, `whatsapp.*`, `modal.*`, `map.*`, `donatePage.*`, `receiptPage.*`, `receipt.*`, `contactPage.*`, `placeholder.*`, `footer.*`, `lang.*`, `a11y.*`. Either dictionary is the list of record: do not copy a key list into this file, because a copied list drifts from the dictionaries and nobody notices until a label prints its own key.
 
 Interpolation variables: `placeholder.size {size}`, and `hero.slide {n}` / `{total}` for the dots. The receipt page needs none: it shows no figures and no sizes any more.
 
 `map.title` is the `title` attribute of the map iframe, and `hero.label` is the `aria-label` of the dot group and the `hero.slide` key is each dot's own — these are the keys whose job is accessibility rather than layout.
 
-Groups that must not come back, because the pages they served are gone: `volunteer.*`, `sponsorPage.*`, `giftPage.*`, `step.*`, `steps.*`, `flow.*`, `method.*`, `pay.*`, `done.*`, `form.*`, `tier.*`, `card.*` (the old four-card titles), `donate.customAmount`, `donate.other`, `contactPage.phone` (there is no landline number; the two mobiles are `contactPage.whatsapp` and `contactPage.whatsapp2`), and the upload keys `receipt.file`, `receipt.fileHint`, `receipt.send`, `receipt.sending`, `receipt.optional`, `receipt.ok`, `receipt.err`, `receipt.badEmail`, `receipt.needFile`, `receipt.tooBig`, `receipt.offline`, `receipt.or`, `receipt.helpTitle` (the page no longer has a form, a file field or a status line).
+Groups that must not come back, because the pages they served are gone: `volunteer.*`, `nav.about` (the header item is `nav.story` now), `sponsorPage.*`, `giftPage.*`, `step.*`, `steps.*`, `flow.*`, `method.*`, `pay.*`, `done.*`, `form.*`, `tier.*`, `card.*` (the old four-card titles), `donate.customAmount`, `donate.other`, `contactPage.phone` (there is no landline number; the two mobiles are `contactPage.whatsapp` and `contactPage.whatsapp2`), and the upload keys `receipt.file`, `receipt.fileHint`, `receipt.send`, `receipt.sending`, `receipt.optional`, `receipt.ok`, `receipt.err`, `receipt.badEmail`, `receipt.needFile`, `receipt.tooBig`, `receipt.offline`, `receipt.or`, `receipt.helpTitle` (the page no longer has a form, a file field or a status line).
 
 ## 4. config.js (for reference)
 The file assigns one global object that every script reads. Keys:
@@ -150,7 +153,11 @@ The file assigns one global object that every script reads. Keys:
                       qrImage, qrCaption, ewalletName,
                       bankName, accountName, accountNumber, swift, donateHref },
             cards[3],         // icon, title, body, href, modal ("contact.html"/true, "contact.html"/true, "donate.html"/false)
-            about{ body, founded, residents, registration, image, imageAlt },
+            trust{ title, points[], closing },
+            about{ title, body, careTitle, care[], closing, storyLabel, storyHref,
+                   founded, residents, registration, image, imageAlt },
+            story{ lead, beganTitle, began[], beganImage, beganAlt,
+                   lifeTitle, life[], lifeImage, lifeAlt },
             contactPage{ subtitle, mapEmbed },
             receipt{ title, subtitle, note },
             footer{col1..col4} }
@@ -161,9 +168,10 @@ The file assigns one global object that every script reads. Keys:
 - `org.mapsUrl` is the short `maps.app.goo.gl` link the home supplied, which is what **Open map** opens; `content.contactPage.mapEmbed` is the Google Maps embed address for the frame itself. They are separate on purpose: one is for a person's phone, the other for the iframe.
 - The bank details and the QR path are empty on purpose; an empty value renders as a placeholder box.
 - `content.hero.images` is an array of `{ src, alt }`, one entry per picture in the strip; `content.hero.image` / `imageAlt` are gone. An empty entry (or an empty array) leaves the dashed box in the hero.
-- The card icons are files under `assets/img/` (`icon-sponsor.svg`, `icon-gift.svg`, `icon-give.svg`), drawn for this site in the same green the buttons use, and the About picture is `assets/img/about.jpg`, a landscape crop of a photograph of the children and staff in traditional dress at a foundation event.
-- There is no `content.logo`: the header carries the home's name and tagline only, and no mark was ever supplied.
+- The card icons are files under `assets/img/` (`icon-sponsor.svg`, `icon-gift.svg`, `icon-give.svg`), drawn for this site in the same burnt orange the buttons use. The About picture is `assets/img/about.jpg`; the story page has `assets/img/story-began.jpg` and `assets/img/story-life.jpg`; `assets/img/logo.png` is the header mark.
+- There is no `content.logo`. The header mark is a fixed file, `assets/img/logo.png` — the trinity knot lifted from the printed logo and cut clean of its curved lettering, so the same picture works under an English or a Malay name — and the name and tagline beside it stay dictionary text (`site.name`, `site.tagline`).
+- `content.trust` and `content.about.care` are lists of `{ lead, body }`; `content.story.began` and `content.story.life` are lists of plain paragraphs. A list item is written with `textContent`, so no wording in `config.js` can inject HTML.
 - There is no `content.programs`, no `org.phone`, no `api` object, no base URL, no polling interval, no `content.receipt.endpoint` and no `content.receipt.maxMb`. Those keys are gone and must not be reintroduced.
 
 ## 5. Visual direction
-Warm, bright, and trustworthy — a children's home, not a startup landing page and not an institution's annual report. Deep green `--green-700: #0a6f4a` as the primary on a warm paper `--paper: #fffdf8`, mint `--mint-50: #f1fbf5` grounds for the giving block and the contact strip, butter `--butter-50: #fff9ea` behind the account number, ink `--ink-900: #15241d` for text, and one warm accent `--sun-500: #f4a715` used sparingly (the focus ring, the amount row). White cards on the paper ground, `--r-md` / `--r-lg` / `--r-pill` radii, one sticky header that stays put while the page scrolls. The home page's hero is a cross-fading strip of the home's own photographs behind four small dots — the only motion on the site, and it stops when asked. Where a picture belongs and none has been supplied the page ships an empty dashed placeholder box, and the design must look deliberate with the boxes in place, because that is how it ships. Shell max width 1160px, fluid type with `clamp()`, the three-card block, the giving block, the contact grid and the receipt card collapsing to a single column on narrow screens, generous whitespace, motion removed under `prefers-reduced-motion: reduce`. A placeholder box and a disabled link must both be distinguishable at a glance, and neither may look like an error. The map frame is the one place where a third party draws on the page: it sits in the same rounded slot as any image would, edge to edge, with no browser-chrome look of its own.
+Warm, bright, and trustworthy — a children's home, not a startup landing page and not an institution's annual report. Burnt orange `--orange-700: #9a3407` as the primary on a warm paper `--paper: #fffaf4`, cream `--cream-50: #fff7f0` grounds for the trust block and the contact strip, honey `--honey-50: #fffbea` behind the account number, ink `--ink-900: #24180f` for text, and one hotter accent `--amber-500: #f59e0b` used sparingly (the focus ring, the trust bullets). White cards on the paper ground, `--r-md` / `--r-lg` / `--r-pill` radii, one sticky header that stays put while the page scrolls. The home page's hero is a cross-fading strip of the home's own photographs behind four small dots — the only motion on the site, and it stops when asked. Where a picture belongs and none has been supplied the page ships an empty dashed placeholder box, and the design must look deliberate with the boxes in place, because that is how it ships. Shell max width 1160px, fluid type with `clamp()`, the three-card block, the giving block, the trust block, the contact grid, the receipt card and both story halves collapsing to a single column on narrow screens, generous whitespace, motion removed under `prefers-reduced-motion: reduce`. A placeholder box and a disabled link must both be distinguishable at a glance, and neither may look like an error. The map frame is the one place where a third party draws on the page: it sits in the same rounded slot as any image would, edge to edge, with no browser-chrome look of its own.

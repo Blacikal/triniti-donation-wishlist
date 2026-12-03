@@ -1,6 +1,7 @@
 /* Triniti - Rumah Kanak-Kanak Triniti
  *
- * One stylesheet for three pages: index.html, donate.html, contact.html.
+ * One stylesheet for four pages: index.html, story.html, donate.html,
+ * receipt.html and contact.html.
  * Plain CSS, no build step, no imports.
  *
  * Sections
@@ -15,53 +16,58 @@
  *   9  giving block (QR and bank account)
  *  10  the three cards
  *  11  split sections and facts
- *  12  page hero
- *  13  contact page
- *  14  footer
- *  15  responsive
- *  16  reduced motion
+ *  12  the trust block
+ *  13  page hero
+ *  14  the story page
+ *  15  contact page
+ *  16  the gift note
+ *  17  the receipt page
+ *  18  footer
+ *  19  responsive
+ *  20  reduced motion
  *
- * The palette is deliberately bright: a warm off-white page, mint and butter
- * panels, one green for anything you can press, and near-black ink for text so
- * contrast stays well above 4.5:1 on every background here.
+ * The palette is deliberately bright and warm: an off-white page, cream and
+ * honey panels, one burnt orange for anything you can press, and a warm brown
+ * ink for text so contrast stays above 4.5:1 on every background here (the
+ * buttons measure 5.2:1 against white, body text 16:1).
  */
 
 /* ---------- 1 tokens ---------- */
 
 :root {
-  --paper: #fffdf8;
+  --paper: #fffaf4;
   --surface: #ffffff;
-  --mint-50: #f1fbf5;
-  --mint-100: #dcf6e7;
-  --mint-200: #b8ecd2;
-  --butter-50: #fff9ea;
-  --butter-100: #fff0c9;
-  --sun-500: #f4a715;
-  --sun-600: #d98a04;
+  --cream-50: #fff7f0;
+  --cream-100: #ffe9d6;
+  --cream-200: #ffd4b3;
+  --honey-50: #fffbea;
+  --honey-100: #fff0c4;
+  --amber-500: #f59e0b;
+  --amber-600: #b45309;
 
-  --green-500: #12a970;
-  --green-600: #0d8b5c;
-  --green-700: #0a6f4a;
-  --green-900: #0a3d2c;
+  --orange-500: #ea6a12;
+  --orange-600: #c2410c;
+  --orange-700: #9a3407;
+  --orange-900: #4a1e08;
 
-  --ink-900: #15241d;
-  --ink-700: #33473d;
-  --ink-500: #55685e;
-  --ink-300: #93a49a;
+  --ink-900: #24180f;
+  --ink-700: #4a3a2e;
+  --ink-500: #6f5b4c;
+  --ink-300: #836a58;
 
-  --line: #e3ebe5;
-  --line-strong: #b9cbc0;
+  --line: #f2e2d3;
+  --line-strong: #dcc3ad;
 
   --text: var(--ink-900);
   --text-soft: var(--ink-500);
-  --link: var(--green-700);
-  --link-strong: var(--green-600);
+  --link: var(--orange-700);
+  --link-strong: var(--orange-600);
   --text-on-dark: #ffffff;
 
-  --header-bg: rgba(255, 253, 248, 0.94);
-  --footer-bg: var(--green-900);
-  --footer-fg: #f2fbf5;
-  --footer-muted: #b7d3c5;
+  --header-bg: rgba(255, 250, 244, 0.94);
+  --footer-bg: var(--orange-900);
+  --footer-fg: #fff6ec;
+  --footer-muted: #f0cfb4;
 
   --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -88,10 +94,10 @@
   --r-xl: 26px;
   --r-pill: 999px;
 
-  --shadow-xs: 0 1px 2px rgba(21, 36, 29, 0.05);
-  --shadow-sm: 0 2px 10px rgba(21, 36, 29, 0.07);
-  --shadow-md: 0 10px 26px rgba(21, 36, 29, 0.1);
-  --shadow-lg: 0 20px 46px rgba(21, 36, 29, 0.13);
+  --shadow-xs: 0 1px 2px rgba(36, 24, 15, 0.05);
+  --shadow-sm: 0 2px 10px rgba(36, 24, 15, 0.07);
+  --shadow-md: 0 10px 26px rgba(36, 24, 15, 0.1);
+  --shadow-lg: 0 20px 46px rgba(36, 24, 15, 0.13);
 
   --shell: 1160px;
   --header-h: 72px;
@@ -164,7 +170,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--sun-500);
+  outline: 3px solid var(--amber-500);
   outline-offset: 2px;
   border-radius: var(--r-sm);
 }
@@ -205,7 +211,7 @@ button {
   top: -4rem;
   z-index: 100;
   padding: var(--s-2) var(--s-3);
-  background-color: var(--green-700);
+  background-color: var(--orange-700);
   color: var(--text-on-dark);
   border-radius: var(--r-md);
   font-weight: 700;
@@ -249,15 +255,15 @@ button {
 }
 
 .btn--primary {
-  background-color: var(--green-600);
-  border-color: var(--green-600);
+  background-color: var(--orange-600);
+  border-color: var(--orange-600);
   color: var(--text-on-dark);
   box-shadow: var(--shadow-sm);
 }
 
 .btn--primary:hover {
-  background-color: var(--green-700);
-  border-color: var(--green-700);
+  background-color: var(--orange-700);
+  border-color: var(--orange-700);
   color: var(--text-on-dark);
   transform: translateY(-1px);
   box-shadow: var(--shadow-md);
@@ -270,9 +276,9 @@ button {
 }
 
 .btn--ghost:hover {
-  background-color: var(--mint-50);
-  border-color: var(--green-500);
-  color: var(--green-700);
+  background-color: var(--cream-50);
+  border-color: var(--orange-500);
+  color: var(--orange-700);
 }
 
 .btn--block {
@@ -300,8 +306,8 @@ button {
 
 .btn--primary[disabled]:hover,
 .btn--primary[aria-disabled="true"]:hover {
-  background-color: var(--green-600);
-  border-color: var(--green-600);
+  background-color: var(--orange-600);
+  border-color: var(--orange-600);
   color: var(--text-on-dark);
 }
 
@@ -321,7 +327,7 @@ button {
   padding: var(--s-2);
   border: 1.5px dashed var(--line-strong);
   border-radius: var(--r-sm);
-  background-color: var(--mint-50);
+  background-color: var(--cream-50);
   color: var(--ink-300);
   font-size: var(--fs-sm);
   font-style: italic;
@@ -332,7 +338,7 @@ button {
   overflow: hidden;
   border: 1.5px dashed var(--line-strong);
   border-radius: var(--r-md);
-  background-color: var(--mint-50);
+  background-color: var(--cream-50);
   min-height: clamp(8.5rem, 20vw, 13rem);
 }
 
@@ -407,13 +413,22 @@ button {
 }
 
 .brand:hover {
-  color: var(--green-700);
+  color: var(--orange-700);
 }
 
 .brand__text {
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* The home's own knot, cut from the logo it already uses. It sits on the paper
+ * header as line art, so it carries no background of its own. */
+.brand__mark {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
 .brand__name {
@@ -454,13 +469,13 @@ button {
 }
 
 .site-nav__link:hover {
-  background-color: var(--mint-50);
-  color: var(--green-700);
+  background-color: var(--cream-50);
+  color: var(--orange-700);
 }
 
 .site-nav__link[aria-current="page"] {
-  background-color: var(--mint-100);
-  color: var(--green-700);
+  background-color: var(--cream-100);
+  color: var(--orange-700);
 }
 
 .lang {
@@ -485,12 +500,12 @@ button {
 }
 
 .lang__btn[aria-pressed="true"] {
-  background-color: var(--green-700);
+  background-color: var(--orange-700);
   color: var(--text-on-dark);
 }
 
 .lang__btn:hover {
-  color: var(--green-700);
+  color: var(--orange-700);
 }
 
 .lang__btn[aria-pressed="true"]:hover {
@@ -511,8 +526,8 @@ button {
 .hero {
   padding-block: clamp(1.75rem, 3vw, var(--s-6));
   background-image:
-    radial-gradient(90% 80% at 0% 0%, var(--mint-100) 0%, rgba(255, 255, 255, 0) 62%),
-    radial-gradient(80% 70% at 100% 10%, var(--butter-100) 0%, rgba(255, 255, 255, 0) 58%);
+    radial-gradient(90% 80% at 0% 0%, var(--cream-100) 0%, rgba(255, 255, 255, 0) 62%),
+    radial-gradient(80% 70% at 100% 10%, var(--honey-100) 0%, rgba(255, 255, 255, 0) 58%);
 }
 
 .hero__inner {
@@ -549,7 +564,7 @@ button {
   aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: var(--r-xl);
-  background-color: var(--mint-100);
+  background-color: var(--cream-100);
   box-shadow: var(--shadow-md);
 }
 
@@ -560,7 +575,7 @@ button {
   overflow: hidden;
   border: 1.5px dashed var(--line-strong);
   border-radius: var(--r-xl);
-  background-color: var(--mint-50);
+  background-color: var(--cream-50);
   box-shadow: none;
 }
 
@@ -606,7 +621,7 @@ button {
   border: 0;
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.58);
-  box-shadow: 0 0 0 1px rgba(10, 61, 44, 0.35);
+  box-shadow: 0 0 0 1px rgba(74, 30, 8, 0.35);
   cursor: pointer;
   transition: background-color 160ms ease, box-shadow 160ms ease;
 }
@@ -618,7 +633,7 @@ button {
 
 .hero-carousel__dot.is-active {
   background-color: #ffffff;
-  box-shadow: 0 0 0 2px rgba(10, 61, 44, 0.55);
+  box-shadow: 0 0 0 2px rgba(74, 30, 8, 0.55);
 }
 
 .hero__content {
@@ -650,8 +665,8 @@ button {
  * the QR, and the account. */
 .give {
   padding-block: clamp(2.5rem, 4vw, var(--s-7));
-  background-color: var(--mint-50);
-  border-block: 1px solid var(--mint-200);
+  background-color: var(--cream-50);
+  border-block: 1px solid var(--cream-200);
 }
 
 .give-page {
@@ -693,7 +708,7 @@ button {
   aspect-ratio: 1 / 1;
   min-height: 0;
   border-radius: var(--r-md);
-  background-color: var(--butter-50);
+  background-color: var(--honey-50);
 }
 
 .qr-slot.ph--filled {
@@ -712,7 +727,7 @@ button {
 }
 
 .give-card__name {
-  color: var(--green-700);
+  color: var(--orange-700);
   font-weight: 700;
   text-align: center;
 }
@@ -748,11 +763,11 @@ button {
 }
 
 .bank-row:nth-child(even) {
-  background-color: var(--mint-50);
+  background-color: var(--cream-50);
 }
 
 .bank-row--account {
-  background-color: var(--butter-50);
+  background-color: var(--honey-50);
 }
 
 .bank-label {
@@ -771,7 +786,7 @@ button {
   font-size: var(--fs-lg);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: var(--green-900);
+  color: var(--orange-900);
 }
 
 .bank-value.is-missing {
@@ -812,7 +827,7 @@ button {
 }
 
 .card-link:hover {
-  border-color: var(--green-500);
+  border-color: var(--orange-500);
   color: var(--text);
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
@@ -829,7 +844,7 @@ button {
  * keeps the mint square behind them and lets the drawing sit inside it. */
 .card-link__icon {
   border-radius: var(--r-sm);
-  background-color: var(--mint-100);
+  background-color: var(--cream-100);
 }
 
 .card-link__title {
@@ -871,6 +886,12 @@ button {
   color: var(--ink-700);
 }
 
+/* The closing paragraph follows the care list, so it needs its own breathing
+ * room; without it the list and the last sentence run together. */
+.care-list + .split__body {
+  margin-top: var(--s-3);
+}
+
 .facts {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -891,7 +912,7 @@ button {
   margin: 0;
   font-size: var(--fs-lg);
   font-weight: 800;
-  color: var(--green-700);
+  color: var(--orange-700);
   overflow-wrap: anywhere;
 }
 
@@ -900,13 +921,74 @@ button {
   font-weight: 400;
 }
 
-/* ---------- 12 page hero ---------- */
+/* ---------- 12 the trust block ---------- */
+
+/* The last thing read before the donate button. Deliberately quiet: a card
+ * that looks like an advert would undercut the point it is making. */
+.trust {
+  margin-top: clamp(1.75rem, 3vw, var(--s-5));
+  padding: clamp(1.15rem, 2.6vw, var(--s-4));
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
+  border-radius: var(--r-lg);
+}
+
+.trust__title {
+  font-size: var(--fs-lg);
+  font-weight: 800;
+  color: var(--orange-700);
+}
+
+.trust__points {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: var(--s-3);
+  padding: 0;
+  list-style: none;
+}
+
+.trust__points .point {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
+}
+
+.trust__points .point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--amber-500);
+}
+
+.trust__closing {
+  margin-top: var(--s-3);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--cream-200);
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
+  font-style: italic;
+}
+
+/* The closing sentence sits directly above the button, so the button is
+ * anchored left with the rest of the card rather than floating in the middle
+ * of it. */
+.trust .give__more {
+  justify-content: flex-start;
+  margin-top: var(--s-4);
+}
+
+/* ---------- 13 page hero ---------- */
 
 .page-hero {
   padding-block: clamp(2rem, 4vw, var(--s-6));
   background-image:
-    radial-gradient(80% 90% at 0% 0%, var(--mint-100) 0%, rgba(255, 255, 255, 0) 70%),
-    radial-gradient(70% 90% at 100% 0%, var(--butter-100) 0%, rgba(255, 255, 255, 0) 65%);
+    radial-gradient(80% 90% at 0% 0%, var(--cream-100) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(70% 90% at 100% 0%, var(--honey-100) 0%, rgba(255, 255, 255, 0) 65%);
   border-bottom: 1px solid var(--line);
 }
 
@@ -925,7 +1007,60 @@ button {
   font-size: var(--fs-base);
 }
 
-/* ---------- 13 contact page ---------- */
+/* ---------- 14 the story page ---------- */
+
+/* One section per half of the story, each a picture beside its two
+ * paragraphs. The spacing matches the other split sections so the page reads
+ * as the same site, not a separate brochure. */
+.story-part + .story-part {
+  padding-top: 0;
+}
+
+.split__lead {
+  margin-top: var(--s-3);
+  margin-bottom: 0;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+/* The four things every child is given, on the home page's About block. Each
+ * line leads with a bold phrase, then the rest of the sentence. */
+.care-list {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: var(--s-2);
+  padding: 0;
+  list-style: none;
+}
+
+.care-list .point {
+  position: relative;
+  padding-left: 1.45rem;
+  color: var(--ink-700);
+  font-size: var(--fs-sm);
+}
+
+.care-list .point::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--orange-500);
+}
+
+.point__lead {
+  color: var(--ink-900);
+  font-weight: 800;
+}
+
+.split__more {
+  margin-top: var(--s-4);
+}
+
+/* ---------- 15 contact page ---------- */
 
 .contact-grid {
   display: grid;
@@ -956,7 +1091,7 @@ button {
 }
 
 .contact-item:nth-child(even) {
-  background-color: var(--mint-50);
+  background-color: var(--cream-50);
 }
 
 .contact-item__label {
@@ -991,7 +1126,7 @@ button {
  * rather than as an embedded window. */
 .map-slot--live {
   overflow: hidden;
-  background-color: var(--mint-100);
+  background-color: var(--cream-100);
   border: 1px solid var(--line);
 }
 
@@ -1009,8 +1144,8 @@ button {
   justify-content: space-between;
   gap: var(--s-3);
   padding: clamp(1.1rem, 2.5vw, var(--s-4));
-  background-color: var(--mint-50);
-  border: 1px solid var(--mint-200);
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
   border-radius: var(--r-lg);
 }
 
@@ -1019,7 +1154,7 @@ button {
   font-weight: 800;
 }
 
-/* ---------- 14 the gift note ---------- */
+/* ---------- 16 the gift note ---------- */
 
 /* Opened by a click on Sponsor A Child or Gift Of Love. The element itself is
  * always in the page so its wording follows the language switch; [hidden]
@@ -1041,7 +1176,7 @@ button {
 .modal__backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(10, 61, 44, 0.56);
+  background-color: rgba(74, 30, 8, 0.56);
 }
 
 .modal__box {
@@ -1083,7 +1218,7 @@ body.has-modal {
   overflow: hidden;
 }
 
-/* ---------- 15 the receipt page ---------- */
+/* ---------- 17 the receipt page ---------- */
 
 /* One question, centred, because the answer is one sentence and one address.
  * There is no form here: this website cannot receive a file. */
@@ -1129,8 +1264,8 @@ body.has-modal {
 .receipt-answer {
   margin-top: var(--s-4);
   padding: clamp(1rem, 2.5vw, var(--s-4));
-  background-color: var(--mint-50);
-  border: 1px solid var(--mint-200);
+  background-color: var(--cream-50);
+  border: 1px solid var(--cream-200);
   border-radius: var(--r-md);
 }
 
@@ -1174,7 +1309,7 @@ body.has-modal {
   font-size: var(--fs-xs);
 }
 
-/* ---------- 16 footer ---------- */
+/* ---------- 18 footer ---------- */
 
 .site-footer {
   margin-top: clamp(2rem, 4vw, var(--s-6));
@@ -1258,10 +1393,10 @@ body.has-modal {
 
 .site-footer .lang__btn[aria-pressed="true"] {
   background-color: #ffffff;
-  color: var(--green-900);
+  color: var(--orange-900);
 }
 
-/* ---------- 17 responsive ---------- */
+/* ---------- 19 responsive ---------- */
 
 @media (max-width: 1024px) {
   :root {
@@ -1407,7 +1542,7 @@ body.has-modal {
   }
 }
 
-/* ---------- 18 reduced motion ---------- */
+/* ---------- 20 reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   *,

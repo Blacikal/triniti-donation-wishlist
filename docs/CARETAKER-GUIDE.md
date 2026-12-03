@@ -18,16 +18,19 @@ There is one more thing to know up front: **the site asks a donor for almost not
 
 ## What is on the site
 
-The site is four pages, in two languages: English and Bahasa Melayu.
+The site is five pages, in two languages: English and Bahasa Melayu.
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. Four photographs that turn over one after another, a welcome line, the giving block, the three cards, then the home's own story. |
-| `donate.html` | The same giving block on its own page, larger: the e-wallet QR and the bank account, with a button that copies the account number. |
+| `index.html` | The home page. Four photographs that turn over one after another, a welcome line, the giving block, the trust block, the three cards, then About. |
+| `story.html` | *Our story* — how the home began in 1999, and what a week there looks like now. |
+| `donate.html` | The same giving block on its own page, larger: the e-wallet QR and the bank account, with a button that copies the account number, and the trust block under it. |
 | `receipt.html` | For a donor who has already paid and wants the gift recorded. It asks whether there is a receipt to send and gives the e-mail address to send it to. |
 | `contact.html` | How to reach the home: address, the person to contact, both WhatsApp numbers, email, visiting hours, and the map. |
 
 **The giving block comes first.** On the home page it sits directly under the welcome line, above everything else, so a donor does not have to read anything to find it. It holds two things only: the QR code for the e-wallet, and the home's bank account. Nothing to fill in, no amount to choose, no step to complete.
+
+**Under it sits the trust block** — *Your gift is in good hands* — the five registrations and audits the home can point to, and a closing thank-you. It is the same block on the donate page, and it is written once in `content.trust`, so the two pages cannot drift apart. It was written by the home; nothing in it is a promise the site invented.
 
 **The three cards** sit under the heading *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**.
 
@@ -47,7 +50,7 @@ Three places. Nothing else needs touching.
 | What you want to change | Where it lives |
 | --- | --- |
 | The home's own facts — name, address, the person to contact, both WhatsApp numbers, email, visiting hours, map link | `org` in `assets/js/config.js` |
-| The welcome line, the story, the pictures, the giving block (QR picture, bank name, account name, account number), the three cards, the receipt page note | `content` in `assets/js/config.js` |
+| The welcome line, the About block, the two story halves and their pictures, the giving block (QR picture, bank name, account name, account number), the trust block, the three cards, the receipt page note | `content` in `assets/js/config.js` |
 | Buttons, headings, table labels, the words on the placeholder boxes, the gift note | `dict` in `assets/js/i18n.js`, under `en` for English and `ms` for Bahasa Melayu |
 
 An empty value in `config.js` is not a mistake. The page shows a dashed box with the words "To be filled in" where a fact or a picture is still missing, so the gap stays visible instead of being guessed. An empty value never means zero, and never means "not needed".
@@ -73,6 +76,12 @@ Four values to fill in, in `content.donation`:
 
 The copy button under the account number copies the number, so a donor on a phone does not have to retype fourteen digits. While `accountNumber` is empty the copy button stays grey — there is nothing to copy.
 
+### The trust block
+
+*Your gift is in good hands* — five lines, and a closing thank-you. Every line is a registration or an audit the home already has: the Registrar of Societies number, the Jabatan Kebajikan Masyarakat registration, the LHDN tax-exemption record, the committee that governs the home, and the yearly audit. It is a list, so adding a sixth line is adding one object in `content.trust.points`.
+
+It appears in two places, the home page and the donate page, and it is written once. Change a word in `content.trust` and both pages say the new thing.
+
 ### The receipt page
 
 A donor sometimes pays first and tells you afterwards, and then the gift has no name on it. `receipt.html` is for that. It asks one question — *Do you have a receipt to send?* — and if the answer is yes it shows your e-mail address, which the donor can press to open their own mail app with the address already in it.
@@ -97,6 +106,7 @@ Asking a donor to answer *No* is not a failure. That answer points them at the d
 - Scan the QR with a phone once, and stop before paying, to prove it opens the right app.
 - Press the copy button once, and paste into a message, to prove it copies.
 - Press a Lend a Hand card once, to see the note it opens.
+- Open `story.html` once and scroll it, so you know both halves and both pictures are there.
 - Open `receipt.html` once and press "Yes" to see the address, so you know what a donor will see.
 - Open the contact page once and let the map load, so you know it works from where you will be standing.
 - Print the one-page card at the end of this guide.
@@ -125,11 +135,13 @@ Say this, in your own words:
 
 > This is the home's page. The first thing a visitor sees is how to give: the QR code and the bank number. Nothing else is asked of them — no name, no form, no amount to choose.
 >
+> Right under it is the line that answers the quiet question a stranger asks before giving anything: *is this place real, and is my money safe?* Five registrations, and a thank-you.
+>
 > Under that are three doors. Two of them say, politely, that a gift of things or a sponsorship is arranged by talking to us, and they show the way to reach us. The third opens the give page.
 >
 > Everything is in English and Bahasa Melayu — the two buttons at the top. The same page, two languages.
 
-Point at two things only: the giving block, and the language buttons. Do not explain the design.
+Point at three things only: the giving block, the trust block, and the language buttons. Do not explain the design.
 
 ### 3–8 min · The giving block, hands on the screen
 
@@ -163,6 +175,7 @@ Open `assets/js/config.js` on the laptop and let them look at it, without touchi
 1. Point at a line with words between quotes. Say: "This is where a sentence lives. Change the words, save the file, reload the page."
 2. Point at a line with `""` and say: "This is a gap. Empty means we have not been given that fact yet, and the page shows a dashed box so we do not forget it."
 3. Point at the top of the file and say: "The bank account, and the QR picture, are empty on purpose. The home has not given them to us yet. Nobody guessed them."
+4. Point at `content.trust` and `content.story` and say: "This wording came from the home, word for word. It is not mine to shorten."
 
 Say:
 
@@ -257,7 +270,9 @@ Keep this beside the computer.
 | Change the e-mail address a receipt goes to | `org.email` in `assets/js/config.js` — one line, used on two pages | whoever looks after the code |
 | Change the QR picture, the e-wallet name, the bank details | `content.donation` in `assets/js/config.js` | whoever looks after the code |
 | Change a sentence on one of the three cards, or where it leads, or whether it shows the note | `content.cards` in `assets/js/config.js` | whoever looks after the code |
-| Change the story, or a picture | `content.about` and `content.hero` in `assets/js/config.js`, and the files in `assets/img/` | whoever looks after the code |
+| Change the story, or a picture | `content.about`, `content.story` and `content.hero` in `assets/js/config.js`, and the files in `assets/img/` | whoever looks after the code |
+| Change the trust block — the five registrations, or the thank-you under them | `content.trust` in `assets/js/config.js` — written once, shown on two pages | whoever looks after the code |
+| Change the little mark beside the home's name | replace `assets/img/logo.png`; the name is separate, so no wording needs re-cutting | whoever looks after the code |
 | Change the four pictures at the top of the home page | `content.hero.images` in `assets/js/config.js` — one line per picture, each with a short description for people who cannot see it | whoever looks after the code |
 | Change the map, or the Open map link | `content.contactPage.mapEmbed` and `org.mapsUrl` | whoever looks after the code |
 | Change the receipt page wording | `content.receipt` in `assets/js/config.js` | whoever looks after the code |

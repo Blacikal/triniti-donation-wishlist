@@ -4,33 +4,34 @@ A small static website for **Rumah Kanak-Kanak Triniti**, a children's home in P
 
 It is built for two kinds of people. Donors get a fast, honest page that still works on an old phone with a weak connection. The people who look after the home get a site they never type into: every word on it comes from one configuration file, and nothing on the site is entered through the site itself — not even a receipt file, which goes to the home's own e-mail because this site has nowhere to keep it.
 
-**Live site:** https://demons00041-bit.github.io/triniti-donation-wishlist/ — published from branch `main` by GitHub Pages. The address follows the repository name, so rename the repository only if you also update this line.
+**Live site:** https://blacikal.github.io/triniti-donation-wishlist/ — published from branch `main` by GitHub Pages. The address follows the repository name, so rename the repository only if you also update this line.
 
 ---
 
 ## What the site does
 
-- **Four pages, one story** — the home, the ways to give, the receipt question, and how to reach it.
+- **Five pages, one story** — the home, the home's own history, the ways to give, the receipt question, and how to reach it.
 - **The home page opens on the home's own photographs** — four pictures from the outings the children have taken, cross-fading behind four small dots. The dots are the only control: press one and the strip stops where you put it. It also stops for `prefers-reduced-motion`, holds still while the pointer or focus is inside it, and never starts on a page with one picture or in a hidden tab. Nothing about it is stored, so a reload starts again at the first photograph.
-- **Giving comes first** — the e-wallet QR and the bank account sit directly under the hero on the home page, before any story. Two things to read, nothing to fill in.
+- **Giving comes first** — the e-wallet QR and the bank account sit directly under the hero on the home page, before any story. Two things to read, nothing to fill in. Directly under them sits a trust block — the five registrations and audits the home can point to — and the same block appears on the donate page, written once in `content.trust` so the two can never drift apart.
 - **Three cards on the home page** — titled *Lend a Hand*: **Sponsor A Child**, **Gift Of Love**, **Donate**. The first two cannot be done on a website, so a click opens a short note saying so — in English or Malay, following the header switch — with one button to the contact page. The third card opens the donate page.
 - **No form, no wizard, no amount picker** — the donate page is the QR and the account number, plus a copy button. There is no step to complete and nothing is submitted anywhere.
 - **A receipt page that asks instead of pretending** — a donor who has already paid needs to get the proof to the home, and this site cannot receive a file. So the page asks the question and, if the answer is yes, shows the home's e-mail address. Nothing is uploaded and nothing is stored. See [The receipt question](#the-receipt-question).
 - **Two languages** — English (default) and Bahasa Melayu, switched from the header and remembered in the browser. That choice is the only thing the site stores on a visitor's device: `localStorage`, key `triniti.lang`.
-- **An About section** — the home's own words, one picture (children and staff in traditional dress at a Bodimas Charitable Foundation event), and three facts (founded, in our care, registration number).
+- **An About block and an Our story page** — the home's own words. About carries the four things every child is given and a link to `story.html`, which tells the founding and an ordinary week in full, with a picture beside each half.
 - **Zero hosting cost** — plain files on GitHub Pages. No database, no monthly bill, no server to keep alive.
 - **No build step** — no npm, no bundler, no framework, no CDN, no external fonts. What is in the repository is what the browser runs.
 
 ---
 
-## The four pages
+## The five pages
 
-The site is four pages and two languages — English and Bahasa Melayu — and every page shares the same header, footer and language buttons.
+The site is five pages and two languages — English and Bahasa Melayu — and every page shares the same header, footer and language buttons.
 
 | Page | What it is for |
 | --- | --- |
-| `index.html` | The home page. A picture strip, the giving block (QR + bank account), the three *Lend a Hand* cards, and an About block. |
-| `donate.html` | The same giving block on its own page, larger: e-wallet QR and bank transfer with a copy button, then a way to reach the home. |
+| `index.html` | The home page. A picture strip, the giving block (QR + bank account), the trust block, the three *Lend a Hand* cards, and an About block. |
+| `story.html` | *Our story* — how the home began in 1999, and what a week there looks like now. |
+| `donate.html` | The same giving block on its own page, larger, with the trust block under it: e-wallet QR and bank transfer with a copy button, then a way to reach the home. |
 | `receipt.html` | One question — is there a receipt to send? — and, if yes, the e-mail address to send it to. |
 | `contact.html` | How to reach the home. Address, the person to contact, both WhatsApp numbers, email, visiting hours, and the live Google map. |
 
@@ -48,6 +49,7 @@ index.html runs these, in this order, at the end of <body>:
                            content, and runs the gift note on the two cards
   assets/js/give.js     -> the copy-account button (the only interaction on the site)
 
+story.html   runs config.js, i18n.js, site.js, and no page script.
 donate.html  runs config.js, i18n.js, site.js, then give.js.
 receipt.html runs config.js, i18n.js, site.js, then receipt.js.
 contact.html runs config.js, i18n.js, site.js, and no page script.
@@ -100,7 +102,9 @@ The top of the home page is `#hero-slides`, one empty element carrying `data-cfg
 
 The strip turns over once a second, with a short cross-fade between pictures, and stops for good the moment a dot is pressed — a visitor who has chosen a picture is not made to lose it. It also holds while the pointer or the keyboard focus is inside it, does not start at all under `prefers-reduced-motion: reduce` or in a background tab, and needs at least two pictures to run. Switching language re-words the dots (`hero.slide`, `hero.label`) without reloading a photograph, because the strip is only rebuilt when the list of paths actually changes. Nothing is written to the browser: a reload starts at the first picture.
 
-The four photographs and the About picture are files under `assets/img/`, and the three card icons are small SVGs drawn for this site in the same green the buttons use. To change a picture, replace the file or point the `src` at another path — there is no build step and no resizing step.
+The four photographs, the About picture and the two pictures on the story page are files under `assets/img/`, and the three card icons are small SVGs drawn for this site in the same burnt orange the buttons use. To change a picture, replace the file or point the `src` at another path — there is no build step and no resizing step.
+
+The header mark is `assets/img/logo.png`: the home's own trinity knot, lifted from a photograph of the printed logo and cleaned up to sit on a transparent background. It has no words in it — the name beside it is `site.name`, in the visitor's language — so the same file works in English and in Malay.
 
 ### The map
 
@@ -168,7 +172,7 @@ Notes:
 | The map area is a dashed box | `content.contactPage.mapEmbed` is empty | Paste a Google Maps embed address into it; the dashed box is the honest fallback |
 | A link does nothing and cannot be reached with Tab | Its `href` is empty, so the page disabled it on purpose | Fill the `href` in `assets/js/config.js` |
 | A picture in the strip is missing or broken | Its `src` in `content.hero.images` is wrong, or the file was not committed | Check the path under `assets/img/`; a broken picture leaves the slide blank, and the dots still count it |
-| A word still shows in English after switching to Bahasa Melayu | That text has no dictionary entry, or only one dictionary was edited | Check `assets/js/i18n.js`: both dictionaries carry the same keys |
+| A word still shows in English after switching to Bahasa Melayu | That text has no dictionary entry, or only one dictionary was edited — or it is one of the facts the home wrote itself, which live in `config.js` and are meant to read the same in both languages | Check `assets/js/i18n.js`: both dictionaries carry the same keys |
 | Malay text shows as boxes or `????` | The file was saved in a legacy encoding instead of UTF-8 | Re-save as **UTF-8**. Never save these files from a plain-text editor set to ANSI |
 | A 404 page on GitHub Pages | `index.html` is not at the repository root, or Pages points at the wrong branch | Move the site files to the root of `main`; Settings → Pages → Deploy from a branch → main / (root) |
 
@@ -177,19 +181,23 @@ Notes:
 ## Repo layout
 
 ```
-├── index.html                   home: picture strip, giving block, three Lend a Hand cards, about
-├── donate.html                  the giving block on its own page: QR and bank account
+├── index.html                   home: picture strip, giving block, trust block, three Lend a Hand cards, about
+├── story.html                   our story: how the home began, and a week there now
+├── donate.html                  the giving block on its own page: QR, bank account, the trust block
 ├── receipt.html                 one question, and the e-mail address to send a receipt to
 ├── contact.html                 address, contact person, both WhatsApp numbers, email, hours, live map
 ├── .nojekyll                    tells GitHub Pages to serve files as they are
-├── favicon.svg                  the little icon in the browser tab
+├── favicon.svg                  the little icon in the browser tab: the same trinity knot
 ├── README.md                    this file
 ├── assets/
 │   ├── css/
 │   │   └── style.css            all styling; no external fonts
 │   ├── img/
 │   │   ├── hero-1..4.jpg        the four pictures in the strip at the top of the home page
-│   │   ├── about.jpg            the three-photograph stack in the About block
+│   │   ├── about.jpg            the picture beside the About block
+│   │   ├── story-began.jpg      the picture beside "How it all began"
+│   │   ├── story-life.jpg       the picture beside "Life at the home"
+│   │   ├── logo.png             the trinity knot in the header, words kept out of it
 │   │   └── icon-*.svg           the three card icons, drawn for this site
 │   └── js/
 │       ├── config.js            the file you edit: NGO facts, images, editable text
@@ -211,8 +219,9 @@ Three places, and nothing else needs editing.
 | I want to change | Where it lives |
 | --- | --- |
 | NGO facts — name, address, contact person, both WhatsApp numbers, email, visiting hours, map link and map embed | `org` and `content.contactPage` in `assets/js/config.js` |
-| Page wording, images, the QR picture and the bank table, the three Lend a Hand cards and where they lead, the gift note, the receipt page note | `content` in `assets/js/config.js` |
-| The four pictures in the strip, or the picture in the About block | `content.hero.images` and `content.about.image` in `assets/js/config.js`, and the files in `assets/img/` |
+| Page wording, images, the QR picture and the bank table, the three Lend a Hand cards and where they lead, the gift note, the receipt page note, the trust block, the About points and the whole story page | `content` in `assets/js/config.js` |
+| The five lines in the trust block, or the four things each child is given | `content.trust` and `content.about` in `assets/js/config.js` — each is a list, so adding a line is adding one object |
+| The four pictures in the strip, the picture in the About block, or either story picture | `content.hero.images`, `content.about.image`, `content.story.beganImage` and `content.story.lifeImage` in `assets/js/config.js`, and the files in `assets/img/` |
 | Interface labels — buttons, headings, table labels | `dict` in `assets/js/i18n.js`, under `en` and `ms` |
 
 - The `org` and `content` values ship empty on purpose, except the facts the home itself supplied. An empty value is a dashed "to be filled in" box, not a guess, and nothing about the home is invented here.
