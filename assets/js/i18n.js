@@ -93,6 +93,7 @@
     "contactPage.hours": "Visiting hours",
     "contactPage.map": "Open map",
     "contactPage.questions": "Questions?",
+    "contactPage.callPrompt": "Call us on",
 
     "map.title": "Map showing where the home is",
 
@@ -180,6 +181,7 @@
     "contactPage.hours": "Waktu melawat",
     "contactPage.map": "Buka peta",
     "contactPage.questions": "Ada soalan?",
+    "contactPage.callPrompt": "Hubungi kami di",
 
     "map.title": "Peta yang menunjukkan lokasi rumah ini",
 

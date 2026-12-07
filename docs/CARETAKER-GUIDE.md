@@ -63,6 +63,8 @@ Those values make every WhatsApp button on the site work at once — the contact
 
 The site turns the number into a link by itself. A number starting with `0` is read as a Malaysian number and the `0` becomes `60`. You do not have to write the link.
 
+`org.whatsapp` is also the number printed beside "Questions?" at the foot of every page. On a phone, tapping it starts a call; the same one value feeds both the dial link and the WhatsApp link, so there is nothing to keep in step.
+
 ### The giving block
 
 Four values to fill in, in `content.donation`:

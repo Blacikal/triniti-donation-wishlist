@@ -1154,6 +1154,35 @@ button {
   font-weight: 800;
 }
 
+/* The number sits beside the question, so someone with a question reaches a
+ * person without leaving the page. It is the home's own number, read from
+ * config, and it dials on a phone. */
+.contact-strip__lead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+
+.contact-strip__call {
+  margin: 0;
+  color: var(--ink-700);
+  font-size: var(--fs-lg);
+}
+
+.contact-strip__phone {
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--link-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.contact-strip__phone:hover {
+  color: var(--link);
+}
+
 /* ---------- 16 the gift note ---------- */
 
 /* Opened by a click on Sponsor A Child or Gift Of Love. The element itself is

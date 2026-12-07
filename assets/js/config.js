@@ -27,6 +27,10 @@
  * generic "WhatsApp us" buttons use; org.whatsapp2 is the second. Either one
  * left "" simply disappears from the page - no disabled button, no gap.
  *
+ * The first number is also the one dialled from the "Questions?" strip at the
+ * foot of every page, where it is written as a tel: link so a phone starts a
+ * call. Change it here and both the dial link and the WhatsApp link change.
+ *
  * A card or footer link whose href is "#whatsapp" opens the first number;
  * "#whatsapp2" opens the second. "contact.html" is the better target for
  * anything that needs explaining, because that page carries the address, both

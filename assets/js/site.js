@@ -275,6 +275,35 @@
     }
   }
 
+  /* The same number, as something a phone can dial. The digits are read from
+   * the config, so a corrected number changes here too: the number is typed
+   * once, in org.whatsapp. A number that is missing takes its row with it,
+   * the way a missing WhatsApp number does. */
+  function telHref(raw) {
+    var digits = whatsappDigits(raw);
+    return digits === "" ? "" : "tel:+" + digits;
+  }
+
+  function applyTelNodes(root) {
+    var nodes = root.querySelectorAll("[data-cfg-tel]");
+    for (var i = 0; i < nodes.length; i++) {
+      var node = nodes[i];
+      var slot = String(node.getAttribute("data-cfg-tel")) === "2" ? 2 : 1;
+      var number = get(slot === 2 ? "org.whatsapp2" : "org.whatsapp");
+      var href = telHref(number);
+      if (href === "") {
+        var row = node.closest ? node.closest("[data-cfg-tel-row]") : null;
+        if (row && row.parentNode) { row.parentNode.removeChild(row); continue; }
+        markMissing(node);
+        disableLink(node);
+        continue;
+      }
+      clearMissing(node);
+      enableLink(node, href);
+      node.textContent = number;
+    }
+  }
+
   function applyImageNodes(root) {
     var nodes = root.querySelectorAll("[data-cfg-img]");
     for (var i = 0; i < nodes.length; i++) { renderImageSlot(nodes[i]); }
@@ -658,6 +687,7 @@
     applyTextNodes(scope);
     applyHrefNodes(scope);
     applyWhatsAppNodes(scope);
+    applyTelNodes(scope);
     applyEmailNodes(scope);
     applyRowNodes(scope);
     applyImageNodes(scope);
