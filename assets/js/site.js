@@ -50,6 +50,58 @@
     return key;
   }
 
+  /* ---------- prose in two languages ---------- */
+
+  /* The home's own wording is written twice in config.js, as { en, ms }; a
+   * href, an icon path and a true/false are written once. The reading language
+   * is resolved here, at the point of use, so switching language re-reads the
+   * prose instead of leaving it in English. */
+  function readingLocale() {
+    if (window.I18N && typeof window.I18N.getLocale === "function") {
+      return window.I18N.getLocale();
+    }
+    return "en";
+  }
+
+  function isArray(value) {
+    return Object.prototype.toString.call(value) === "[object Array]";
+  }
+
+  /* { en, ms } and nothing else - the marker for a piece of prose written
+   * twice. A list of links also has keys, so the test is on the whole set. */
+  function isTextPair(value) {
+    if (!value || typeof value !== "object" || isArray(value)) { return false; }
+    var keys = 0;
+    for (var key in value) {
+      if (!Object.prototype.hasOwnProperty.call(value, key)) { continue; }
+      if (key !== "en" && key !== "ms") { return false; }
+      keys++;
+    }
+    return keys > 0;
+  }
+
+  function localize(value) {
+    var copy;
+    var i;
+    var key;
+    if (value === null || typeof value !== "object") { return value; }
+    if (isArray(value)) {
+      copy = [];
+      for (i = 0; i < value.length; i++) { copy.push(localize(value[i])); }
+      return copy;
+    }
+    if (isTextPair(value)) {
+      key = readingLocale();
+      if (Object.prototype.hasOwnProperty.call(value, key)) { return localize(value[key]); }
+      return localize(value.en);
+    }
+    copy = {};
+    for (key in value) {
+      if (Object.prototype.hasOwnProperty.call(value, key)) { copy[key] = localize(value[key]); }
+    }
+    return copy;
+  }
+
   function get(path) {
     if (typeof path !== "string" || path === "") { return undefined; }
     var parts = path.split(".");
@@ -57,8 +109,12 @@
     for (var i = 0; i < parts.length; i++) {
       if (value === null || typeof value === "undefined") { return undefined; }
       value = value[parts[i]];
+      /* A path can walk through a pair - "content.story.began.0" steps into
+       * { en: [...], ms: [...] } before it reaches the entry. Resolve the pair
+       * the moment it is met, or the step after it lands nowhere. */
+      if (isTextPair(value)) { value = localize(value); }
     }
-    return value;
+    return localize(value);
   }
 
   function isFilled(value) {
@@ -451,6 +507,10 @@
     if (!slideHost) { return; }
     var frames = slideHost.querySelectorAll(".hero-carousel__slide");
     for (var f = 0; f < frames.length; f++) {
+      /* The pictures stay put when the language changes; only what they say
+       * out loud is re-worded. */
+      var picture = frames[f].querySelector("img");
+      if (picture && slideList[f]) { picture.setAttribute("alt", slideList[f].alt); }
       if (f === slideAt) {
         addClass(frames[f], "is-active");
         frames[f].removeAttribute("aria-hidden");

@@ -59,6 +59,8 @@ assets/js/config.js  = the only code file a caretaker should need to edit
 
 There is no list to load, no data file, no background timer and no polling anywhere on the site — every page is complete the moment the HTML, the CSS and the scripts arrive. Nothing on the site ever sends a form, a file or a fetch: there is no code path that could.
 
+**Two languages, one file.** The site is read in English and in Bahasa Melayu, so the prose in `config.js` is written twice in place — `{ en: "...", ms: "..." }` — and a list is a whole pair of arrays. `site.js` picks the half that matches the language buttons at draw time, so nothing is duplicated into a second file and switching language re-reads the prose. Links, image paths, phone numbers and yes/no flags are written once, because they read the same in both. Interface labels (buttons, field names, captions) live in `assets/js/i18n.js` instead.
+
 `assets/js/give.js` does one thing: it copies the account number to the clipboard and says "Copied" for two seconds. While the account number is empty the button stays disabled rather than copying nothing. The script sends no request and writes nothing to the page address.
 
 ---
@@ -174,7 +176,7 @@ Notes:
 | The map area is a dashed box | `content.contactPage.mapEmbed` is empty | Paste a Google Maps embed address into it; the dashed box is the honest fallback |
 | A link does nothing and cannot be reached with Tab | Its `href` is empty, so the page disabled it on purpose | Fill the `href` in `assets/js/config.js` |
 | A picture in the strip is missing or broken | Its `src` in `content.hero.images` is wrong, or the file was not committed | Check the path under `assets/img/`; a broken picture leaves the slide blank, and the dots still count it |
-| A word still shows in English after switching to Bahasa Melayu | That text has no dictionary entry, or only one dictionary was edited — or it is one of the facts the home wrote itself, which live in `config.js` and are meant to read the same in both languages | Check `assets/js/i18n.js`: both dictionaries carry the same keys |
+| A word still shows in English after switching to Bahasa Melayu | That entry in `assets/js/config.js` has no `ms` half — only `en` was written, so the Malay page falls back to the English wording on purpose | Write the Malay beside the English: `{ en: "...", ms: "..." }`. Interface labels (buttons, field names) come from `assets/js/i18n.js` instead, and both dictionaries there must carry the same keys |
 | Malay text shows as boxes or `????` | The file was saved in a legacy encoding instead of UTF-8 | Re-save as **UTF-8**. Never save these files from a plain-text editor set to ANSI |
 | A 404 page on GitHub Pages | `index.html` is not at the repository root, or Pages points at the wrong branch | Move the site files to the root of `main`; Settings → Pages → Deploy from a branch → main / (root) |
 
@@ -227,8 +229,9 @@ Three places, and nothing else needs editing.
 | Interface labels — buttons, headings, table labels | `dict` in `assets/js/i18n.js`, under `en` and `ms` |
 
 - The `org` and `content` values ship empty on purpose, except the facts the home itself supplied. An empty value is a dashed "to be filled in" box, not a guess, and nothing about the home is invented here.
-- The visiting hours are stored exactly as one string, `org.hours`, so they read the way the home writes them: `9.30 am - 11.30 am, and 2.00 pm - 5.00 pm`.
-- The two dictionaries carry identical key sets, so one wording change means two edits. A key missing from a dictionary prints its own name on the page.
+- The wording in `org` and `content` is a pair, `{ en: "...", ms: "..." }`, and a list is a pair of arrays. Write both halves when you change a sentence, or a Malay visitor will read the old English until you do.
+- The visiting hours are stored as one pair, `org.hours`, so they read the way the home writes them: `9.30 am - 11.30 am, and 2.00 pm - 5.00 pm` in English, `9.30 pagi - 11.30 pagi, dan 2.00 petang - 5.00 petang` in Malay.
+- The two dictionaries carry identical key sets, so one interface label change means two edits. A key missing from a dictionary prints its own name on the page.
 - Sponsorship and gifts of things have no page and no form. Their cards open a short note and then lead to `contact.html`, where the address, both WhatsApp numbers and the visiting hours sit together, so there is one place to write to. The Donate card leads to `donate.html`.
 
 ---

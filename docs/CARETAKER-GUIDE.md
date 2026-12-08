@@ -174,10 +174,11 @@ Say:
 
 Open `assets/js/config.js` on the laptop and let them look at it, without touching it.
 
-1. Point at a line with words between quotes. Say: "This is where a sentence lives. Change the words, save the file, reload the page."
-2. Point at a line with `""` and say: "This is a gap. Empty means we have not been given that fact yet, and the page shows a dashed box so we do not forget it."
-3. Point at the top of the file and say: "The bank account, and the QR picture, are empty on purpose. The home has not given them to us yet. Nobody guessed them."
-4. Point at `content.trust` and `content.story` and say: "This wording came from the home, word for word. It is not mine to shorten."
+1. Point at a line with words between quotes. Say: "This is where a sentence lives. It is written twice — `en` for English, `ms` for Malay — because the site is read in both. Change one pair, save the file, reload the page."
+2. Press the two language buttons with that sentence on screen, and say: "Both halves are used. If a sentence is only written in English, a Malay visitor reads the English one until we fill in the Malay."
+3. Point at a line with `""` and say: "This is a gap. Empty means we have not been given that fact yet, and the page shows a dashed box so we do not forget it."
+4. Point at the top of the file and say: "The bank account, and the QR picture, are empty on purpose. The home has not given them to us yet. Nobody guessed them."
+5. Point at `content.trust` and `content.story` and say: "This wording came from the home, word for word. It is not mine to shorten."
 
 Say:
 

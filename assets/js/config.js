@@ -7,6 +7,17 @@
  * placeholders: "hint" shows a dashed box with the words "To be filled in";
  *               "blank" shows the same box, empty, keeping its height.
  *
+ * TWO LANGUAGES
+ * The site is read in English and in Malay, so the wording about the home is
+ * written twice, in place: { en: "...", ms: "..." }. A link, an icon path, a
+ * number and a true/false are written once, because they read the same in both
+ * languages. A list is written twice as a whole ({ en: [ ... ], ms: [ ... ] }),
+ * so the two versions stay side by side and easy to compare.
+ * site.js resolves { en, ms } at the moment it draws, from the language the
+ * visitor chose, so nothing here needs a second file or a second copy.
+ * When only the English is known, write en alone: a page in Malay then falls
+ * back to the English wording for that entry rather than showing nothing.
+ *
  * What is filled in below and what is not:
  *   - The prose in content.hero, content.about, content.story and
  *     content.trust is the home's own wording, written by the home. Do not
@@ -64,7 +75,10 @@ window.TRINITI_CONFIG = {
     whatsapp2: "+60 12-727 0352",
     whatsappUrl: "",
     email: "trinityhome_pj@yahoo.co.uk",
-    hours: "9.30 am - 11.30 am, and 2.00 pm - 5.00 pm",
+    hours: {
+      en: "9.30 am - 11.30 am, and 2.00 pm - 5.00 pm",
+      ms: "9.30 pagi - 11.30 pagi, dan 2.00 petang - 5.00 petang"
+    },
     mapsUrl: "https://maps.app.goo.gl/o9o1AnyUvTpeMB5y5?g_st=iw"
   },
 
@@ -79,29 +93,54 @@ window.TRINITI_CONFIG = {
       images: [
         {
           src: "assets/img/hero-1.jpg",
-          alt: "Children and staff from the home on an outing to the army museum"
+          alt: {
+            en: "Children and staff from the home on an outing to the army museum",
+            ms: "Kanak-kanak dan kakitangan rumah ini semasa lawatan ke muzium tentera"
+          }
         },
         {
           src: "assets/img/hero-2.jpg",
-          alt: "The children in front of a green steam locomotive at the railway museum"
+          alt: {
+            en: "The children in front of a green steam locomotive at the railway museum",
+            ms: "Kanak-kanak di hadapan lokomotif wap hijau di muzium kereta api"
+          }
         },
         {
           src: "assets/img/hero-3.jpg",
-          alt: "Children and staff together on the steps of the army museum"
+          alt: {
+            en: "Children and staff together on the steps of the army museum",
+            ms: "Kanak-kanak dan kakitangan bersama di tangga muzium tentera"
+          }
         },
         {
           src: "assets/img/hero-4.jpg",
-          alt: "The group photographed on the stone steps in front of the museum sign"
+          alt: {
+            en: "The group photographed on the stone steps in front of the museum sign",
+            ms: "Kumpulan ini bergambar di tangga batu di hadapan papan tanda muzium"
+          }
         }
       ],
-      title: "A home, and a family, since 1999",
-      subtitle:
-        "Rumah Kanak-Kanak Triniti began with a simple wish. Nancy and Clemons " +
-        "Joseph had no children of their own, and they wanted to be parents to " +
-        "children who needed a loving family.",
-      ctaLabel: "Donate",
+      title: {
+        en: "A home, and a family, since 1999",
+        ms: "Sebuah rumah, dan sebuah keluarga, sejak 1999"
+      },
+      subtitle: {
+        en:
+          "Rumah Kanak-Kanak Triniti began with a simple wish. Nancy and Clemons " +
+          "Joseph had no children of their own, and they wanted to be parents to " +
+          "children who needed a loving family.",
+        ms:
+          "Rumah Kanak-Kanak Triniti bermula dengan satu hasrat yang sederhana. " +
+          "Nancy dan Clemons Joseph tidak mempunyai anak sendiri, dan mereka " +
+          "ingin menjadi ibu bapa kepada kanak-kanak yang memerlukan sebuah " +
+          "keluarga yang penyayang."
+      },
+      ctaLabel: { en: "Donate", ms: "Derma" },
       ctaHref: "donate.html",
-      cta2Label: "Message us on WhatsApp",
+      cta2Label: {
+        en: "Message us on WhatsApp",
+        ms: "Hantar mesej kepada kami di WhatsApp"
+      },
       cta2Href: "#whatsapp"
     },
 
@@ -109,18 +148,35 @@ window.TRINITI_CONFIG = {
      * on its own page. It shows two things only: the e-wallet QR and the bank
      * account. There is no amount to choose and no form to fill in. */
     donation: {
-      title: "Give what you can, today",
-      intro:
-        "Every ringgit goes into the running of the house: meals, school " +
-        "costs, medical bills and the everyday expenses of raising twenty " +
-        "children.",
-      pageTitle: "Ways to donate",
-      pageSubtitle:
-        "Two ways to give: scan the e-wallet QR, or transfer to the home's " +
-        "bank account. Nothing has to be filled in to pay.",
+      title: {
+        en: "Give what you can, today",
+        ms: "Berilah apa yang anda mampu, hari ini"
+      },
+      intro: {
+        en:
+          "Every ringgit goes into the running of the house: meals, school " +
+          "costs, medical bills and the everyday expenses of raising twenty " +
+          "children.",
+        ms:
+          "Setiap ringgit digunakan untuk menguruskan rumah ini: makanan, kos " +
+          "persekolahan, bil perubatan dan perbelanjaan harian untuk " +
+          "membesarkan dua puluh kanak-kanak."
+      },
+      pageTitle: { en: "Ways to donate", ms: "Cara untuk menderma" },
+      pageSubtitle: {
+        en:
+          "Two ways to give: scan the e-wallet QR, or transfer to the home's " +
+          "bank account. Nothing has to be filled in to pay.",
+        ms:
+          "Dua cara untuk memberi: imbas QR e-dompet, atau pindahkan ke akaun " +
+          "bank rumah ini. Tiada apa yang perlu diisi untuk membayar."
+      },
       currency: "RM",
       qrImage: "",
-      qrCaption: "Scan with any e-wallet app",
+      qrCaption: {
+        en: "Scan with any e-wallet app",
+        ms: "Imbas dengan mana-mana aplikasi e-dompet"
+      },
       ewalletName: "",
       bankName: "",
       accountName: "",
@@ -134,17 +190,35 @@ window.TRINITI_CONFIG = {
      * is holding the money. The closing line is printed above the donate
      * button at the foot of the block. */
     trust: {
-      title: "Your gift is in good hands",
-      points: [
-        "Registered with the Registrar of Societies (PPM-001-10-27071999)",
-        "Registered with Jabatan Kebajikan Masyarakat Negeri Selangor",
-        "Registered with Lembaga Hasil Dalam Negeri (LHDN) for tax exemption",
-        "Governed by a committee of professionals who look after the welfare of the home",
-        "Accounts audited every year by our audit committee"
-      ],
-      closing:
-        "Thank you for caring for our children. Whether you give, volunteer, or " +
-        "simply share our story, you are part of our family."
+      title: {
+        en: "Your gift is in good hands",
+        ms: "Sumbangan anda berada di tangan yang amanah"
+      },
+      points: {
+        en: [
+          "Registered with the Registrar of Societies (PPM-001-10-27071999)",
+          "Registered with Jabatan Kebajikan Masyarakat Negeri Selangor",
+          "Registered with Lembaga Hasil Dalam Negeri (LHDN) for tax exemption",
+          "Governed by a committee of professionals who look after the welfare of the home",
+          "Accounts audited every year by our audit committee"
+        ],
+        ms: [
+          "Berdaftar dengan Pendaftar Pertubuhan (PPM-001-10-27071999)",
+          "Berdaftar dengan Jabatan Kebajikan Masyarakat Negeri Selangor",
+          "Berdaftar dengan Lembaga Hasil Dalam Negeri (LHDN) untuk pengecualian cukai",
+          "Ditadbir oleh jawatankuasa profesional yang menjaga kebajikan rumah ini",
+          "Akaun diaudit setiap tahun oleh jawatankuasa audit kami"
+        ]
+      },
+      closing: {
+        en:
+          "Thank you for caring for our children. Whether you give, volunteer, or " +
+          "simply share our story, you are part of our family.",
+        ms:
+          "Terima kasih kerana mengambil berat tentang anak-anak kami. Sama ada " +
+          "anda menderma, menjadi sukarelawan, atau sekadar berkongsi kisah " +
+          "kami, anda adalah sebahagian daripada keluarga kami."
+      }
     },
 
     /* Sponsor A Child and Gift Of Love are not things this website can take.
@@ -154,26 +228,41 @@ window.TRINITI_CONFIG = {
     cards: [
       {
         icon: "assets/img/icon-sponsor.svg",
-        title: "Sponsor A Child",
-        body:
-          "Cover one child's meals, school things and medical care month by " +
-          "month. Message us and we will explain what it covers.",
+        title: { en: "Sponsor A Child", ms: "Taja Seorang Anak" },
+        body: {
+          en:
+            "Cover one child's meals, school things and medical care month by " +
+            "month. Message us and we will explain what it covers.",
+          ms:
+            "Tanggung makanan, keperluan sekolah dan rawatan perubatan seorang " +
+            "anak dari bulan ke bulan. Hantar mesej kepada kami dan kami akan " +
+            "terangkan apa yang diliputi."
+        },
         href: "contact.html",
         modal: true
       },
       {
         icon: "assets/img/icon-gift.svg",
-        title: "Gift Of Love",
-        body:
-          "Rice, uniforms, school shoes, toiletries: tell us what you would " +
-          "like to give and we will arrange a time to receive it.",
+        title: { en: "Gift Of Love", ms: "Hadiah Kasih" },
+        body: {
+          en:
+            "Rice, uniforms, school shoes, toiletries: tell us what you would " +
+            "like to give and we will arrange a time to receive it.",
+          ms:
+            "Beras, pakaian seragam, kasut sekolah, barangan kebersihan: " +
+            "beritahu kami apa yang ingin anda berikan dan kami akan aturkan " +
+            "masa untuk menerimanya."
+        },
         href: "contact.html",
         modal: true
       },
       {
         icon: "assets/img/icon-give.svg",
-        title: "Donate",
-        body: "Scan the QR or transfer to the home's bank account. No form to fill in.",
+        title: { en: "Donate", ms: "Derma" },
+        body: {
+          en: "Scan the QR or transfer to the home's bank account. No form to fill in.",
+          ms: "Imbas QR atau pindahkan ke akaun bank rumah ini. Tiada borang untuk diisi."
+        },
         href: "donate.html",
         modal: false
       }
@@ -183,84 +272,169 @@ window.TRINITI_CONFIG = {
      * here is given. "Read our story" leads to story.html, which tells the
      * founding and a week at the home in full. */
     about: {
-      title: "About us",
-      body:
-        "Today, 20 children call our home in Petaling Jaya their own. They have " +
-        "a safe place to sleep, a house mother who is there every day, " +
-        "caregivers who look after them, and people who cheer them on as they " +
-        "grow.",
-      careTitle: "Every child here is cared for with:",
-      care: [
-        {
-          lead: "A stable, loving home",
-          body: "with a live-in administrator who is like a mother to them"
-        },
-        {
-          lead: "Education",
-          body:
-            "in government schools and vocational training, with volunteer " +
-            "tuition three times a week"
-        },
-        {
-          lead: "Spiritual care",
-          body: "as part of our Christian family life"
-        },
-        {
-          lead: "Medical attention",
-          body: "whenever it's needed"
-        }
-      ],
-      closing:
-        "Many children who grew up here are now working professionals in " +
-        "business and telecommunications. That is what your support helps make " +
-        "possible.",
+      title: { en: "About us", ms: "Tentang kami" },
+      body: {
+        en:
+          "Today, 20 children call our home in Petaling Jaya their own. They have " +
+          "a safe place to sleep, a house mother who is there every day, " +
+          "caregivers who look after them, and people who cheer them on as they " +
+          "grow.",
+        ms:
+          "Hari ini, 20 kanak-kanak menganggap rumah kami di Petaling Jaya " +
+          "sebagai rumah mereka sendiri. Mereka mempunyai tempat tidur yang " +
+          "selamat, seorang ibu rumah yang ada bersama mereka setiap hari, " +
+          "penjaga yang menguruskan mereka, dan orang-orang yang menyokong " +
+          "mereka seiring dengan pertumbuhan mereka."
+      },
+      careTitle: {
+        en: "Every child here is cared for with:",
+        ms: "Setiap kanak-kanak di sini dijaga dengan:"
+      },
+      care: {
+        en: [
+          {
+            lead: "A stable, loving home",
+            body: "with a live-in administrator who is like a mother to them"
+          },
+          {
+            lead: "Education",
+            body:
+              "in government schools and vocational training, with volunteer " +
+              "tuition three times a week"
+          },
+          {
+            lead: "Spiritual care",
+            body: "as part of our Christian family life"
+          },
+          {
+            lead: "Medical attention",
+            body: "whenever it's needed"
+          }
+        ],
+        ms: [
+          {
+            lead: "Rumah yang stabil dan penyayang",
+            body: "dengan seorang pentadbir yang tinggal bersama dan menjadi seperti ibu kepada mereka"
+          },
+          {
+            lead: "Pendidikan",
+            body:
+              "di sekolah kerajaan dan latihan vokasional, dengan kelas tuisyen " +
+              "sukarelawan tiga kali seminggu"
+          },
+          {
+            lead: "Penjagaan rohani",
+            body: "sebagai sebahagian daripada kehidupan keluarga Kristian kami"
+          },
+          {
+            lead: "Rawatan perubatan",
+            body: "apabila diperlukan"
+          }
+        ]
+      },
+      closing: {
+        en:
+          "Many children who grew up here are now working professionals in " +
+          "business and telecommunications. That is what your support helps make " +
+          "possible.",
+        ms:
+          "Ramai kanak-kanak yang membesar di sini kini menjadi profesional " +
+          "dalam bidang perniagaan dan telekomunikasi. Itulah yang dapat " +
+          "direalisasikan dengan sokongan anda."
+      },
       founded: "1999",
-      residents: "20 children",
+      residents: { en: "20 children", ms: "20 kanak-kanak" },
       registration: "PPM-001-10-27071999",
       image: "assets/img/about.jpg",
-      imageAlt:
-        "Children and staff of the home in traditional dress, gathered in front " +
-        "of a Bodimas Charitable Foundation banner on a small stage",
-      storyLabel: "Read our story",
+      imageAlt: {
+        en:
+          "Children and staff of the home in traditional dress, gathered in front " +
+          "of a Bodimas Charitable Foundation banner on a small stage",
+        ms:
+          "Kanak-kanak dan kakitangan rumah ini dalam pakaian tradisional, " +
+          "berkumpul di hadapan sepanduk Bodimas Charitable Foundation di atas " +
+          "pentas kecil"
+      },
+      storyLabel: { en: "Read our story", ms: "Baca kisah kami" },
       storyHref: "story.html"
     },
 
     /* The Our Story page. Two halves, in the home's own words: how the home
      * began, and what an ordinary week looks like now. */
     story: {
-      lead:
-        "A children's home in Petaling Jaya, run as a family since 1999.",
-      beganTitle: "How it all began",
-      began: [
-        "In 1999, with two children aged eight and nine, we opened our doors in " +
-        "Taman Kanagapuram. They needed a new beginning and a place to belong, " +
-        "and that is what we set out to give them.",
-        "Over the years our home has moved and our family has grown, but our " +
-        "vision has stayed the same: to live like a family, where children from " +
-        "difficult beginnings are welcomed into a caring, stable home and given " +
-        "a proper education."
-      ],
+      lead: {
+        en: "A children's home in Petaling Jaya, run as a family since 1999.",
+        ms: "Sebuah rumah kebajikan kanak-kanak di Petaling Jaya, diuruskan seperti sebuah keluarga sejak 1999."
+      },
+      beganTitle: { en: "How it all began", ms: "Bagaimana semuanya bermula" },
+      began: {
+        en: [
+          "In 1999, with two children aged eight and nine, we opened our doors in " +
+          "Taman Kanagapuram. They needed a new beginning and a place to belong, " +
+          "and that is what we set out to give them.",
+          "Over the years our home has moved and our family has grown, but our " +
+          "vision has stayed the same: to live like a family, where children from " +
+          "difficult beginnings are welcomed into a caring, stable home and given " +
+          "a proper education."
+        ],
+        ms: [
+          "Pada tahun 1999, dengan dua kanak-kanak berusia lapan dan sembilan " +
+          "tahun, kami membuka pintu di Taman Kanagapuram. Mereka memerlukan " +
+          "permulaan yang baharu dan tempat untuk dimiliki, dan itulah yang kami " +
+          "berikan kepada mereka.",
+          "Sepanjang tahun-tahun berlalu, rumah kami telah berpindah dan " +
+          "keluarga kami telah bertambah, tetapi visi kami tetap sama: untuk " +
+          "hidup seperti sebuah keluarga, di mana kanak-kanak dari latar " +
+          "belakang yang sukar disambut ke dalam rumah yang penyayang dan stabil " +
+          "serta diberikan pendidikan yang sewajarnya."
+        ]
+      },
       beganImage: "assets/img/story-began.jpg",
-      beganAlt: "Children and staff of the home in traditional dress, gathered together under a decorated archway",
-      lifeTitle: "Life at the home",
-      life: [
-        "Our days are ordinary in the best way: school, homework, meals " +
-        "together, and chores. Volunteers come to help with tuition three times " +
-        "a week. Two of our young people are training in vocational fields, one " +
-        "in culinary arts and one in electrical studies.",
-        "On weekends we welcome universities, colleges, and companies for " +
-        "outdoor programs on caring for the environment, being good citizens, " +
-        "and growing in faith. These visits give the children friendships and " +
-        "experiences beyond the home."
-      ],
+      beganAlt: {
+        en: "Children and staff of the home in traditional dress, gathered together under a decorated archway",
+        ms: "Kanak-kanak dan kakitangan rumah ini dalam pakaian tradisional, berkumpul di bawah gerbang berhias"
+      },
+      lifeTitle: { en: "Life at the home", ms: "Kehidupan di rumah ini" },
+      life: {
+        en: [
+          "Our days are ordinary in the best way: school, homework, meals " +
+          "together, and chores. Volunteers come to help with tuition three times " +
+          "a week. Two of our young people are training in vocational fields, one " +
+          "in culinary arts and one in electrical studies.",
+          "On weekends we welcome universities, colleges, and companies for " +
+          "outdoor programs on caring for the environment, being good citizens, " +
+          "and growing in faith. These visits give the children friendships and " +
+          "experiences beyond the home."
+        ],
+        ms: [
+          "Hari-hari kami biasa sahaja, dan itulah yang terbaik: sekolah, kerja " +
+          "rumah, makan bersama, dan kerja-kerja rumah. Sukarelawan datang " +
+          "membantu kelas tuisyen tiga kali seminggu. Dua daripada belia kami " +
+          "sedang menjalani latihan dalam bidang vokasional, seorang dalam seni " +
+          "kulinari dan seorang dalam pengajian elektrik.",
+          "Pada hujung minggu kami menyambut universiti, kolej dan syarikat " +
+          "untuk program luar tentang menjaga alam sekitar, menjadi warganegara " +
+          "yang baik, dan pertumbuhan iman. Lawatan ini memberi anak-anak " +
+          "persahabatan dan pengalaman di luar rumah."
+        ]
+      },
       lifeImage: "assets/img/story-life.jpg",
-      lifeAlt: "A group of the children on a visit to a museum"
+      lifeAlt: {
+        en: "A group of the children on a visit to a museum",
+        ms: "Sekumpulan kanak-kanak semasa lawatan ke muzium"
+      }
     },
 
     contactPage: {
-      subtitle:
-        "Write, call or message us. For sponsorship and gifts of things, " +
-        "WhatsApp is the fastest way to reach the home.",
+      subtitle: {
+        en:
+          "Write, call or message us. For sponsorship and gifts of things, " +
+          "WhatsApp is the fastest way to reach the home.",
+        ms:
+          "Tulis, telefon atau hantar mesej kepada kami. Untuk penajaan dan " +
+          "sumbangan barangan, WhatsApp ialah cara terpantas untuk menghubungi " +
+          "rumah ini."
+      },
       /* The live Google map, shown where a picture of a map would otherwise
        * sit. Any Google Maps embed address works; this one pins the home. */
       mapEmbed:
@@ -273,40 +447,54 @@ window.TRINITI_CONFIG = {
      * so the page answers the question honestly: it shows the e-mail address
      * and asks the donor to send it there. */
     receipt: {
-      title: "Do you have a receipt to send?",
-      subtitle:
-        "If you have already paid, the home needs the receipt so the donation " +
-        "can be recorded and acknowledged.",
-      note:
-        "Attach the receipt from your bank or e-wallet app - a screenshot or a " +
-        "PDF is fine. Nothing is uploaded to this website; your e-mail goes " +
-        "straight to the home."
+      title: {
+        en: "Do you have a receipt to send?",
+        ms: "Adakah anda mempunyai resit untuk dihantar?"
+      },
+      subtitle: {
+        en:
+          "If you have already paid, the home needs the receipt so the donation " +
+          "can be recorded and acknowledged.",
+        ms:
+          "Jika anda sudah membuat bayaran, pihak rumah memerlukan resit itu " +
+          "supaya sumbangan dapat direkodkan dan diiktiraf."
+      },
+      note: {
+        en:
+          "Attach the receipt from your bank or e-wallet app - a screenshot or a " +
+          "PDF is fine. Nothing is uploaded to this website; your e-mail goes " +
+          "straight to the home.",
+        ms:
+          "Sertakan resit daripada aplikasi bank atau e-dompet anda - tangkapan " +
+          "skrin atau PDF juga boleh. Tiada apa-apa dimuat naik ke laman web " +
+          "ini; e-mel anda terus sampai kepada pihak rumah."
+      }
     },
 
     footer: {
-      col1Title: "The home",
+      col1Title: { en: "The home", ms: "Rumah ini" },
       col1Links: [
-        { label: "Our story", href: "story.html" },
-        { label: "How to give", href: "donate.html" },
-        { label: "Send a receipt", href: "receipt.html" },
-        { label: "Contact", href: "contact.html" }
+        { label: { en: "Our story", ms: "Kisah kami" }, href: "story.html" },
+        { label: { en: "How to give", ms: "Cara memberi" }, href: "donate.html" },
+        { label: { en: "Send a receipt", ms: "Hantar resit" }, href: "receipt.html" },
+        { label: { en: "Contact", ms: "Hubungi" }, href: "contact.html" }
       ],
-      col2Title: "Give",
+      col2Title: { en: "Give", ms: "Beri" },
       col2Links: [
-        { label: "Donate", href: "donate.html" },
-        { label: "Sponsor a child", href: "contact.html" },
-        { label: "Gift of love", href: "contact.html" }
+        { label: { en: "Donate", ms: "Derma" }, href: "donate.html" },
+        { label: { en: "Sponsor a child", ms: "Taja seorang anak" }, href: "contact.html" },
+        { label: { en: "Gift of love", ms: "Hadiah kasih" }, href: "contact.html" }
       ],
-      col3Title: "Visit",
+      col3Title: { en: "Visit", ms: "Lawati" },
       col3Links: [
         { label: "No. 8, Jalan 12/6", href: "" },
         { label: "46200 Petaling Jaya", href: "" },
         { label: "Selangor, Malaysia", href: "" }
       ],
-      col4Title: "Registered",
+      col4Title: { en: "Registered", ms: "Berdaftar" },
       col4Links: [
         { label: "PPM-001-10-27071999", href: "" },
-        { label: "Registrar of Societies, Selangor", href: "" }
+        { label: { en: "Registrar of Societies, Selangor", ms: "Pendaftar Pertubuhan, Selangor" }, href: "" }
       ]
     }
   }

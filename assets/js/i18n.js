@@ -7,11 +7,13 @@
  *
  * What lives here and what lives in config.js:
  *   - here: the labels of the interface (buttons, captions, field names) - the
- *     short strings that must read naturally in both languages;
- *   - config.js: the prose about the home, the card wording, the bank details.
- *     That prose is written in English only, because it is the home's own
- *     wording and a machine translation of it would be worse than none. A page
- *     switched to Malay keeps those paragraphs in English.
+ *     short strings that read the same wherever they appear;
+ *   - config.js: the prose about the home, the card wording, the bank details,
+ *     written twice in place as { en, ms }. site.js resolves that pair from the
+ *     language the visitor is reading, so a page switched to Malay reads the
+ *     Malay prose rather than falling back to English.
+ * Nothing about the home itself is held here: this file only says how the
+ * interface speaks.
  *
  * Public API (window.I18N):
  *   locales, defaultLocale, dict, t(key, vars), getLocale(), setLocale(code),
