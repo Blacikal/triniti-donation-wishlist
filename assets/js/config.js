@@ -130,10 +130,11 @@ window.TRINITI_CONFIG = {
           "Joseph had no children of their own, and they wanted to be parents to " +
           "children who needed a loving family.",
         ms:
-          "Rumah Kanak-Kanak Triniti bermula dengan satu hasrat yang sederhana. " +
-          "Nancy dan Clemons Joseph tidak mempunyai anak sendiri, dan mereka " +
-          "ingin menjadi ibu bapa kepada kanak-kanak yang memerlukan sebuah " +
-          "keluarga yang penyayang."
+          "Rumah Kanak-Kanak Triniti bermula daripada satu hasrat yang sederhana. " +
+          "Nancy dan Clemons Joseph, yang tidak mempunyai anak sendiri, menyimpan " +
+          "impian untuk menjadi ibu bapa kepada kanak-kanak yang memerlukan kasih " +
+          "sayang, perhatian dan sebuah keluarga yang dapat memberikan mereka " +
+          "kehidupan yang lebih baik."
       },
       ctaLabel: { en: "Donate", ms: "Derma" },
       ctaHref: "donate.html",
@@ -150,7 +151,7 @@ window.TRINITI_CONFIG = {
     donation: {
       title: {
         en: "Give what you can, today",
-        ms: "Berilah apa yang anda mampu, hari ini"
+        ms: "Hulurkan sumbangan mengikut kemampuan anda, hari ini"
       },
       intro: {
         en:
@@ -158,9 +159,10 @@ window.TRINITI_CONFIG = {
           "costs, medical bills and the everyday expenses of raising twenty " +
           "children.",
         ms:
-          "Setiap ringgit digunakan untuk menguruskan rumah ini: makanan, kos " +
-          "persekolahan, bil perubatan dan perbelanjaan harian untuk " +
-          "membesarkan dua puluh kanak-kanak."
+          "Setiap sumbangan yang diberikan akan digunakan untuk menampung " +
+          "keperluan Rumah Kanak-Kanak Triniti, termasuk pembelian makanan, " +
+          "perbelanjaan persekolahan, kos perubatan serta keperluan harian bagi " +
+          "menjaga dan membesarkan 20 orang kanak-kanak"
       },
       pageTitle: { en: "Ways to donate", ms: "Cara untuk menderma" },
       pageSubtitle: {
@@ -228,30 +230,32 @@ window.TRINITI_CONFIG = {
     cards: [
       {
         icon: "assets/img/icon-sponsor.svg",
-        title: { en: "Sponsor A Child", ms: "Taja Seorang Anak" },
+        title: { en: "Sponsor A Child", ms: "Tajaan untuk Seorang Anak" },
         body: {
           en:
             "Cover one child's meals, school things and medical care month by " +
             "month. Message us and we will explain what it covers.",
           ms:
-            "Tanggung makanan, keperluan sekolah dan rawatan perubatan seorang " +
-            "anak dari bulan ke bulan. Hantar mesej kepada kami dan kami akan " +
-            "terangkan apa yang diliputi."
+            "Bantu menampung keperluan seorang anak, termasuk makanan, " +
+            "persekolahan dan rawatan perubatan secara bulanan. Hubungi kami " +
+            "untuk mendapatkan maklumat lanjut mengenai bentuk tajaan dan " +
+            "perbelanjaan yang terlibat."
         },
         href: "contact.html",
         modal: true
       },
       {
         icon: "assets/img/icon-gift.svg",
-        title: { en: "Gift Of Love", ms: "Hadiah Kasih" },
+        title: { en: "Gift Of Love", ms: "Sumbangan Barangan Keperluan" },
         body: {
           en:
             "Rice, uniforms, school shoes, toiletries: tell us what you would " +
             "like to give and we will arrange a time to receive it.",
           ms:
-            "Beras, pakaian seragam, kasut sekolah, barangan kebersihan: " +
-            "beritahu kami apa yang ingin anda berikan dan kami akan aturkan " +
-            "masa untuk menerimanya."
+            "Anda boleh menyumbangkan barangan keperluan seperti beras, pakaian " +
+            "seragam, kasut sekolah dan barangan kebersihan diri. Maklumkan " +
+            "kepada pihak kami mengenai barangan yang ingin disumbangkan supaya " +
+            "urusan penerimaan dapat diselaraskan."
         },
         href: "contact.html",
         modal: true
@@ -272,7 +276,7 @@ window.TRINITI_CONFIG = {
      * here is given. "Read our story" leads to story.html, which tells the
      * founding and a week at the home in full. */
     about: {
-      title: { en: "About us", ms: "Tentang kami" },
+      title: { en: "About us", ms: "Mengenai Kami" },
       body: {
         en:
           "Today, 20 children call our home in Petaling Jaya their own. They have " +
@@ -280,15 +284,16 @@ window.TRINITI_CONFIG = {
           "caregivers who look after them, and people who cheer them on as they " +
           "grow.",
         ms:
-          "Hari ini, 20 kanak-kanak menganggap rumah kami di Petaling Jaya " +
-          "sebagai rumah mereka sendiri. Mereka mempunyai tempat tidur yang " +
-          "selamat, seorang ibu rumah yang ada bersama mereka setiap hari, " +
-          "penjaga yang menguruskan mereka, dan orang-orang yang menyokong " +
-          "mereka seiring dengan pertumbuhan mereka."
+          "Pada hari ini, seramai 20 orang kanak-kanak menjadikan rumah kami di " +
+          "Petaling Jaya sebagai tempat berteduh dan membina kehidupan. Mereka " +
+          "bukan sahaja mempunyai tempat tinggal yang selamat dan selesa, malah " +
+          "turut mendapat kasih sayang daripada pengurus rumah yang sentiasa " +
+          "bersama mereka, penjagaan yang sewajarnya serta sokongan daripada " +
+          "individu yang prihatin terhadap perkembangan dan masa depan mereka."
       },
       careTitle: {
         en: "Every child here is cared for with:",
-        ms: "Setiap kanak-kanak di sini dijaga dengan:"
+        ms: "Setiap kanak-kanak di sini diberikan:"
       },
       care: {
         en: [
@@ -313,22 +318,28 @@ window.TRINITI_CONFIG = {
         ],
         ms: [
           {
-            lead: "Rumah yang stabil dan penyayang",
-            body: "dengan seorang pentadbir yang tinggal bersama dan menjadi seperti ibu kepada mereka"
-          },
-          {
-            lead: "Pendidikan",
+            lead: "Persekitaran tempat tinggal yang selamat dan penuh kasih sayang",
             body:
-              "di sekolah kerajaan dan latihan vokasional, dengan kelas tuisyen " +
-              "sukarelawan tiga kali seminggu"
+              "– Dipantau oleh pengurus rumah yang menetap bersama mereka dan " +
+              "berperanan sebagai seorang ibu dalam kehidupan seharian."
           },
           {
-            lead: "Penjagaan rohani",
-            body: "sebagai sebahagian daripada kehidupan keluarga Kristian kami"
+            lead: "Peluang pendidikan",
+            body:
+              "– Mengikuti pendidikan di sekolah kerajaan serta menjalani latihan " +
+              "kemahiran vokasional. Mereka juga mendapat kelas bimbingan " +
+              "tambahan yang dikendalikan oleh sukarelawan sebanyak tiga kali " +
+              "seminggu."
           },
           {
-            lead: "Rawatan perubatan",
-            body: "apabila diperlukan"
+            lead: "Bimbingan kerohanian",
+            body:
+              "– Menerapkan nilai-nilai kerohanian Kristian sebagai sebahagian " +
+              "daripada kehidupan berkeluarga."
+          },
+          {
+            lead: "Kemudahan rawatan kesihatan",
+            body: "– Mendapatkan rawatan perubatan apabila diperlukan."
           }
         ]
       },
@@ -338,9 +349,19 @@ window.TRINITI_CONFIG = {
           "business and telecommunications. That is what your support helps make " +
           "possible.",
         ms:
-          "Ramai kanak-kanak yang membesar di sini kini menjadi profesional " +
-          "dalam bidang perniagaan dan telekomunikasi. Itulah yang dapat " +
-          "direalisasikan dengan sokongan anda."
+          "Sebahagian daripada anak-anak yang pernah dibesarkan di sini kini " +
+          "telah berjaya membina kerjaya sebagai golongan profesional dalam " +
+          "bidang perniagaan dan telekomunikasi. Pencapaian ini membuktikan " +
+          "bahawa dengan kasih sayang, peluang dan sokongan yang berterusan, " +
+          "setiap anak berpeluang membina masa depan yang lebih baik."
+      },
+      closing2: {
+        en:
+          "These are among the meaningful results that your support and " +
+          "donations bring about.",
+        ms:
+          "Inilah antara hasil bermakna yang dapat direalisasikan melalui " +
+          "sokongan dan sumbangan anda."
       },
       founded: "1999",
       residents: { en: "20 children", ms: "20 kanak-kanak" },
@@ -355,7 +376,7 @@ window.TRINITI_CONFIG = {
           "berkumpul di hadapan sepanduk Bodimas Charitable Foundation di atas " +
           "pentas kecil"
       },
-      storyLabel: { en: "Read our story", ms: "Baca kisah kami" },
+      storyLabel: { en: "Read our story", ms: "Kenali Kisah Kami dengan Lebih Lanjut" },
       storyHref: "story.html"
     },
 
@@ -472,29 +493,30 @@ window.TRINITI_CONFIG = {
     },
 
     footer: {
-      col1Title: { en: "The home", ms: "Rumah ini" },
+      col1Title: { en: "The home", ms: "Rumah kami" },
       col1Links: [
-        { label: { en: "Our story", ms: "Kisah kami" }, href: "story.html" },
-        { label: { en: "How to give", ms: "Cara memberi" }, href: "donate.html" },
-        { label: { en: "Send a receipt", ms: "Hantar resit" }, href: "receipt.html" },
-        { label: { en: "Contact", ms: "Hubungi" }, href: "contact.html" }
+        { label: { en: "Our story", ms: "Kisah Kami" }, href: "story.html" },
+        { label: { en: "How to give", ms: "Kaedah Sumbangan" }, href: "donate.html" },
+        { label: { en: "Send a receipt", ms: "Muat Naik Resit" }, href: "receipt.html" },
+        { label: { en: "Contact", ms: "Hubungi Kami" }, href: "contact.html" }
       ],
-      col2Title: { en: "Give", ms: "Beri" },
+      col2Title: { en: "Give", ms: "Sumbangan" },
       col2Links: [
-        { label: { en: "Donate", ms: "Derma" }, href: "donate.html" },
-        { label: { en: "Sponsor a child", ms: "Taja seorang anak" }, href: "contact.html" },
-        { label: { en: "Gift of love", ms: "Hadiah kasih" }, href: "contact.html" }
+        { label: { en: "Donate", ms: "Sumbangan Kewangan" }, href: "donate.html" },
+        { label: { en: "Sponsor a child", ms: "Tajaan Kanak-Kanak" }, href: "contact.html" },
+        { label: { en: "Gift of love", ms: "Sumbangan Barangan" }, href: "contact.html" }
       ],
-      col3Title: { en: "Visit", ms: "Lawati" },
+      col3Title: { en: "Visit", ms: "Alamat" },
       col3Links: [
         { label: "No. 8, Jalan 12/6", href: "" },
         { label: "46200 Petaling Jaya", href: "" },
         { label: "Selangor, Malaysia", href: "" }
       ],
-      col4Title: { en: "Registered", ms: "Berdaftar" },
+      col4Title: { en: "Registered", ms: "Pendaftaran" },
       col4Links: [
         { label: "PPM-001-10-27071999", href: "" },
-        { label: { en: "Registrar of Societies, Selangor", ms: "Pendaftar Pertubuhan, Selangor" }, href: "" }
+        { label: { en: "Registrar of Societies", ms: "Pendaftar Pertubuhan" }, href: "" },
+        { label: { en: "Selangor, Malaysia", ms: "Malaysia, Selangor" }, href: "" }
       ]
     }
   }

@@ -135,15 +135,15 @@
     "nav.receipt": "Resit",
     "nav.label": "Utama",
 
-    "about.title": "Tentang kami",
-    "about.story": "Baca kisah kami",
+    "about.title": "Mengenai Kami",
+    "about.story": "Kenali Kisah Kami dengan Lebih Lanjut",
     "about.founded": "Ditubuhkan",
     "about.serves": "Di bawah jagaan",
     "about.registered": "Berdaftar",
 
     "storyPage.title": "Kisah kami",
 
-    "placeholder.todo": "Akan diisi kemudian",
+    "placeholder.todo": "Akan dikemas kini kemudian",
     "placeholder.image": "Imej",
     "placeholder.size": "Saiz disyorkan {size}",
 
@@ -155,14 +155,14 @@
     "donatePage.title": "Cara untuk menderma",
 
     "give.qrTitle": "QR e-dompet",
-    "give.bankTitle": "Pindahan bank",
-    "give.bank": "Bank",
-    "give.accountName": "Nama akaun",
-    "give.accountNo": "Nombor akaun",
+    "give.bankTitle": "Pemindahan Wang Melalui Bank",
+    "give.bank": "Nama Bank",
+    "give.accountName": "Nama Pemegang Akaun",
+    "give.accountNo": "Nombor Akaun",
     "give.swift": "SWIFT",
-    "give.copy": "Salin nombor akaun",
+    "give.copy": "Salin Nombor Akaun",
     "give.copied": "Disalin",
-    "give.bankHint": "Pindahkan dari aplikasi bank anda dan simpan resit.",
+    "give.bankHint": "Sila lakukan pemindahan wang melalui aplikasi perbankan atau perkhidmatan perbankan dalam talian anda. Simpan bukti transaksi untuk tujuan pengesahan dan rujukan.",
 
     "whatsapp.cta": "WhatsApp kami",
     "whatsapp.missing": "Nombor WhatsApp belum ditambah",

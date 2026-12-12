@@ -160,7 +160,7 @@ The file assigns one global object that every script reads. Keys:
                       bankName, accountName, accountNumber, swift, donateHref },
             cards[3],         // icon, title, body, href, modal ("contact.html"/true, "contact.html"/true, "donate.html"/false)
             trust{ title, points[], closing },
-            about{ title, body, careTitle, care[], closing, storyLabel, storyHref,
+            about{ title, body, careTitle, care[], closing, closing2, storyLabel, storyHref,
                    founded, residents, registration, image, imageAlt },
             story{ lead, beganTitle, began[], beganImage, beganAlt,
                    lifeTitle, life[], lifeImage, lifeAlt },
@@ -177,6 +177,7 @@ The file assigns one global object that every script reads. Keys:
 - The card icons are files under `assets/img/` (`icon-sponsor.svg`, `icon-gift.svg`, `icon-give.svg`), drawn for this site in the same burnt orange the buttons use. The About picture is `assets/img/about.jpg`; the story page has `assets/img/story-began.jpg` and `assets/img/story-life.jpg`; `assets/img/logo.png` is the header mark.
 - There is no `content.logo`. The header mark is a fixed file, `assets/img/logo.png` — the trinity knot lifted from the printed logo and cut clean of its curved lettering, so the same picture works under an English or a Malay name — and the name and tagline beside it stay dictionary text (`site.name`, `site.tagline`).
 - `content.trust` and `content.about.care` are lists of `{ lead, body }`; `content.story.began` and `content.story.life` are lists of plain paragraphs. A list item is written with `textContent`, so no wording in `config.js` can inject HTML.
+- The About block prints two closing paragraphs, `content.about.closing` and `content.about.closing2`, because the home's text ends on a second, shorter line. Both are plain strings; an empty `closing2` prints nothing but leaves the gap it would have taken, so clear it only together with the markup.
 - There is no `content.programs`, no `org.phone`, no `api` object, no base URL, no polling interval, no `content.receipt.endpoint` and no `content.receipt.maxMb`. Those keys are gone and must not be reintroduced.
 
 ## 5. Visual direction

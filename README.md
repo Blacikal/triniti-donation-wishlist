@@ -191,7 +191,11 @@ Notes:
 ├── receipt.html                 one question, and the e-mail address to send a receipt to
 ├── contact.html                 address, contact person, both WhatsApp numbers, email, hours, live map
 ├── .nojekyll                    tells GitHub Pages to serve files as they are
-├── favicon.svg                  the little icon in the browser tab: the same trinity knot
+├── favicon-16.png               the little icon in the browser tab: the same trinity knot
+├── favicon-32.png                 cut from logo.png on the home's paper, so it reads at 16px
+├── favicon-48.png
+├── apple-touch-icon.png         the same mark when the site is saved to a phone's home screen
+├── favicon.svg                  the old line-art version, kept only as a fallback
 ├── README.md                    this file
 ├── assets/
 │   ├── css/
