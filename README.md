@@ -191,11 +191,10 @@ Notes:
 ├── receipt.html                 one question, and the e-mail address to send a receipt to
 ├── contact.html                 address, contact person, both WhatsApp numbers, email, hours, live map
 ├── .nojekyll                    tells GitHub Pages to serve files as they are
-├── favicon-16.png               the little icon in the browser tab: the same trinity knot
-├── favicon-32.png                 cut from logo.png on the home's paper, so it reads at 16px
-├── favicon-48.png
+├── favicon-16.png               the little icon in the browser tab: the home's trinity knot,
+├── favicon-32.png                 lifted out of the printed profile sheet and set on the
+├── favicon-48.png                 home's own paper, so the same mark appears everywhere
 ├── apple-touch-icon.png         the same mark when the site is saved to a phone's home screen
-├── favicon.svg                  the old line-art version, kept only as a fallback
 ├── README.md                    this file
 ├── assets/
 │   ├── css/
@@ -205,7 +204,8 @@ Notes:
 │   │   ├── about.jpg            the picture beside the About block
 │   │   ├── story-began.jpg      the picture beside "How it all began"
 │   │   ├── story-life.jpg       the picture beside "Life at the home"
-│   │   ├── logo.png             the trinity knot in the header, words kept out of it
+│   │   ├── logo.png             the trinity knot in the header at 512px, cut clean out of the
+│   │   │                        printed profile sheet with the ring of words removed
 │   │   └── icon-*.svg           the three card icons, drawn for this site
 │   └── js/
 │       ├── config.js            the file you edit: NGO facts, images, editable text
