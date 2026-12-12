@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Triniti">
-  <rect width="64" height="64" rx="14" fill="#fffaf4"/>
-  <path d="M45.50 28.10A15.59 15.59 0 1 0 18.50 28.10 M18.50 28.10A15.59 15.59 0 1 0 32.00 51.49 M32.00 51.49A15.59 15.59 0 1 0 45.50 28.10" fill="none" stroke="#c2410c" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- The trinity knot, drawn bold on purpose: at 16px the tab icon has room
+       for about three strokes and nothing else, so the knot is simplified to
+       its three lobes rather than the interlaced line of the printed mark. -->
+  <rect width="64" height="64" rx="13" fill="#fffaf4"/>
+  <g transform="translate(32 32) scale(1.08) translate(-32 -32)">
+    <path d="M45.50 28.10A15.59 15.59 0 1 0 18.50 28.10 M18.50 28.10A15.59 15.59 0 1 0 32.00 51.49 M32.00 51.49A15.59 15.59 0 1 0 45.50 28.10" fill="none" stroke="#9a3407" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
 </svg>
